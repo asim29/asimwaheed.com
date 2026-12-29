@@ -6,6 +6,14 @@
 overrides:
   yaml: ^2.9.0
 
+  # svgo -> css-select 6 and linkedom -> htmlparser2 10 declare ranges that stop
+  # short of the patched majors, so no in-range update clears these advisories.
+  # The version selectors make each entry inert once its parent catches up.
+  css-what@<8.1.0: ^8.1.0
+  domutils@<4.0.3: ^4.1.2
+  # markdownlint-cli -> micromark-extension-math caps katex at 0.16.
+  katex@<0.18.2: ^0.18.2
+
 # pnpm 11 blocks dependency build scripts by default and fails the install
 # unless each package with one is explicitly decided via `allowBuilds`
 # (the successor to onlyBuiltDependencies / ignoredBuiltDependencies, both
