@@ -35,9 +35,8 @@ const ogImageURL = new URL(asimPhoto.src, Astro.site);
     <meta charset="utf-8" />
 
     {/* First script in the document so a stored theme is applied before the
-        first paint. `is:inline` keeps it verbatim rather than bundling it to a
-        separate request, which is both what the CSP hash is computed over and
-        what makes it synchronous. */}
+        first paint. `is:inline` keeps it from being bundled to a separate
+        request, which is what makes it synchronous. */}
     <script is:inline set:html={THEME_INIT_SCRIPT}></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>

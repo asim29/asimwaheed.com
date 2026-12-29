@@ -24,11 +24,6 @@ export const THEME_STORAGE_KEY = "theme";
 // prefers-color-scheme — the generated tokens already handle that, and it is what
 // a visitor without JS gets. Setting data-theme-controls is what reveals the
 // toggle in CSS, so the control only appears once it can actually work.
-//
-// This is served under a CSP script-src hash. tests/build/theme.test.ts recomputes
-// the hash from the built HTML and fails with the correct value if the two drift,
-// so editing this string safely means running the tests and pasting the hash it
-// reports into public/_headers.
 export const THEME_INIT_SCRIPT = `(function () {
   var d = document.documentElement;
   try {
