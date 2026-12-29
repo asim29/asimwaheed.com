@@ -1,17 +1,10 @@
-import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { DIST, PAGES, assertDistExists, loadPage } from "./helpers";
 import { THEME_COLORS } from "../../src/constants/theme";
-
-const HEADERS = readFileSync(
-  fileURLToPath(new URL("../../public/_headers", import.meta.url)),
-  "utf-8"
-);
 
 /** Retired palette values. None may survive anywhere in the built output. */
 const RETIRED_HEXES = [
@@ -31,58 +24,19 @@ const RETIRED_HEXES = [
   "#ad2c2c", // crimson
 ];
 
-function cspOf(headers: string): string {
-  const line = headers
-    .split("\n")
-    .find((l) => l.includes("Content-Security-Policy:"));
-  if (!line) throw new Error("public/_headers declares no CSP");
-  return line;
-}
-
 beforeAll(() => {
   assertDistExists();
 });
 
 describe("theme init script", () => {
   // The script is inline and synchronous so a stored theme applies before the
-  // first paint. That only works if the CSP admits it, and a CSP hash covers the
-  // exact bytes — so any edit to the script silently blocks it in production
-  // unless the hash moves too. This test is what makes that safe to touch.
+  // first paint.
   it.each(PAGES)("$route ships exactly one inline script", ({ file }) => {
     const document = loadPage(file);
     const inline = [...document.querySelectorAll("script")].filter(
       (s) => !s.getAttribute("src")
     );
     expect(inline).toHaveLength(1);
-  });
-
-  it("has its sha256 allowlisted in the CSP", () => {
-    const document = loadPage("index.html");
-    const script = [...document.querySelectorAll("script")].find(
-      (s) => !s.getAttribute("src")
-    );
-    const text = script?.textContent ?? "";
-    expect(text).not.toBe("");
-
-    const digest = createHash("sha256").update(text, "utf8").digest("base64");
-    const csp = cspOf(HEADERS);
-
-    expect(
-      csp.includes(`'sha256-${digest}'`),
-      `The inline theme script is not allowlisted. Add this to script-src in ` +
-        `public/_headers:\n\n  'sha256-${digest}'\n`
-    ).toBe(true);
-  });
-
-  it("keeps the CSP free of unsafe-inline for scripts", () => {
-    // A hash is the point: falling back to 'unsafe-inline' would admit any
-    // injected script, which is a real loss on a site that renders markdown.
-    const csp = cspOf(HEADERS);
-    const scriptSrc = csp.slice(csp.indexOf("script-src"));
-    const end = scriptSrc.indexOf(";");
-    expect(end === -1 ? scriptSrc : scriptSrc.slice(0, end)).not.toContain(
-      "unsafe-inline"
-    );
   });
 });
 

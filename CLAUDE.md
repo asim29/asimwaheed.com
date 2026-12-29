@@ -13,8 +13,9 @@ added.
 
 `tokens.test.ts` and `theme.test.ts` guard drift that would otherwise ship silently, because CSS
 fails quietly — an undefined custom property renders as nothing instead of erroring. They check
-that hexes duplicated outside CSS still match `tokens.css`, that no stylesheet references an
-undefined token, and that the CSP hash matches the built script.
+that hexes duplicated outside CSS still match `tokens.css` and that no stylesheet references an
+undefined token. `csp.test.ts` guards the CSP sources Cloudflare's injected scripts need, since
+those scripts never appear in the build.
 
 ## Dependencies
 
@@ -35,10 +36,11 @@ undefined token, and that the CSP hash matches the built script.
 - Actions are pinned to full commit SHAs with a `# vX.Y.Z` comment; the repo setting rejects
   unpinned refs. Bump both the SHA and the comment.
 - Workflows declare least-privilege `permissions:`. CI fails on `pnpm audit --audit-level high`.
-- Headers are in `public/_headers`. `script-src` allowlists the SHA-256 of the single inline theme
-  script instead of `'unsafe-inline'`. **The hash covers the script's bytes verbatim, so editing
-  `THEME_INIT_SCRIPT` invalidates it and the theme silently stops applying in production.**
-  `tests/build/theme.test.ts` recomputes it and fails with the replacement value.
+- Headers are in `public/_headers`. `script-src` allows `'unsafe-inline'` because Cloudflare's bot
+  detection injects an inline script whose bytes differ on every response, so no hash can cover it.
+  **Do not add a hash or nonce: browsers then ignore `'unsafe-inline'` and block every inline script
+  that does not match it.**
+  Web Analytics is the one allowed third-party origin.
 - Self-hosted fonts need no CSP change — same origin under `font-src 'self'`, and their
   `@font-face` lands in an inline `<style>` already covered by `style-src`.
 
@@ -103,7 +105,7 @@ font tokens at Astro's generated variables, kept out of the generated file on pu
 - One script exists: the theme initializer in `src/constants/theme.ts`, admitted because CSS has
   no storage and cannot persist a theme across page loads. It is dependency-free and degrades
   cleanly — `prefers-color-scheme` needs no JS, and the toggle stays hidden until the script
-  reveals it. A second script means updating the CSP hash.
+  reveals it.
 - `BaseLayout.astro` owns global HTML. Config lives in `src/constants/` — `site.ts` (nav, social,
   footer date), `aria.ts` (labels), `layout.ts` (values a template and a stylesheet must agree on).
 - `site.webmanifest` is a build route (`src/pages/site.webmanifest.ts`), so its colors come from
