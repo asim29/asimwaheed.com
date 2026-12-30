@@ -5,8 +5,8 @@ name: CodeQL
 # skipped by the path filter below would never report and would block every
 # content-only PR forever. Keeping it advisory lets us path-filter freely.
 #
-# The path filter runs CodeQL only when first-party JS/TS/Astro source (or this
-# workflow) changes, so the common case — editing Markdown content — skips it.
+# The path filter runs CodeQL only when first-party JavaScript (or this workflow)
+# changes, so the common case — editing page content — skips it.
 #
 # The weekly schedule keeps `main` itself scanned. Dependabot PRs are merged with
 # GITHUB_TOKEN, and GitHub starts no `push` workflows for merges made with that
@@ -17,14 +17,7 @@ on:
   push:
     branches: [main]
     paths: &code-paths
-      - "**/*.ts"
-      - "**/*.tsx"
       - "**/*.js"
-      - "**/*.jsx"
-      - "**/*.cjs"
-      - "**/*.mjs"
-      - "**/*.astro"
-      - "tsconfig.json"
       - ".github/workflows/codeql.yml"
   pull_request:
     branches: [main]

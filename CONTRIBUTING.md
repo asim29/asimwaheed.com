@@ -17,7 +17,7 @@ type(scope): imperative summary
 ```text
 feat: add publications filter by year
 fix(css): stop timeline markers drifting off the axis
-chore(deps): bump astro to 7.2
+chore(deps): bump biome to 2.7
 docs: trim CLAUDE.md
 ```
 

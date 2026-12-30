@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { loadPage, PAGES, readSiteFile } from "./lib/site.js";
+
+// Nothing generates these regions, so each page holds its own copy. index.html
+// is the reference: change it there, then copy the region to the other pages.
+const REFERENCE = "index.html";
+const SHARED_REGIONS = [
+  {
+    name: "head",
+    open: "<!-- shared head -->",
+    close: "<!-- /shared head -->",
+  },
+  { name: "masthead", open: '<header class="masthead">', close: "</header>" },
+  { name: "footer", open: '<footer class="footer">', close: "</footer>" },
+];
+
+function sharedRegion(file, { open, close }) {
+  const html = readSiteFile(file);
+  const start = html.indexOf(open);
+  const end = html.indexOf(close, start);
+  assert.ok(start !== -1 && end !== -1, `${file} has no ${open} … ${close}`);
+  return html.slice(start, end).replaceAll('"nav-link active"', '"nav-link"');
+}
+
+for (const region of SHARED_REGIONS) {
+  describe(`shared ${region.name}`, () => {
+    for (const { file } of PAGES.filter(({ file }) => file !== REFERENCE)) {
+      it(`${file} matches ${REFERENCE}`, () => {
+        assert.equal(
+          sharedRegion(file, region),
+          sharedRegion(REFERENCE, region)
+        );
+      });
+    }
+  });
+}
+
+describe("navigation", () => {
+  const hrefs = ["/", "/work", "/publications", "/collaborate"];
+
+  for (const { route, file } of PAGES) {
+    for (const label of ["Primary", "Mobile primary"]) {
+      it(`${route} marks only itself active in the ${label} nav`, () => {
+        const links = loadPage(file).querySelectorAll(
+          `nav[aria-label="${label}"] .nav-link`
+        );
+        const own = route === "/" ? route : route.replace(/\/$/, "");
+
+        assert.deepEqual(
+          links.map((link) => link.getAttributeValue("href")),
+          hrefs
+        );
+        assert.deepEqual(
+          links
+            .filter((link) => link.classList.contains("active"))
+            .map((link) => link.getAttributeValue("href")),
+          hrefs.filter((href) => href === own)
+        );
+      });
+    }
+  }
+});

@@ -1,38 +1,43 @@
 # asimwaheed.com
 
-Personal website for [Asim Waheed](https://asimwaheed.com). Built with Astro —
-static output, no client-side JavaScript — and deployed on Cloudflare Pages.
+Personal website for [Asim Waheed](https://asimwaheed.com). Plain HTML and CSS in
+`public/`, served as is by Cloudflare Pages. The only JavaScript is the light/dark
+theme toggle.
 
 ## Development
 
-Requires Node.js >= 24 and [pnpm](https://pnpm.io). The Node major is pinned in
-`.nvmrc` (`nvm use` picks it up, and CI reads the same file); the pnpm version is
-pinned via the `packageManager` field in `package.json`, so `corepack enable`
-will use it automatically, or install pnpm globally (`npm i -g pnpm`).
+```zsh
+pnpm run dev      # serve public/ at http://localhost:4321 (needs python3)
+```
+
+The checks require Node.js >= 24 and [pnpm](https://pnpm.io). The Node major is
+pinned in `.nvmrc` (`nvm use` picks it up, and CI reads the same file); the pnpm
+version is pinned via the `packageManager` field in `package.json`.
 
 ```zsh
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm run dev      # dev server at http://localhost:4321
-pnpm run build    # production build to dist/
-pnpm run test     # Vitest (build tests need dist/ — run build first)
-pnpm run ci       # full local CI: lint, format, markdownlint, typecheck, build, test
+pnpm run check      # Biome: lint and format check for CSS, JS, and JSON
+pnpm run check:fix  # same, applying fixes
+pnpm run test       # tests against the files in public/
+pnpm run ci         # check + test
+pnpm run build      # copy public/ to dist/, the directory Cloudflare deploys
 ```
 
-Content lives in `src/content/` (work timeline as Markdown, publications as JSON);
-layout and components in `src/layouts/` and `src/components/`; design tokens in
-`src/styles/tokens.css`. Tests in `tests/` assert against both `src/lib/` logic
-and the built HTML in `dist/`.
+Each page is one HTML file: `public/index.html`, `public/work/index.html`, and so on.
+The head, masthead, and footer are repeated in every page; a test fails if the copies
+differ. Styles are in `public/css/`, with design tokens in `public/css/tokens.css`.
 
 ## CI & Security
 
-GitHub Actions run lint/typecheck/build/test and `pnpm audit` on every push and PR,
-with dependency review on PRs and CodeQL when JS/TS/Astro source changes. Dependabot
-opens grouped weekly update PRs; minor/patch updates auto-merge once CI passes.
-Actions are pinned to commit SHAs (enforced by the repository's SHA-pinning setting),
-and HTTP security headers ship via `public/_headers`.
+GitHub Actions run the checks and `pnpm audit` on every push and PR, with dependency
+review on PRs and CodeQL when JavaScript changes. Dependabot opens grouped weekly
+update PRs; minor/patch updates auto-merge once CI passes. Actions are pinned to
+commit SHAs (enforced by the repository's SHA-pinning setting), and HTTP security
+headers ship via `public/_headers`.
 
 ## License
 
 Code is MIT-licensed; see [LICENSE](LICENSE). Site content — prose, publications
 data, photographs, signature, and CV — is copyright Asim Waheed, all rights
-reserved, as recorded in [NOTICE](NOTICE).
+reserved, and the fonts are under the SIL Open Font License, as recorded in
+[NOTICE](NOTICE).
