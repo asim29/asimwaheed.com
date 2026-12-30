@@ -1,0 +1,22 @@
+/* flow-root contains the float without a clearfix pseudo-element. */
+.intro {
+  display: flow-root;
+}
+
+/* Sized by the width and height attributes on the <img>. */
+.intro-photo {
+  float: right;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-left: var(--space-6);
+  margin-bottom: var(--space-4);
+  display: block;
+  box-shadow: 0 0 0 1px var(--color-border-subtle);
+}
+
+@media (width <= 768px) {
+  .intro-photo {
+    float: none;
+    margin: 0 auto var(--space-4);
+  }
+}

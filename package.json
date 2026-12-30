@@ -2,68 +2,21 @@
   "name": "asimwaheed.com",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
   "packageManager": "pnpm@11.17.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "check": "astro check",
-    "lint": "eslint . && stylelint 'src/**/*.css'",
-    "lint:fix": "eslint --fix . && stylelint --fix 'src/**/*.css'",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "markdownlint": "markdownlint '**/*.md' --ignore-path .gitignore",
-    "markdownlint:fix": "markdownlint --fix '**/*.md' --ignore-path .gitignore",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "ci": "pnpm run lint && pnpm run format:check && pnpm run markdownlint && pnpm run check && pnpm run build && pnpm run test",
-    "prepare": "husky"
+    "dev": "python3 -m http.server 4321 --bind 127.0.0.1 --directory public",
+    "build": "rm -rf dist && cp -R public dist",
+    "check": "biome check --error-on-warnings",
+    "check:fix": "biome check --write",
+    "test": "node --test \"tests/*.test.js\"",
+    "ci": "pnpm run check && pnpm run test"
   },
   "engines": {
     "node": ">=24"
   },
-  "dependencies": {
-    "@astrojs/markdown-remark": "^7.4.0",
-    "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.4",
-    "sharp": "^0.35.6"
-  },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0",
-    "eslint-plugin-astro": "^3.2.3",
-    "html-validate": "^11.30.0",
-    "husky": "^9.1.7",
-    "linkedom": "^0.18.15",
-    "lint-staged": "^17.7.1",
-    "markdownlint-cli": "^0.50.1",
-    "prettier": "^3.10.3",
-    "prettier-plugin-astro": "^1.1.2",
-    "rehype-external-links": "^3.0.0",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard": "^40.0.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0",
-    "vitest": "^5.1.2",
-    "zod": "^4.6.7"
-  },
-  "lint-staged": {
-    "*.{ts,astro,js,mjs}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.css": [
-      "stylelint --fix --allow-empty-input",
-      "prettier --write"
-    ],
-    "*.md": [
-      "markdownlint --fix",
-      "prettier --write"
-    ],
-    "*.json": [
-      "prettier --write"
-    ]
+    "@biomejs/biome": "^2.6.12",
+    "html-validate": "^11.30.0"
   }
 }

@@ -1,0 +1,99 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { HtmlValidate } from "html-validate";
+
+import {
+  attributeOf,
+  loadPage,
+  ORIGIN,
+  PAGES,
+  readSiteFile,
+  siteFiles,
+  VALIDATOR_CONFIG,
+} from "./lib/site.js";
+
+const htmlValidate = new HtmlValidate(VALIDATOR_CONFIG);
+
+it("PAGES lists every HTML file in the site", () => {
+  assert.deepEqual(
+    siteFiles("**/*.html"),
+    PAGES.map(({ file }) => file).toSorted()
+  );
+});
+
+it("the sitemap lists every page except the 404", () => {
+  const locations = readSiteFile("sitemap-0.xml")
+    .split("<loc>")
+    .slice(1)
+    .map((rest) => rest.slice(0, rest.indexOf("</loc>")));
+
+  assert.deepEqual(
+    locations.toSorted(),
+    PAGES.filter(({ file }) => file !== "404.html")
+      .map(({ route }) => `${ORIGIN}${route}`)
+      .toSorted()
+  );
+});
+
+for (const { route, file, title } of PAGES) {
+  describe(route, () => {
+    const page = loadPage(file);
+
+    it("is valid HTML", async () => {
+      const report = await htmlValidate.validateString(readSiteFile(file));
+      const messages = report.results.flatMap((result) =>
+        result.messages.map(
+          ({ ruleId, line, message }) => `${ruleId} (line ${line}): ${message}`
+        )
+      );
+      assert.deepEqual(messages, []);
+    });
+
+    it("carries its title in <title>, og:title and exactly one h1", () => {
+      assert.equal(page.querySelector("title")?.textContent, title);
+      assert.equal(
+        attributeOf(page, 'meta[property="og:title"]', "content"),
+        title
+      );
+      assert.deepEqual(
+        page.querySelectorAll("h1").map((h1) => h1.textContent.trim()),
+        [title]
+      );
+    });
+
+    it("declares lang, charset, and viewport", () => {
+      assert.equal(attributeOf(page, "html", "lang"), "en");
+      assert.ok(page.querySelector("meta[charset]"));
+      assert.ok(page.querySelector('meta[name="viewport"]'));
+    });
+
+    it("has a meta description, repeated in og:description", () => {
+      const description = attributeOf(
+        page,
+        'meta[name="description"]',
+        "content"
+      );
+      assert.ok(description);
+      assert.equal(
+        attributeOf(page, 'meta[property="og:description"]', "content"),
+        description
+      );
+    });
+
+    it("has its own address as canonical URL and og:url", () => {
+      const canonical = attributeOf(page, 'link[rel="canonical"]', "href");
+      assert.equal(canonical, `${ORIGIN}${route}`);
+      assert.equal(
+        attributeOf(page, 'meta[property="og:url"]', "content"),
+        canonical
+      );
+    });
+
+    it("gives every image alt text", () => {
+      for (const image of page.querySelectorAll("img")) {
+        assert.ok(image.getAttributeValue("alt"));
+      }
+    });
+  });
+}
