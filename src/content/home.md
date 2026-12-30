@@ -12,7 +12,7 @@ and
 See my **[work](/work)** if you're curious how I ended up here.
 
 My **research** lies at the intersection of machine learning security, privacy, and fairness.
-I study specific points across this pipeline, with a recurring focus on how theoretical ideas interact and translate into real systems.
+Lately, I've been working on content watermarking, model provenance, and adversarial evaluation of AI systems.
 
 A **central theme** of my work is standardization: building frameworks, tools, and evaluation methodologies that make research results easier to reproduce, compare, and apply in practice.
 Through this, I aim to bridge the gap between academic research and industry by turning fragmented insights into usable, well-defined systems.

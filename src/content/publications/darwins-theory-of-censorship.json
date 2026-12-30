@@ -6,7 +6,8 @@
     "Diogo Barradas",
     "Zachary Weinberg"
   ],
-  "venue": "WPES Workshop",
+  "equalContribution": ["Asim Waheed", "Sara Qunaibi"],
+  "venue": "Workshop on Privacy in the Electronic Society (WPES)",
   "year": 2022,
   "links": {
     "paper": "https://dl.acm.org/doi/10.1145/3559613.3563206",

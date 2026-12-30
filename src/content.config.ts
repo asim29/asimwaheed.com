@@ -8,6 +8,7 @@ const publications = defineCollection({
     title: z.string(),
     kind: z.enum(["peer-reviewed", "preprint"]).default("peer-reviewed"),
     authors: z.array(z.string()),
+    equalContribution: z.array(z.string()).optional(),
     venue: z.string(),
     year: z.number(),
     links: z.record(z.string(), z.string()).optional(),

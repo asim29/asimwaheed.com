@@ -14,6 +14,7 @@
   "year": 2021,
   "links": {
     "paper": "https://www.usenix.org/conference/usenixsecurity21/presentation/azizi",
-    "arxiv": "https://arxiv.org/abs/2103.04264"
+    "arxiv": "https://arxiv.org/abs/2103.04264",
+    "code": "https://github.com/reza321/T-Miner"
   }
 }

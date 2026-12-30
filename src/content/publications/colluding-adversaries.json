@@ -5,6 +5,7 @@
   "year": 2026,
   "links": {
     "paper": "https://www.usenix.org/conference/usenixsecurity26/presentation/duddu",
-    "arxiv": "https://arxiv.org/abs/2606.10091"
+    "arxiv": "https://arxiv.org/abs/2606.10091",
+    "artifact": "https://doi.org/10.5281/zenodo.20429643"
   }
 }
