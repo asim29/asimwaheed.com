@@ -1,24 +1,25 @@
 ---
 layout: ../layouts/BaseLayout.astro
 title: Collaborate
+description: Research collaboration, ML security consulting, and student mentoring.
 ---
 
 ## Joint Research
 
-I’m interested in researching AI security, privacy, and fairness to better understand how machine learning systems can be misused or pushed outside their intended behavior in practice.
-I’m very open to cross-disciplinary collaboration, and I’m always glad to work with people approaching these questions from different angles.
+I enjoy collaborating on problems in ML security, privacy, and fairness, especially work that takes empirical evaluation seriously and stays honest about what happens outside clean benchmark settings.
+I work best in collaborations that are direct and discussion-driven rather than overly formal, and I'm always glad to team up across adjacent areas (some of my favorite projects started in domains like Android security and censorship measurement that weren't originally mine).
 
 ## Consulting
 
-I work with teams to analyze and clarify security and privacy risks in machine learning systems.
-This often includes refining threat models, stress-testing existing defenses, and identifying where assumptions break down under real-world constraints.
+I work with teams building or deploying ML systems who want a clear-eyed look at their security and privacy risks.
+Usually that means tightening threat models, stress-testing defenses before an attacker does, and separating risks that actually apply to your setup from whatever is trending on arXiv that week.
 
 ## Mentoring
 
-I enjoy chatting with students and early-career researchers about research direction and career choices.
-In the past I've especially enjoyed conversations with students from my alma mater, LUMS, or those considering paths in ML security and privacy.
+I'm happy to chat with students and early-career researchers about research direction, grad school applications, and whether a PhD even makes sense for what they want to do.
+I especially enjoy hearing from students at my alma mater, LUMS, or anyone trying to break into ML security and privacy.
 
 ## Reaching Out
 
-If any of this resonates, feel free to reach out by email.
-A short note with a bit of context is more than enough.
+If any of this sounds useful, send me an [email](mailto:contact@asimwaheed.com).
+No formal pitch needed. A short note with a bit of context is more than enough.

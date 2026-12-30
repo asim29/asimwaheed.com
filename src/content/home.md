@@ -1,20 +1,15 @@
 Hi, I'm **Asim** (/ˈɑːsɪm/).
-I'm pursuing a PhD in Computer Science at the
-[University of Waterloo](https://cs.uwaterloo.ca/),
-where I work on making machine learning systems more trustworthy.
-I'm part of the
+I'm a Computer Science PhD student at the
+[University of Waterloo](https://cs.uwaterloo.ca/) in the
 [Cryptography, Security, and Privacy Group (CrySP)](https://crysp.uwaterloo.ca/),
-supervised by
+advised by
 [Florian Kerschbaum](https://cs.uwaterloo.ca/~fkerschb/)
 and
 [N. Asokan](https://asokan.org/asokan/).
 
-See my **[work](/work)** if you're curious how I ended up here.
+I work on machine learning security and privacy, focusing on whether the field's core building blocks actually hold up under realistic assumptions.
+Lately, that means audio watermarking, LLM fingerprinting, and stress-testing LLM-as-a-judge setups that break the moment an attacker knows there's a judge.
 
-My **research** lies at the intersection of machine learning security, privacy, and fairness.
-Lately, I've been working on content watermarking, model provenance, and adversarial evaluation of AI systems.
+Earlier projects of mine include ownership verification for graph neural networks ([GrOVe](https://www.computer.org/csdl/proceedings-article/sp/2024/313000a050/1RjEaorRYLC)), ML-based Android API auditing, and [Amulet](https://github.com/ssg-research/amulet), an open-source library for benchmarking ML attacks and defenses without wrestling a dozen incompatible research repos.
 
-A **central theme** of my work is standardization: building frameworks, tools, and evaluation methodologies that make research results easier to reproduce, compare, and apply in practice.
-Through this, I aim to bridge the gap between academic research and industry by turning fragmented insights into usable, well-defined systems.
-
-You can find a list of my **[publications here](/publications)**.
+If you're curious how I ended up here, see my [work](/work), or browse my [publications](/publications).
