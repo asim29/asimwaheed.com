@@ -8,7 +8,7 @@ export const SITE = {
 
   // Shown in the footer. Tracks content revisions rather than deploys, so it is
   // set by hand — a build date would call a dependency bump a content update.
-  lastUpdated: "December 2026",
+  lastUpdated: "January 2026",
 
   email: "contact@asimwaheed.com",
 
