@@ -47,4 +47,15 @@ describe("/work/", () => {
       ends.map((end) => (end === "present" ? Infinity : Number(end)))
     );
   });
+
+  it("gives every timeline entry one date and one role heading without links", () => {
+    const entries =
+      loadPage("work/index.html").querySelectorAll(".timeline > li");
+    assert.ok(entries.length > 0);
+    for (const entry of entries) {
+      assert.equal(entry.querySelectorAll(".timeline-dates").length, 1);
+      assert.equal(entry.querySelectorAll("h2").length, 1, entry.textContent);
+      assert.equal(entry.querySelectorAll("h2 a").length, 0, entry.textContent);
+    }
+  });
 });

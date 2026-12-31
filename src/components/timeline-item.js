@@ -1,11 +1,9 @@
-export function timelineItem(dates, text) {
-  return `<div class="timeline-item">
-  <div class="timeline-marker"></div>
-  <div class="timeline-content">
-    <div class="timeline-dates">${dates}</div>
-    <p>
-      ${text}
-    </p>
-  </div>
-</div>`;
+export function timelineItem(dates, role, text) {
+  return `<li class="timeline-entry">
+  <div class="timeline-dates">${dates}</div>
+  <h2 class="timeline-role">${role}</h2>
+  <p>
+    ${text}
+  </p>
+</li>`;
 }

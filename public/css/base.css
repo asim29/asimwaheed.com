@@ -142,6 +142,13 @@ samp {
   font-size: var(--font-size-sm);
 }
 
+.paper {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+}
+
 /* Reaches the accessibility tree while occupying no space. `clip-path` alone
    would leave the element in the layout, so the 1px box and absolute position
    carry the collapse. */

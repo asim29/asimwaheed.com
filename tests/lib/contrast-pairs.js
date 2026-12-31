@@ -39,7 +39,7 @@ export const PAIRS = [
   ...text("text-muted", [manila], "count line, year-rail labels"),
   ...text("text-muted", [recessed], "inactive tab label"),
   ...text("text-muted", [collapsed], "collapsed card year and venue"),
-  ...text("link", [onPage], "body links, organisation names"),
+  ...text("link", [onPage], "body links"),
   ...text("link", [card], "paper, arXiv, code, CV and email links"),
   ...text("link-hover", [onPage, card], "hovered link"),
   ...text("on-accent-fill", ["--color-accent-fill"], "pronunciation pill"),

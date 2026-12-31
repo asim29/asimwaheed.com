@@ -34,7 +34,8 @@ update `LAST_UPDATED` in `src/site.js`. Each group is shown newest year first; p
 keep their order in the file. A trailing `*` on an author's name marks equal contribution. `links`
 are shown in the order written.
 
-- The timeline in `src/pages/work.js` runs newest first.
+- The timeline in `src/pages/work.js` runs newest first. Each entry has one `<h2>` naming the
+  role and the organisation.
 - Links to other sites take `target="_blank" rel="noopener noreferrer"`.
 - "Last updated" in the footer is set by hand and tracks content changes, not deploys.
 - `public/images/AsimPhoto-276.webp` and `-552.webp` are the 1x and 2x portraits on the home page,
@@ -109,8 +110,10 @@ exception is `::selection`, which pins `--color-slate-950` because amber is iden
 themes and its ink must not flip.
 
 **Colour means "interactive"; weight means "important".** Links in running text take `--color-link`
-and a softened 1px underline, set once in `base.css` and held to 3:1 by test. Masthead and footer
-links are ink with no underline at rest, because their position identifies them. `<strong>` is
+and a softened 1px underline, set once in `base.css` and held to 3:1 by test. In `<main>`, rust plus
+underline always marks a link, and headings carry no links: timeline role headings and paper titles
+are plain ink. Masthead and footer links are ink with no underline at rest, because their position
+identifies them. `<strong>` is
 weight-only. Content mixes bold words and bold links, so colouring `strong` renders identical markup
 two different ways and puts unclickable coloured words beside clickable ones. The web palette
 therefore omits `--color-emphasis-text`, which is written for documents and slides where nothing
@@ -133,6 +136,10 @@ lives in `base.css` so native UI follows a pinned theme.
 `background: var(--texture-paper) var(--color-bg)`. Only the page takes it; cards and the folder
 stay smooth. Its tiles are in `public/textures/`, baked against `--color-bg`, so changing that
 colour or a tile means new tiles or new measurements in `tests/lib/texture-extremes.js`.
+
+`.paper` in `base.css` is the one raised surface for cards: thin edge, soft shadow, no texture. A
+component adds its own padding. On the Work page `.ruled` rules it like a notebook, one rule between
+line boxes, so nothing inside may add height in anything but whole `lh`.
 
 `--font-display` (serif) is for the greeting, site name, page titles and paper titles;
 `--font-heading` (sans) is for headings that organise a page. Body text is serif.
