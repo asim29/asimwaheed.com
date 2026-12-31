@@ -124,3 +124,36 @@ describe("self-hosted fonts", () => {
     assert.deepEqual(declared.toSorted(), siteFiles("fonts/*.woff2"));
   });
 });
+
+// A url() that matches no file fails without any error. Root-relative also keeps
+// it inside the CSP's img-src 'self'.
+describe("paper texture", () => {
+  const tokens = readSiteFile("css/tokens.css");
+
+  it("names exactly the tiles that are shipped, from the site root", () => {
+    const named = tokens
+      .split("url(")
+      .slice(1)
+      .map((rest) => rest.slice(0, rest.indexOf(")")));
+    assert.deepEqual(
+      [...new Set(named)].toSorted(),
+      siteFiles("textures/*").map((file) => `"/${file}"`)
+    );
+  });
+});
+
+// The role tokens point at the family tokens rather than naming fonts, so they
+// pick up the stacks fonts.css overrides, fallback faces included.
+describe("font roles", () => {
+  const tokens = readSiteFile("css/tokens.css");
+
+  for (const [role, family] of [
+    ["--font-heading", "--font-sans"],
+    ["--font-display", "--font-serif"],
+  ]) {
+    it(`${role} follows ${family}`, () => {
+      assert.ok(tokens.includes(`${role}: var(${family});`));
+      assert.ok(!FONTS_CSS.includes(`${role}:`));
+    });
+  }
+});

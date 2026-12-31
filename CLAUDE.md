@@ -93,10 +93,11 @@ check that runs on _every_ PR may be required, which is why path-filtered CodeQL
 Consume tokens for every color, spacing, and typography value; no raw hex or magic numbers in
 component CSS.
 
-**`public/css/tokens.css` is generated — never hand-edit it.** It is copied verbatim from
-`BrandGuidelines/css/tokens.css`, itself emitted from OKLCH seeds by `BrandGuidelines/tools/palette`
-with contrast verified. To change a color, edit the seed, regenerate with `--apply`, and re-copy
-the file with its provenance header. `biome.json` excludes it, so re-copying never lands in diff.
+**`public/css/tokens.css` is generated — never hand-edit it.** The palette tool,
+`BrandGuidelines/tools/palette`, emits it from OKLCH seeds with contrast verified. To change a
+color, edit the seed and regenerate with `--apply`, keeping the file's provenance header. The
+site's copy is ahead of the brand repo's `css/tokens.css`, so copying that file over it loses
+values. `biome.json` excludes it, so regenerating never lands in diff.
 
 Two token layers: primitive ramps (`50`→`950` on one perceptual lightness scale) and semantic
 roles (`--color-text`, `--color-link`, …). **Consume roles, not ramp steps** — only roles carry
@@ -118,6 +119,11 @@ position on every page, and have enough visual mass to read as a hue.
 Dark theme: `prefers-color-scheme` by default, overridden by `[data-theme]` on `<html>` from the
 script in `public/js/theme.js`. Component CSS needs no light/dark branches. `color-scheme`
 lives in `base.css` so native UI follows a pinned theme.
+
+`--texture-paper` is the page's paper grain, one background layer to write before the colour:
+`background: var(--texture-paper) var(--color-bg)`. Only the page takes it; cards and the folder
+stay smooth. Its tiles are in `public/textures/`, baked against `--color-bg`, so changing that
+colour or a tile means new tiles or new measurements in `tests/lib/texture-extremes.js`.
 
 Not every literal is a defect — a one-off with no shared decision behind it beats a token used
 once. Breakpoints stay literal: `var()` is invalid in a `@media` prelude.

@@ -1,7 +1,7 @@
-/* GENERATED FILE — copied verbatim from BrandGuidelines/css/tokens.css.
-   Do not hand-edit: change the OKLCH seed in BrandGuidelines/tools/palette,
-   regenerate with `--apply`, then re-copy. Edits here are lost on regeneration.
-   Excluded in biome.json so re-copying never lands in diff. */
+/* GENERATED FILE. Do not hand-edit: change the seeds or role maps in the palette
+   tool and regenerate. Built by a copy of BrandGuidelines/tools/palette whose seeds
+   are ahead of the brand repository's css/tokens.css. Excluded in biome.json so
+   regenerating never lands in diff. */
 :root {
   /* Primitives - raw ramps */
   --color-slate-50: #F5F6F7;
@@ -16,17 +16,22 @@
   --color-slate-900: #2A364E;
   --color-slate-950: #1E2A40;
 
-  --color-paper-50: #FAF5ED;
-  --color-paper-100: #EFEAE2;
-  --color-paper-200: #DCD7CF;
-  --color-paper-300: #C4C0B8;
-  --color-paper-400: #AAA69E;
-  --color-paper-500: #928E87;
-  --color-paper-600: #7A766E;
-  --color-paper-700: #635F58;
-  --color-paper-800: #4D4943;
-  --color-paper-900: #3A3630;
-  --color-paper-950: #2D2A24;
+  --color-paper-25: #FCFAF2;
+  --color-paper-50: #F9F4E9;
+  --color-paper-100: #F1EADE;
+  --color-paper-150: #ECDDC1;
+  --color-paper-200: #E3D0B0;
+  --color-paper-250: #DAD0C2;
+  --color-paper-300: #D1C1A7;
+  --color-paper-400: #B3A99A;
+  --color-paper-500: #968E81;
+  --color-paper-600: #766F63;
+  --color-paper-700: #5C564B;
+  --color-paper-800: #4B4439;
+  --color-paper-850: #3C362F;
+  --color-paper-900: #332B23;
+  --color-paper-950: #27231E;
+  --color-paper-975: #201D19;
 
   --color-blue-50: #EFF6FF;
   --color-blue-100: #DDEBFF;
@@ -88,6 +93,19 @@
   --color-amber-900: #4E2F00;
   --color-amber-950: #3E2400;
 
+  --color-rust-50: #FBF4F1;
+  --color-rust-100: #F7E7E2;
+  --color-rust-200: #EFD1C6;
+  --color-rust-300: #E6B3A1;
+  --color-rust-400: #DB9178;
+  --color-rust-450: #D17D5C;
+  --color-rust-500: #C97557;
+  --color-rust-600: #B25939;
+  --color-rust-700: #984121;
+  --color-rust-800: #7D2C08;
+  --color-rust-900: #621A00;
+  --color-rust-950: #4F1100;
+
   --color-raspberry-50: #FDF3F4;
   --color-raspberry-100: #FBE5E7;
   --color-raspberry-200: #F7CBD0;
@@ -124,30 +142,158 @@
   --color-violet-900: #640059;
   --color-violet-950: #500047;
 
-  /* Semantic roles - light theme */
-  --color-bg: var(--color-paper-50);
-  --color-surface: var(--color-slate-200);
-  --color-surface-muted: var(--color-slate-300);
-  --color-text: var(--color-slate-950);
-  --color-text-muted: var(--color-slate-700);
-  --color-text-subtle: var(--color-slate-600);
-  --color-border: var(--color-slate-300);
-  --color-border-subtle: var(--color-slate-200);
-  --color-border-strong: var(--color-slate-900);
-  --color-link: var(--color-teal-700);
-  --color-link-hover: var(--color-aqua-600);
-  --color-emphasis: var(--color-violet-700);
-  --color-emphasis-fill: var(--color-violet-700);
-  --color-emphasis-text: var(--color-violet-700);
-  --color-on-emphasis: var(--color-paper-50);
-  --color-spark: var(--color-aqua-500);
-  --color-success: var(--color-green-800);
-  --color-error: var(--color-red-700);
-  --color-warning: var(--color-amber-600);
-  --color-highlight: var(--color-amber-300);
-  --color-wash-neutral: var(--color-slate-200);
-  --color-wash-info: var(--color-blue-100);
-  --color-wash-seed: var(--color-amber-100);
+  /* Per-canvas rungs.
+     Every role names both of its values: append -on-light or -on-dark to any role
+     token to reach the value it takes on that canvas. The --color-<role> tokens
+     below are only ever mappings onto these, which is what lets a dark theme or an
+     inverted region re-map a role instead of restating a primitive. Use
+     --color-<role>; reach for a rung only when re-mapping. */
+  --color-bg-on-light: var(--color-paper-50);
+  --color-bg-on-dark: var(--color-paper-975);
+  --color-surface-on-light: var(--color-paper-150);
+  --color-surface-on-dark: var(--color-paper-900);
+  --color-surface-raised-on-light: var(--color-paper-25);
+  --color-surface-raised-on-dark: var(--color-paper-950);
+  --color-surface-muted-on-light: var(--color-paper-200);
+  --color-surface-muted-on-dark: var(--color-paper-950);
+  --color-surface-chip-on-light: var(--color-paper-100);
+  --color-surface-chip-on-dark: var(--color-paper-900);
+  --color-surface-print-on-light: var(--color-paper-25);
+  --color-surface-print-on-dark: var(--color-paper-250);
+  --color-text-on-light: var(--color-paper-975);
+  --color-text-on-dark: var(--color-paper-100);
+  --color-text-muted-on-light: var(--color-paper-700);
+  --color-text-muted-on-dark: var(--color-paper-400);
+  --color-text-subtle-on-light: var(--color-paper-600);
+  --color-text-subtle-on-dark: var(--color-paper-500);
+  --color-border-on-light: var(--color-paper-300);
+  --color-border-on-dark: var(--color-paper-800);
+  --color-border-subtle-on-light: var(--color-paper-150);
+  --color-border-subtle-on-dark: var(--color-paper-850);
+  --color-border-strong-on-light: var(--color-paper-900);
+  --color-border-strong-on-dark: var(--color-paper-500);
+  --color-link-on-light: var(--color-rust-700);
+  --color-link-on-dark: var(--color-rust-450);
+  --color-link-hover-on-light: var(--color-rust-800);
+  --color-link-hover-on-dark: var(--color-rust-300);
+  --color-accent-on-light: var(--color-rust-700);
+  --color-accent-on-dark: var(--color-rust-450);
+  --color-accent-fill-on-light: var(--color-paper-150);
+  --color-accent-fill-on-dark: var(--color-rust-450);
+  --color-on-accent-fill-on-light: var(--color-rust-800);
+  --color-on-accent-fill-on-dark: var(--color-rust-950);
+  --color-emphasis-on-light: var(--color-violet-700);
+  --color-emphasis-on-dark: var(--color-violet-400);
+  --color-emphasis-fill-on-light: var(--color-violet-700);
+  --color-emphasis-fill-on-dark: var(--color-violet-600);
+  --color-emphasis-text-on-light: var(--color-violet-700);
+  --color-emphasis-text-on-dark: var(--color-violet-400);
+  --color-term-on-light: var(--color-blue-800);
+  --color-term-on-dark: var(--color-blue-400);
+  --color-on-emphasis-on-light: var(--color-paper-50);
+  --color-on-emphasis-on-dark: var(--color-paper-50);
+  --color-spark-on-light: var(--color-aqua-500);
+  --color-spark-on-dark: var(--color-aqua-400);
+  --color-success-on-light: var(--color-green-800);
+  --color-success-on-dark: var(--color-green-400);
+  --color-error-on-light: var(--color-red-700);
+  --color-error-on-dark: var(--color-red-400);
+  --color-warning-on-light: var(--color-amber-600);
+  --color-warning-on-dark: var(--color-amber-400);
+  --color-highlight-on-light: var(--color-amber-300);
+  --color-highlight-on-dark: var(--color-amber-300);
+  --color-wash-neutral-on-light: var(--color-paper-150);
+  --color-wash-neutral-on-dark: var(--color-paper-900);
+  --color-wash-info-on-light: var(--color-blue-100);
+  --color-wash-info-on-dark: var(--color-blue-900);
+  --color-wash-example-on-light: var(--color-amber-100);
+  --color-wash-example-on-dark: var(--color-amber-900);
+  --color-wash-success-on-light: var(--color-green-100);
+  --color-wash-success-on-dark: var(--color-green-900);
+  --color-wash-error-on-light: var(--color-red-100);
+  --color-wash-error-on-dark: var(--color-red-900);
+  --color-cat-blue-on-light: var(--color-blue-800);
+  --color-cat-blue-on-dark: var(--color-blue-400);
+  --color-cat-amber-on-light: var(--color-amber-500);
+  --color-cat-amber-on-dark: var(--color-amber-400);
+  --color-cat-teal-on-light: var(--color-teal-700);
+  --color-cat-teal-on-dark: var(--color-teal-400);
+  --color-cat-raspberry-on-light: var(--color-raspberry-700);
+  --color-cat-raspberry-on-dark: var(--color-raspberry-400);
+  --color-cat-green-on-light: var(--color-green-800);
+  --color-cat-green-on-dark: var(--color-green-400);
+  --color-cat-violet-on-light: var(--color-violet-600);
+  --color-cat-violet-on-dark: var(--color-violet-400);
+  --color-entity-neutral-fill-on-light: var(--color-paper-200);
+  --color-entity-neutral-fill-on-dark: var(--color-paper-900);
+  --color-entity-adversary-on-light: var(--color-red-600);
+  --color-entity-adversary-on-dark: var(--color-red-400);
+  --color-entity-defender-on-light: var(--color-amber-500);
+  --color-entity-defender-on-dark: var(--color-amber-400);
+  --color-flow-data-on-light: var(--color-blue-600);
+  --color-flow-data-on-dark: var(--color-blue-400);
+  --color-flow-attack-on-light: var(--color-raspberry-600);
+  --color-flow-attack-on-dark: var(--color-raspberry-400);
+  --color-flow-defense-on-light: var(--color-amber-600);
+  --color-flow-defense-on-dark: var(--color-amber-400);
+  --color-flow-feedback-on-light: var(--color-blue-800);
+  --color-flow-feedback-on-dark: var(--color-blue-200);
+  --shadow-sm-on-light: 0 1px 3px color-mix(in srgb, var(--color-paper-800) 14%, transparent);
+  --shadow-sm-on-dark: 0 1px 3px color-mix(in srgb, black 35%, transparent);
+  --shadow-md-on-light: 0 1px 3px color-mix(in srgb, var(--color-paper-800) 10%, transparent), 0 8px 20px color-mix(in srgb, var(--color-paper-800) 14%, transparent);
+  --shadow-md-on-dark: 0 1px 3px color-mix(in srgb, black 30%, transparent), 0 8px 20px color-mix(in srgb, black 40%, transparent);
+  --texture-paper-on-light: url("/textures/paper-light.webp") 0 0 / 24rem;
+  --texture-paper-on-dark: url("/textures/paper-dark.webp") 0 0 / 24rem;
+
+  /* Roles, mapped to the light canvas */
+  --color-bg: var(--color-bg-on-light);
+  --color-surface: var(--color-surface-on-light);
+  --color-surface-raised: var(--color-surface-raised-on-light);
+  --color-surface-muted: var(--color-surface-muted-on-light);
+  --color-surface-chip: var(--color-surface-chip-on-light);
+  --color-surface-print: var(--color-surface-print-on-light);
+  --color-text: var(--color-text-on-light);
+  --color-text-muted: var(--color-text-muted-on-light);
+  --color-text-subtle: var(--color-text-subtle-on-light);
+  --color-border: var(--color-border-on-light);
+  --color-border-subtle: var(--color-border-subtle-on-light);
+  --color-border-strong: var(--color-border-strong-on-light);
+  --color-link: var(--color-link-on-light);
+  --color-link-hover: var(--color-link-hover-on-light);
+  --color-accent: var(--color-accent-on-light);
+  --color-accent-fill: var(--color-accent-fill-on-light);
+  --color-on-accent-fill: var(--color-on-accent-fill-on-light);
+  --color-emphasis: var(--color-emphasis-on-light);
+  --color-emphasis-fill: var(--color-emphasis-fill-on-light);
+  --color-emphasis-text: var(--color-emphasis-text-on-light);
+  --color-term: var(--color-term-on-light);
+  --color-on-emphasis: var(--color-on-emphasis-on-light);
+  --color-spark: var(--color-spark-on-light);
+  --color-success: var(--color-success-on-light);
+  --color-error: var(--color-error-on-light);
+  --color-warning: var(--color-warning-on-light);
+  --color-highlight: var(--color-highlight-on-light);
+  --color-wash-neutral: var(--color-wash-neutral-on-light);
+  --color-wash-info: var(--color-wash-info-on-light);
+  --color-wash-example: var(--color-wash-example-on-light);
+  --color-wash-success: var(--color-wash-success-on-light);
+  --color-wash-error: var(--color-wash-error-on-light);
+  --color-cat-blue: var(--color-cat-blue-on-light);
+  --color-cat-amber: var(--color-cat-amber-on-light);
+  --color-cat-teal: var(--color-cat-teal-on-light);
+  --color-cat-raspberry: var(--color-cat-raspberry-on-light);
+  --color-cat-green: var(--color-cat-green-on-light);
+  --color-cat-violet: var(--color-cat-violet-on-light);
+  --color-entity-neutral-fill: var(--color-entity-neutral-fill-on-light);
+  --color-entity-adversary: var(--color-entity-adversary-on-light);
+  --color-entity-defender: var(--color-entity-defender-on-light);
+  --color-flow-data: var(--color-flow-data-on-light);
+  --color-flow-attack: var(--color-flow-attack-on-light);
+  --color-flow-defense: var(--color-flow-defense-on-light);
+  --color-flow-feedback: var(--color-flow-feedback-on-light);
+  --shadow-sm: var(--shadow-sm-on-light);
+  --shadow-md: var(--shadow-md-on-light);
+  --texture-paper: var(--texture-paper-on-light);
 
   /* Typography - font families */
   --font-sans: "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont,
@@ -156,15 +302,18 @@
   --font-mono: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-serif);
+
   /* Typography - sizes */
   --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 1.875rem;
-  --font-size-4xl: 2.25rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.875rem;
+  --font-size-3xl: 2.0625rem;
+  --font-size-4xl: 2.375rem;
 
   /* Typography - weights */
   --font-weight-regular: 400;
@@ -174,10 +323,10 @@
 
   /* Typography - line heights */
   --line-height-tight: 1.25;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.65;
+  --line-height-normal: 1.45;
+  --line-height-relaxed: 1.6;
 
-  /* Spacing - 4px base, 8px grid */
+  /* Spacing */
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -187,71 +336,130 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
+  --space-9: 6rem;
 
   /* Radii */
   --radius-none: 0;
   --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
 
   /* Max widths */
-  --max-width-xs: 32rem;
+  --max-width-xs: 34rem;
   --max-width-sm: 40rem;
   --max-width-md: 48rem;
-  --max-width-lg: 64rem;
+  --max-width-lg: 57rem;
 }
 
 /* Dark theme: follows the OS preference, or force with [data-theme] */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg: var(--color-slate-950);
-    --color-surface: var(--color-slate-900);
-    --color-surface-muted: var(--color-slate-800);
-    --color-text: var(--color-paper-100);
-    --color-text-muted: var(--color-slate-300);
-    --color-text-subtle: var(--color-slate-400);
-    --color-border: var(--color-slate-700);
-    --color-border-subtle: var(--color-slate-800);
-    --color-border-strong: var(--color-slate-500);
-    --color-link: var(--color-aqua-400);
-    --color-link-hover: var(--color-aqua-300);
-    --color-emphasis: var(--color-violet-400);
-    --color-emphasis-fill: var(--color-violet-600);
-    --color-emphasis-text: var(--color-violet-400);
-    --color-on-emphasis: var(--color-paper-50);
-    --color-spark: var(--color-aqua-400);
-    --color-success: var(--color-green-400);
-    --color-error: var(--color-red-400);
-    --color-warning: var(--color-amber-400);
-    --color-highlight: var(--color-amber-300);
-    --color-wash-neutral: var(--color-slate-800);
-    --color-wash-info: var(--color-blue-900);
-    --color-wash-seed: var(--color-amber-900);
+    --color-bg: var(--color-bg-on-dark);
+    --color-surface: var(--color-surface-on-dark);
+    --color-surface-raised: var(--color-surface-raised-on-dark);
+    --color-surface-muted: var(--color-surface-muted-on-dark);
+    --color-surface-chip: var(--color-surface-chip-on-dark);
+    --color-surface-print: var(--color-surface-print-on-dark);
+    --color-text: var(--color-text-on-dark);
+    --color-text-muted: var(--color-text-muted-on-dark);
+    --color-text-subtle: var(--color-text-subtle-on-dark);
+    --color-border: var(--color-border-on-dark);
+    --color-border-subtle: var(--color-border-subtle-on-dark);
+    --color-border-strong: var(--color-border-strong-on-dark);
+    --color-link: var(--color-link-on-dark);
+    --color-link-hover: var(--color-link-hover-on-dark);
+    --color-accent: var(--color-accent-on-dark);
+    --color-accent-fill: var(--color-accent-fill-on-dark);
+    --color-on-accent-fill: var(--color-on-accent-fill-on-dark);
+    --color-emphasis: var(--color-emphasis-on-dark);
+    --color-emphasis-fill: var(--color-emphasis-fill-on-dark);
+    --color-emphasis-text: var(--color-emphasis-text-on-dark);
+    --color-term: var(--color-term-on-dark);
+    --color-on-emphasis: var(--color-on-emphasis-on-dark);
+    --color-spark: var(--color-spark-on-dark);
+    --color-success: var(--color-success-on-dark);
+    --color-error: var(--color-error-on-dark);
+    --color-warning: var(--color-warning-on-dark);
+    --color-highlight: var(--color-highlight-on-dark);
+    --color-wash-neutral: var(--color-wash-neutral-on-dark);
+    --color-wash-info: var(--color-wash-info-on-dark);
+    --color-wash-example: var(--color-wash-example-on-dark);
+    --color-wash-success: var(--color-wash-success-on-dark);
+    --color-wash-error: var(--color-wash-error-on-dark);
+    --color-cat-blue: var(--color-cat-blue-on-dark);
+    --color-cat-amber: var(--color-cat-amber-on-dark);
+    --color-cat-teal: var(--color-cat-teal-on-dark);
+    --color-cat-raspberry: var(--color-cat-raspberry-on-dark);
+    --color-cat-green: var(--color-cat-green-on-dark);
+    --color-cat-violet: var(--color-cat-violet-on-dark);
+    --color-entity-neutral-fill: var(--color-entity-neutral-fill-on-dark);
+    --color-entity-adversary: var(--color-entity-adversary-on-dark);
+    --color-entity-defender: var(--color-entity-defender-on-dark);
+    --color-flow-data: var(--color-flow-data-on-dark);
+    --color-flow-attack: var(--color-flow-attack-on-dark);
+    --color-flow-defense: var(--color-flow-defense-on-dark);
+    --color-flow-feedback: var(--color-flow-feedback-on-dark);
+    --shadow-sm: var(--shadow-sm-on-dark);
+    --shadow-md: var(--shadow-md-on-dark);
+    --texture-paper: var(--texture-paper-on-dark);
   }
 }
 
 [data-theme="dark"] {
-  --color-bg: var(--color-slate-950);
-  --color-surface: var(--color-slate-900);
-  --color-surface-muted: var(--color-slate-800);
-  --color-text: var(--color-paper-100);
-  --color-text-muted: var(--color-slate-300);
-  --color-text-subtle: var(--color-slate-400);
-  --color-border: var(--color-slate-700);
-  --color-border-subtle: var(--color-slate-800);
-  --color-border-strong: var(--color-slate-500);
-  --color-link: var(--color-aqua-400);
-  --color-link-hover: var(--color-aqua-300);
-  --color-emphasis: var(--color-violet-400);
-  --color-emphasis-fill: var(--color-violet-600);
-  --color-emphasis-text: var(--color-violet-400);
-  --color-on-emphasis: var(--color-paper-50);
-  --color-spark: var(--color-aqua-400);
-  --color-success: var(--color-green-400);
-  --color-error: var(--color-red-400);
-  --color-warning: var(--color-amber-400);
-  --color-highlight: var(--color-amber-300);
-  --color-wash-neutral: var(--color-slate-800);
-  --color-wash-info: var(--color-blue-900);
-  --color-wash-seed: var(--color-amber-900);
+  --color-bg: var(--color-bg-on-dark);
+  --color-surface: var(--color-surface-on-dark);
+  --color-surface-raised: var(--color-surface-raised-on-dark);
+  --color-surface-muted: var(--color-surface-muted-on-dark);
+  --color-surface-chip: var(--color-surface-chip-on-dark);
+  --color-surface-print: var(--color-surface-print-on-dark);
+  --color-text: var(--color-text-on-dark);
+  --color-text-muted: var(--color-text-muted-on-dark);
+  --color-text-subtle: var(--color-text-subtle-on-dark);
+  --color-border: var(--color-border-on-dark);
+  --color-border-subtle: var(--color-border-subtle-on-dark);
+  --color-border-strong: var(--color-border-strong-on-dark);
+  --color-link: var(--color-link-on-dark);
+  --color-link-hover: var(--color-link-hover-on-dark);
+  --color-accent: var(--color-accent-on-dark);
+  --color-accent-fill: var(--color-accent-fill-on-dark);
+  --color-on-accent-fill: var(--color-on-accent-fill-on-dark);
+  --color-emphasis: var(--color-emphasis-on-dark);
+  --color-emphasis-fill: var(--color-emphasis-fill-on-dark);
+  --color-emphasis-text: var(--color-emphasis-text-on-dark);
+  --color-term: var(--color-term-on-dark);
+  --color-on-emphasis: var(--color-on-emphasis-on-dark);
+  --color-spark: var(--color-spark-on-dark);
+  --color-success: var(--color-success-on-dark);
+  --color-error: var(--color-error-on-dark);
+  --color-warning: var(--color-warning-on-dark);
+  --color-highlight: var(--color-highlight-on-dark);
+  --color-wash-neutral: var(--color-wash-neutral-on-dark);
+  --color-wash-info: var(--color-wash-info-on-dark);
+  --color-wash-example: var(--color-wash-example-on-dark);
+  --color-wash-success: var(--color-wash-success-on-dark);
+  --color-wash-error: var(--color-wash-error-on-dark);
+  --color-cat-blue: var(--color-cat-blue-on-dark);
+  --color-cat-amber: var(--color-cat-amber-on-dark);
+  --color-cat-teal: var(--color-cat-teal-on-dark);
+  --color-cat-raspberry: var(--color-cat-raspberry-on-dark);
+  --color-cat-green: var(--color-cat-green-on-dark);
+  --color-cat-violet: var(--color-cat-violet-on-dark);
+  --color-entity-neutral-fill: var(--color-entity-neutral-fill-on-dark);
+  --color-entity-adversary: var(--color-entity-adversary-on-dark);
+  --color-entity-defender: var(--color-entity-defender-on-dark);
+  --color-flow-data: var(--color-flow-data-on-dark);
+  --color-flow-attack: var(--color-flow-attack-on-dark);
+  --color-flow-defense: var(--color-flow-defense-on-dark);
+  --color-flow-feedback: var(--color-flow-feedback-on-dark);
+  --shadow-sm: var(--shadow-sm-on-dark);
+  --shadow-md: var(--shadow-md-on-dark);
+  --texture-paper: var(--texture-paper-on-dark);
+}
+
+/* The doubled selectors outrank both dark blocks. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  :root:root,
+  [data-theme][data-theme] {
+    --texture-paper: none;
+  }
 }

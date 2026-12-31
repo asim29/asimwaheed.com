@@ -30,8 +30,8 @@ export function head({ route, title, description, stylesheets = [] }) {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="sitemap" href="/sitemap-index.xml">
-    <meta name="theme-color" content="#FAF5ED" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1E2A40" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#F9F4E9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#201D19" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${OWNER}">
     <meta property="og:image" content="${ORIGIN}/images/AsimPhoto.jpg">
