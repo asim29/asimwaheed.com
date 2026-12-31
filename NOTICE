@@ -5,7 +5,7 @@ The source code of this repository — markup, styles, scripts, configuration,
 and tests — is licensed under the MIT License. See LICENSE.
 
 The site content is NOT covered by the MIT License. All prose, publications
-data, photographs, signature, and CV — the text of the HTML pages in public/,
+data, photographs, signature, and CV — the text in src/pages/ and src/data/,
 and everything under public/images/, public/cv/, and assets/ — is copyright
 Asim Waheed, all rights reserved.
 

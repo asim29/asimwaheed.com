@@ -1,0 +1,14 @@
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/work", label: "Work" },
+  { href: "/publications", label: "Publications" },
+  { href: "/collaborate", label: "Collaborate" },
+];
+
+export function navLinks(route) {
+  return LINKS.map(({ href, label }) => {
+    const own = href === "/" ? href : `${href}/`;
+    const active = own === route ? " active" : "";
+    return `<a class="nav-link${active}" href="${href}">${label}</a>`;
+  }).join("\n");
+}

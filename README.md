@@ -1,31 +1,31 @@
 # asimwaheed.com
 
-Personal website for [Asim Waheed](https://asimwaheed.com). Plain HTML and CSS in
-`public/`, served as is by Cloudflare Pages. The only JavaScript is the light/dark
+Personal website for [Asim Waheed](https://asimwaheed.com). Static HTML and CSS,
+built from `src/` and `public/` by a small Node script with no dependencies, and
+served by Cloudflare Pages. The only JavaScript visitors receive is the light/dark
 theme toggle.
 
 ## Development
 
-```zsh
-pnpm run dev      # serve public/ at http://localhost:4321 (needs python3)
-```
-
-The checks require Node.js >= 24 and [pnpm](https://pnpm.io). The Node major is
-pinned in `.nvmrc` (`nvm use` picks it up, and CI reads the same file); the pnpm
-version is pinned via the `packageManager` field in `package.json`.
+Requires Node.js >= 24 and [pnpm](https://pnpm.io). The Node major is pinned in
+`.nvmrc` (`nvm use` picks it up, and CI reads the same file); the pnpm version is
+pinned via the `packageManager` field in `package.json`.
 
 ```zsh
 pnpm install --frozen-lockfile --ignore-scripts
+pnpm run dev        # serve at http://localhost:4321, rebuilding on changes
 pnpm run check      # Biome: lint and format check for CSS, JS, and JSON
 pnpm run check:fix  # same, applying fixes
-pnpm run test       # tests against the files in public/
+pnpm run test       # build, then test the files in dist/
 pnpm run ci         # check + test
-pnpm run build      # copy public/ to dist/, the directory Cloudflare deploys
+pnpm run build      # write the site to dist/, the directory Cloudflare deploys
 ```
 
-Each page is one HTML file: `public/index.html`, `public/work/index.html`, and so on.
-The head, masthead, and footer are repeated in every page; a test fails if the copies
-differ. Styles are in `public/css/`, with design tokens in `public/css/tokens.css`.
+Pages are modules in `src/pages/`, shared markup is in `src/components/`, and
+publications are listed in `src/data/publications.js`. Files served unchanged are in
+`public/`. Styles are in `public/css/`, with design tokens in
+`public/css/tokens.css`. [CLAUDE.md](CLAUDE.md) describes how to add a page or a
+paper.
 
 ## CI & Security
 

@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { publication } from "../src/components/publication.js";
+import { publicationGroup } from "../src/components/publication-group.js";
+
+const PAPER = {
+  title: "A Paper",
+  authors: ["Ada Lovelace", "Asim Waheed"],
+  venue: "Some Venue",
+  year: 2025,
+  links: { paper: "https://example.org/paper" },
+};
+
+describe("publication", () => {
+  it("bolds only the site owner", () => {
+    const html = publication(PAPER);
+    assert.ok(html.includes("Ada Lovelace, <strong>Asim Waheed</strong><br>"));
+  });
+
+  it("explains the asterisk when an author contributed equally", () => {
+    const html = publication({
+      ...PAPER,
+      authors: ["Asim Waheed*", "Ada Lovelace*"],
+    });
+    assert.ok(
+      html.includes("<strong>Asim Waheed</strong>*, Ada Lovelace*<br>")
+    );
+    assert.ok(html.includes("Some Venue · 2025 · * equal contribution"));
+    assert.ok(!publication(PAPER).includes("equal contribution"));
+  });
+
+  it("escapes characters that would break the markup", () => {
+    const html = publication({
+      ...PAPER,
+      title: "Privacy & <Security>",
+      links: { paper: 'https://example.org/?a=1&b="2"' },
+    });
+    assert.ok(html.includes("Privacy &amp; &lt;Security&gt;"));
+    assert.ok(
+      html.includes('href="https://example.org/?a=1&amp;b=&quot;2&quot;"')
+    );
+  });
+});
+
+describe("publicationGroup", () => {
+  it("orders papers newest first wherever they were added", () => {
+    const html = publicationGroup("Preprints", [
+      { ...PAPER, title: "Older", year: 2021 },
+      { ...PAPER, title: "Newer", year: 2026 },
+    ]);
+    assert.ok(html.indexOf("Newer") < html.indexOf("Older"));
+  });
+});

@@ -1,27 +1,38 @@
 # CLAUDE.md — asimwaheed.com
 
-Plain HTML and CSS in `public/`, deployed on Cloudflare Pages. There is no framework, template
-engine, or generator: the files in `public/` are the site. `pnpm run dev` serves it at
-localhost:4321; `pnpm run ci` runs the full gate. Run `pnpm run ci` and resolve everything before
-asking to commit.
+Static HTML and CSS, deployed on Cloudflare Pages. There is no framework and no dependency in the
+build: `src/build.js` renders JavaScript template literals into `dist/`, the directory Cloudflare
+Pages deploys, and copies `public/` beside them. `pnpm run dev` builds, serves `dist/` at
+localhost:4321, and rebuilds when `src/` or `public/` changes (reload the browser to see it);
+`pnpm run ci` runs the full gate. Run `pnpm run ci` and resolve everything before asking to commit.
 
-`pnpm run build` only copies `public/` to `dist/`, the directory Cloudflare Pages deploys.
+## Structure
+
+- `src/layout.js` — the document shell, including each page's `<h1>`.
+- `src/components/` — one component per file: a function that returns HTML.
+- `src/pages/` — one module per page: route, output file, title, description, stylesheets, and body.
+  `src/pages/index.js` lists them.
+- `src/data/publications.js` — one object per paper.
+- `src/site.js` — origin, owner name, email address, and the footer's "Last updated".
+- `public/` — files served as they are: CSS, fonts, images, scripts, CV, icons, `_headers`.
+
+Prose stays in the page modules as HTML, one sentence per line; do not turn it into data. Make a
+component only where markup repeats or a piece has a clear name and job. Components do not escape
+their arguments, except `publication`, which takes plain text and URLs.
 
 ## Pages
 
-One HTML file per page, at the path it is served from (`public/work/index.html` is `/work/`).
-Content is written directly in the HTML, one sentence per line.
+To add a page: create its module in `src/pages/` and add it to `PAGES` in `src/pages/index.js`.
+The build writes its file and its sitemap entry. To show it in the navigation, add it to
+`src/components/nav-links.js` and to the list in the navigation test in
+`tests/shared-markup.test.js`.
 
-**The head, masthead, and footer are repeated in every page.** Edit `public/index.html` first, then
-copy the changed region to the other pages. `tests/shared-markup.test.js` compares each copy with
-`index.html`, allowing only the active nav link to differ. In `<head>`, the shared part sits between
-the `shared head` comments; the title, description, canonical URL, and page stylesheet stay outside
-it.
+To add a paper: add an object to `peerReviewed` or `preprints` in `src/data/publications.js`, and
+update `LAST_UPDATED` in `src/site.js`. Each group is shown newest year first; papers of one year
+keep their order in the file. A trailing `*` on an author's name marks equal contribution. `links`
+are shown in the order written.
 
-To add a page: create the file, then add it to `PAGES` in `tests/lib/site.js` and to
-`public/sitemap-0.xml`. Tests fail until all three agree.
-
-- The timeline in `work/index.html` and each group in `publications/index.html` run newest first.
+- The timeline in `src/pages/work.js` runs newest first.
 - Links to other sites take `target="_blank" rel="noopener noreferrer"`.
 - "Last updated" in the footer is set by hand and tracks content changes, not deploys.
 - `public/images/AsimPhoto-220.webp` is the portrait on the home page; `AsimPhoto.jpg` is the
@@ -33,8 +44,9 @@ stored one. Without JavaScript the site follows `prefers-color-scheme` and the t
 
 ## Testing
 
-`node --test` runs `tests/*.test.js` against the files in `public/`, with no build step. Pages are
-parsed with the DOM parser that ships in `html-validate`, whose selector support is a subset of CSS.
+`pnpm run test` builds the site, then `node --test` runs `tests/*.test.js` against the files in
+`dist/`. Running `node --test` alone checks the last build. Pages are parsed with the DOM parser
+that ships in `html-validate`, whose selector support is a subset of CSS.
 
 `tokens.test.js` and `theme.test.js` guard drift that would otherwise ship silently, because CSS
 fails quietly — an undefined custom property renders as nothing instead of erroring. They check

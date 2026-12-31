@@ -6,7 +6,8 @@ name: CodeQL
 # content-only PR forever. Keeping it advisory lets us path-filter freely.
 #
 # The path filter runs CodeQL only when first-party JavaScript (or this workflow)
-# changes, so the common case — editing page content — skips it.
+# changes. Page content lives in JavaScript modules under src/, so content edits
+# run it too.
 #
 # The weekly schedule keeps `main` itself scanned. Dependabot PRs are merged with
 # GITHUB_TOKEN, and GitHub starts no `push` workflows for merges made with that

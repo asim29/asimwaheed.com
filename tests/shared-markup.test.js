@@ -3,8 +3,6 @@ import { describe, it } from "node:test";
 
 import { loadPage, PAGES, readSiteFile } from "./lib/site.js";
 
-// Nothing generates these regions, so each page holds its own copy. index.html
-// is the reference: change it there, then copy the region to the other pages.
 const REFERENCE = "index.html";
 const SHARED_REGIONS = [
   {
