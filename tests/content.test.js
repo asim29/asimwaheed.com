@@ -59,3 +59,41 @@ describe("/work/", () => {
     }
   });
 });
+
+describe("/collaborate/", () => {
+  const page = loadPage("collaborate/index.html");
+
+  it("keeps the anchors that other places link to, in order", () => {
+    assert.deepEqual(
+      page
+        .querySelectorAll("main h2")
+        .map((heading) => heading.getAttributeValue("id")),
+      ["joint-research", "consulting", "mentoring", "reaching-out"]
+    );
+  });
+
+  it("gives the postcard one link, to the address it shows", () => {
+    const links = page.querySelectorAll(".postcard a");
+    assert.equal(links.length, 1);
+    const address = links[0].getAttributeValue("href").replace("mailto:", "");
+    assert.equal(links[0].textContent.replaceAll(/\s/g, ""), address);
+  });
+
+  it("gives each section heading one stamp, hidden from screen readers", () => {
+    const headings = page.querySelectorAll(".offer h2");
+    assert.equal(headings.length, 3);
+    for (const heading of headings) {
+      const stamps = heading.querySelectorAll("svg");
+      assert.deepEqual(
+        stamps.map((stamp) => stamp.getAttributeValue("aria-hidden")),
+        ["true"],
+        heading.textContent
+      );
+    }
+  });
+
+  it("hides the drawn stamp from screen readers", () => {
+    const stamp = page.querySelector(".postcard svg.postage");
+    assert.equal(stamp?.getAttributeValue("aria-hidden"), "true");
+  });
+});

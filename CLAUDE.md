@@ -141,6 +141,13 @@ colour or a tile means new tiles or new measurements in `tests/lib/texture-extre
 component adds its own padding. On the Work page `.ruled` rules it like a notebook, one rule between
 line boxes, so nothing inside may add height in anything but whole `lh`.
 
+On the Collaborate page each section heading carries a small stamp with a Tabler icon, drawn by
+`src/components/section-stamp.js` and sized in `em` to stay within the heading's letters. The
+closing note is a `.paper` postcard with one link, the address, and `src/components/postage.js`
+draws its stamp and postmark. Both stamps are decorative, in the accent colour, and share
+`src/components/perforation.js`. The card sits beside the first section, and the other sections run
+below; in the source it follows all three, so it is read last and stacks last on narrow screens.
+
 `--font-display` (serif) is for the greeting, site name, page titles and paper titles;
 `--font-heading` (sans) is for headings that organise a page. Body text is serif.
 

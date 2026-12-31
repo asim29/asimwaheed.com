@@ -63,6 +63,11 @@
   height: auto;
 }
 
+/* Stays on one line while it fits, and wraps between words when it cannot. */
+.portrait-caption span {
+  display: inline-block;
+}
+
 .portrait-caption {
   margin-top: var(--space-4);
   color: var(--color-text-muted);

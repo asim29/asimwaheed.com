@@ -46,6 +46,7 @@ export const PAIRS = [
   ...text("slate-950", ["--color-highlight"], "selected text"),
   ...graphic("text", [onPage], "theme toggle icon"),
   ...graphic("accent", [onPage], "timeline dots and line, accented toggle"),
+  ...graphic("accent", [card], "postcard stamp and postmark"),
   ...graphic("accent", [manila], "year-rail thumb on the folder"),
   ...graphic("accent", ["--color-border"], "year-rail thumb on its track"),
   ...graphic("link-hover", [onPage, card, manila, recessed], "focus ring"),

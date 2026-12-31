@@ -15,7 +15,7 @@ export const home = {
     <div class="portrait-print">
       <img src="/images/AsimPhoto-276.webp" srcset="/images/AsimPhoto-276.webp 276w, /images/AsimPhoto-552.webp 552w" sizes="(width <= 45rem) 10.5rem, 17rem" alt="Portrait of ${OWNER}" width="276" height="368" fetchpriority="high" decoding="async">
     </div>
-    <figcaption class="portrait-caption">PhD student @ University&nbsp;of&nbsp;Waterloo</figcaption>
+    <figcaption class="portrait-caption">PhD student @ <span>University of Waterloo</span></figcaption>
   </figure>
 
   <div class="intro-text">

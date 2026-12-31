@@ -1,0 +1,114 @@
+/* The card shares the first row with the first section, and the other sections
+   run below both. It follows them in the source, so it is read and stacked
+   last. */
+.collaborate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(19rem, 42%, 24rem);
+  gap: var(--space-7) var(--space-6);
+  align-items: start;
+}
+
+.offer {
+  grid-column: 1 / -1;
+}
+
+.offer:first-of-type {
+  grid-area: 1 / 1;
+}
+
+.offer h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+/* No taller than the heading's capitals and descenders. */
+.section-stamp {
+  flex: none;
+  width: 0.867em;
+  height: 0.867em;
+  color: var(--color-accent);
+}
+
+.offer p {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.postcard {
+  grid-area: 1 / 2;
+  margin-top: var(--space-1);
+  padding: var(--space-3);
+}
+
+.postcard-face {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 1px solid
+    color-mix(in srgb, var(--color-accent) 25%, var(--color-surface-raised));
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+/* In the flow, above the text, so no text size can run one into the other. */
+.postage {
+  display: block;
+  width: min(6.5rem, 100%);
+  height: auto;
+  margin: 0 0 var(--space-4) auto;
+  color: color-mix(
+    in srgb,
+    var(--color-accent) 75%,
+    var(--color-surface-raised)
+  );
+}
+
+.postcard p {
+  font-size: var(--font-size-md);
+  text-wrap: pretty;
+}
+
+.postcard .postcard-address {
+  margin-bottom: 0;
+}
+
+.postcard-address span {
+  white-space: nowrap;
+}
+
+.postcard-address svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+
+@media (width <= 47rem) {
+  .collaborate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer:first-of-type {
+    grid-area: auto;
+  }
+
+  .offer p,
+  .postcard p {
+    font-size: var(--font-size-md);
+  }
+
+  .postcard {
+    grid-area: auto;
+    box-sizing: border-box;
+    width: min(100%, var(--max-width-xs));
+    margin: var(--space-1) auto 0;
+    padding: var(--space-2);
+  }
+
+  .postcard-face {
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+}
