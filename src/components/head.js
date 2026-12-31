@@ -1,9 +1,19 @@
 import { ORIGIN, OWNER } from "../site.js";
 
-export function head({ route, title, description, stylesheets = [] }) {
+export function head({
+  route,
+  title,
+  description,
+  stylesheets = [],
+  modules = [],
+}) {
   const url = `${ORIGIN}${route}`;
   const pageStylesheets = stylesheets
     .map((href) => `\n    <link rel="stylesheet" href="${href}">`)
+    .join("");
+
+  const pageModules = modules
+    .map((src) => `\n    <script type="module" src="${src}"></script>`)
     .join("");
 
   return `    <meta charset="utf-8">
@@ -36,5 +46,5 @@ export function head({ route, title, description, stylesheets = [] }) {
     <meta property="og:site_name" content="${OWNER}">
     <meta property="og:image" content="${ORIGIN}/images/AsimPhoto.jpg">
     <meta name="twitter:card" content="summary">
-    <!-- /shared head -->${pageStylesheets}`;
+    <!-- /shared head -->${pageStylesheets}${pageModules}`;
 }

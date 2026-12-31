@@ -19,7 +19,7 @@
   --color-paper-25: #FCFAF2;
   --color-paper-50: #F9F4E9;
   --color-paper-100: #F1EADE;
-  --color-paper-150: #ECDDC1;
+  --color-paper-150: #ECDCCA;
   --color-paper-200: #E3D0B0;
   --color-paper-250: #DAD0C2;
   --color-paper-300: #D1C1A7;
@@ -32,6 +32,10 @@
   --color-paper-900: #332B23;
   --color-paper-950: #27231E;
   --color-paper-975: #201D19;
+
+  --color-folder-150: #E6CCAB;
+  --color-folder-200: #DDC09D;
+  --color-folder-300: #D1B596;
 
   --color-blue-50: #EFF6FF;
   --color-blue-100: #DDEBFF;
@@ -150,23 +154,25 @@
      --color-<role>; reach for a rung only when re-mapping. */
   --color-bg-on-light: var(--color-paper-50);
   --color-bg-on-dark: var(--color-paper-975);
-  --color-surface-on-light: var(--color-paper-150);
+  --color-surface-on-light: var(--color-folder-150);
   --color-surface-on-dark: var(--color-paper-900);
   --color-surface-raised-on-light: var(--color-paper-25);
   --color-surface-raised-on-dark: var(--color-paper-950);
-  --color-surface-muted-on-light: var(--color-paper-200);
+  --color-surface-muted-on-light: var(--color-folder-200);
   --color-surface-muted-on-dark: var(--color-paper-950);
   --color-surface-chip-on-light: var(--color-paper-100);
   --color-surface-chip-on-dark: var(--color-paper-900);
   --color-surface-print-on-light: var(--color-paper-25);
   --color-surface-print-on-dark: var(--color-paper-250);
+  --color-on-surface-muted-on-light: var(--color-paper-800);
+  --color-on-surface-muted-on-dark: var(--color-paper-400);
   --color-text-on-light: var(--color-paper-975);
   --color-text-on-dark: var(--color-paper-100);
   --color-text-muted-on-light: var(--color-paper-700);
   --color-text-muted-on-dark: var(--color-paper-400);
   --color-text-subtle-on-light: var(--color-paper-600);
   --color-text-subtle-on-dark: var(--color-paper-500);
-  --color-border-on-light: var(--color-paper-300);
+  --color-border-on-light: var(--color-folder-300);
   --color-border-on-dark: var(--color-paper-800);
   --color-border-subtle-on-light: var(--color-paper-150);
   --color-border-subtle-on-dark: var(--color-paper-850);
@@ -252,6 +258,7 @@
   --color-surface-muted: var(--color-surface-muted-on-light);
   --color-surface-chip: var(--color-surface-chip-on-light);
   --color-surface-print: var(--color-surface-print-on-light);
+  --color-on-surface-muted: var(--color-on-surface-muted-on-light);
   --color-text: var(--color-text-on-light);
   --color-text-muted: var(--color-text-muted-on-light);
   --color-text-subtle: var(--color-text-subtle-on-light);
@@ -360,6 +367,7 @@
     --color-surface-muted: var(--color-surface-muted-on-dark);
     --color-surface-chip: var(--color-surface-chip-on-dark);
     --color-surface-print: var(--color-surface-print-on-dark);
+    --color-on-surface-muted: var(--color-on-surface-muted-on-dark);
     --color-text: var(--color-text-on-dark);
     --color-text-muted: var(--color-text-muted-on-dark);
     --color-text-subtle: var(--color-text-subtle-on-dark);
@@ -412,6 +420,7 @@
   --color-surface-muted: var(--color-surface-muted-on-dark);
   --color-surface-chip: var(--color-surface-chip-on-dark);
   --color-surface-print: var(--color-surface-print-on-dark);
+  --color-on-surface-muted: var(--color-on-surface-muted-on-dark);
   --color-text: var(--color-text-on-dark);
   --color-text-muted: var(--color-text-muted-on-dark);
   --color-text-subtle: var(--color-text-subtle-on-dark);

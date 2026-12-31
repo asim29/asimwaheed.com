@@ -1,8 +1,13 @@
+// `thumbnail` names the two renderings of the paper's first page in
+// public/images/papers/: <name>-112.webp and <name>-224.webp. A paper without
+// one is drawn with a blank sheet.
 export const peerReviewed = [
   {
     title: "SoK: Colluding Adversaries in Machine Learning Pipelines",
     authors: ["Vasisht Duddu", "Lipeng He", "Asim Waheed", "N. Asokan"],
     venue: "USENIX Security Symposium",
+    shortVenue: "USENIX Security",
+    thumbnail: "sok",
     year: 2026,
     links: {
       paper:
@@ -16,6 +21,8 @@ export const peerReviewed = [
       "GrOVe: Ownership Verification of Graph Neural Networks Using Embeddings",
     authors: ["Asim Waheed", "Vasisht Duddu", "N. Asokan"],
     venue: "IEEE Symposium on Security and Privacy",
+    shortVenue: "IEEE S&P",
+    thumbnail: "grove",
     year: 2024,
     links: {
       paper:
@@ -30,6 +37,8 @@ export const peerReviewed = [
       "Auditing Framework APIs via Inferred App-side Security Specifications",
     authors: ["Parjanya Vyas", "Asim Waheed", "Yousra Aafer", "N. Asokan"],
     venue: "USENIX Security Symposium",
+    shortVenue: "USENIX Security",
+    thumbnail: "apis",
     year: 2023,
     links: {
       paper:
@@ -46,6 +55,7 @@ export const peerReviewed = [
       "Zachary Weinberg",
     ],
     venue: "Workshop on Privacy in the Electronic Society (WPES)",
+    shortVenue: "WPES",
     year: 2022,
     links: {
       paper: "https://dl.acm.org/doi/10.1145/3559613.3563206",
@@ -66,6 +76,8 @@ export const peerReviewed = [
       "Bimal Viswanath",
     ],
     venue: "USENIX Security Symposium",
+    shortVenue: "USENIX Security",
+    thumbnail: "tminer",
     year: 2021,
     links: {
       paper:
@@ -82,6 +94,8 @@ export const preprints = [
       "Amulet: A Python Library for Assessing Interactions Among ML Defenses and Risks",
     authors: ["Asim Waheed", "Vasisht Duddu", "Rui Zhang", "Sebastian Szyller"],
     venue: "arXiv preprint",
+    shortVenue: "arXiv",
+    thumbnail: "amulet",
     year: 2025,
     links: {
       arxiv: "https://arxiv.org/abs/2509.12386",

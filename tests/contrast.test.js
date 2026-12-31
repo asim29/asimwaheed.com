@@ -16,6 +16,42 @@ import { TEXTURE } from "./lib/texture-extremes.js";
 import { resolveColor, usedTokens } from "./lib/tokens.js";
 
 const TOKENS_CSS = readSiteFile("css/tokens.css");
+const FOLDER_CSS = readSiteFile("css/publications.css");
+
+/** The token names inside a declaration, in order. */
+const tokensIn = (value) =>
+  value
+    .split("var(")
+    .slice(1)
+    .map((part) => part.slice(0, part.indexOf(")")));
+
+/**
+ * A colour is a role token, or what publications.css declares it as: a mix of two
+ * colours, or one for each theme.
+ */
+function resolve(name, theme) {
+  if (name.startsWith("--color-")) {
+    return resolveColor(TOKENS_CSS, name, theme);
+  }
+  const opening = `${name}: `;
+  const start = FOLDER_CSS.indexOf(opening);
+  assert.notEqual(start, -1, `publications.css declares no colour ${name}`);
+  const value = FOLDER_CSS.slice(
+    start + opening.length,
+    FOLDER_CSS.indexOf(";", start)
+  );
+  if (value.startsWith("light-dark(")) {
+    return resolve(tokensIn(value)[theme === "light" ? 0 : 1], theme);
+  }
+  const [space, first, second] = value.slice(value.indexOf("(") + 1).split(",");
+  assert.equal(space.trim(), "in srgb");
+  const share = Number.parseFloat(first.slice(first.indexOf(") ") + 2)) / 100;
+  return composite(
+    resolve(tokensIn(first)[0], theme),
+    resolve(tokensIn(second)[0], theme),
+    share
+  );
+}
 
 describe("contrastRatio", () => {
   it("is 21 between black and white, in either order", () => {
@@ -33,8 +69,8 @@ for (const theme of ["light", "dark"]) {
     for (const { foreground, surface, floor, where } of PAIRS) {
       it(`${foreground} on ${surface} (${where})`, () => {
         const ratio = contrastRatio(
-          resolveColor(TOKENS_CSS, foreground, theme),
-          resolveColor(TOKENS_CSS, surface, theme)
+          resolve(foreground, theme),
+          resolve(surface, theme)
         );
         assert.ok(ratio >= floor, `${ratio.toFixed(2)} is under ${floor}`);
       });

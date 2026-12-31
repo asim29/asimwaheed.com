@@ -12,8 +12,8 @@ localhost:4321, and rebuilds when `src/` or `public/` changes (reload the browse
   `<h1>` from the page's `title`, unless the page sets `heading` and writes that `<h1>` in its own
   body.
 - `src/components/` — one component per file: a function that returns HTML.
-- `src/pages/` — one module per page: route, output file, title, description, stylesheets, and body.
-  `src/pages/index.js` lists them.
+- `src/pages/` — one module per page: route, output file, title, description, stylesheets, any
+  `modules` (scripts for that page alone), and body. `src/pages/index.js` lists them.
 - `src/data/publications.js` — one object per paper.
 - `src/site.js` — origin, owner name, email address, and the footer's "Last updated".
 - `public/` — files served as they are: CSS, fonts, images, scripts, CV, icons, `_headers`.
@@ -32,7 +32,11 @@ The build writes its file and its sitemap entry. To show it in the navigation, a
 To add a paper: add an object to `peerReviewed` or `preprints` in `src/data/publications.js`, and
 update `LAST_UPDATED` in `src/site.js`. Each group is shown newest year first; papers of one year
 keep their order in the file. A trailing `*` on an author's name marks equal contribution. `links`
-are shown in the order written.
+are shown in the order written; an arXiv number is read from an `arxiv.org/abs/` link.
+`shortVenue` names the venue where there is room for only a few words. `thumbnail` is optional and
+names two lossy WebP renderings of the paper's first page in `public/images/papers/`,
+`<name>-112.webp` (112×145) and `<name>-224.webp` (224×290); without it the paper gets a blank
+sheet. Render the paper's own first page, not a proceedings cover sheet.
 
 - The timeline in `src/pages/work.js` runs newest first. Each entry has one `<h2>` naming the
   role and the organisation.
@@ -42,9 +46,29 @@ are shown in the order written.
   3:4 crops of `AsimPhoto.jpg`, the full-size original, which link previews use. The photo is only
   cropped and resized, never retouched. `assets/` holds files that must not be published.
 
-`public/js/theme.js` is the only script, admitted because CSS cannot persist a theme across page
-loads. It must stay a plain blocking script in `<head>`, or the default theme shows before the
-stored one. Without JavaScript the site follows `prefers-color-scheme` and the toggle stays hidden.
+There are two scripts. `public/js/theme.js` is on every page, admitted because CSS cannot persist a
+theme across page loads. It must stay a plain blocking script in `<head>`, or the default theme shows
+before the stored one. Without JavaScript the site follows `prefers-color-scheme` and the toggle
+stays hidden.
+
+`public/js/publications.js` is a deferred module on the publications page alone, with its parts in
+`public/js/publications/`. The page is served as a folder with two CSS tabs over a plain stack of
+every paper, and that is what shows without script and in print. The script turns each tab's stack
+into a leaf scroll: the folder scrolls inside, and papers outside the open ones are folded. It only
+adds to the served markup, so it can take itself out again, and it switches layouts at the `45rem`
+breakpoint of `publications.css`, keeping the paper in view.
+
+- Wide screens (`wide.js`, rules under `.leafing`): two or three papers are open, the rest are
+  strips, and a rail of years is the scroll bar. A tab of three papers or fewer, or a window too
+  short for two open papers, keeps the plain stack. The resting positions come from `restLayout`.
+- Phones (`narrow.js`, rules under `.folding`): one paper is open, without its thumbnail or arXiv
+  number, and every other is one line with a thin position bar beside them. A single paper, or a
+  window too short to scroll inside (large text), leaves the folder at its papers' height, and a tap
+  opens a line. The resting positions come from `foldOffsets`.
+- `panel.js` holds what both share: the port, the folded faces and the input.
+
+`tests/leaf-layout.test.js` holds `restLayout` and `foldOffsets` to showing open cards whole and not
+cutting lines of text at the folder's edge.
 
 ## Testing
 
@@ -103,6 +127,12 @@ color, edit the seed and regenerate with `--apply`, keeping the file's provenanc
 site's copy is ahead of the brand repo's `css/tokens.css`, so copying that file over it loses
 values. `biome.json` excludes it, so regenerating never lands in diff.
 
+The publications folder has its own short ramp, `folder`, because its card brown is deeper and
+less yellow than `paper` at that lightness; `--color-surface`, `--color-surface-muted` and
+`--color-border` take it on the light canvas. Muted text on those takes `--color-on-surface-muted`,
+since `--color-text-muted` is too faint there, and the folder carries no links: rust on it is under
+the text floor.
+
 Two token layers: primitive ramps (`50`→`950` on one perceptual lightness scale) and semantic
 roles (`--color-text`, `--color-link`, …). **Consume roles, not ramp steps** — only roles carry
 dark values, so referencing `--color-violet-800` opts out of the dark theme. The one sanctioned
@@ -148,7 +178,7 @@ draws its stamp and postmark. Both stamps are decorative, in the accent colour, 
 `src/components/perforation.js`. The card sits beside the first section, and the other sections run
 below; in the source it follows all three, so it is read last and stacks last on narrow screens.
 
-`--font-display` (serif) is for the greeting, site name, page titles and paper titles;
+`--font-display` (serif) is for the greeting, site name and paper titles;
 `--font-heading` (sans) is for headings that organise a page. Body text is serif.
 
 Not every literal is a defect — a one-off with no shared decision behind it beats a token used

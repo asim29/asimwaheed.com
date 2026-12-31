@@ -1,25 +1,798 @@
-/* Papers within a group are already --space-7 apart, so a group break needs to
-   clear that to read as a break rather than another paper. */
-.publication-group + .publication-group {
-  margin-top: var(--space-6);
+/* The publications folder: two tabs over a folder of papers. The first
+   part is the whole page as served; "Leaf scroll" and "Phone leaf scroll" are what
+   public/js/publications.js turns it into on wide screens and on phones. */
+
+.folder {
+  --folder-tab-idle: color-mix(
+    in srgb,
+    var(--color-surface-muted) 80%,
+    var(--color-surface)
+  );
+  /* The folded strips of the wide screen. The dark canvas needs a larger share to
+     tell them from the folder. */
+  --folder-strip: light-dark(
+    var(--folder-strip-light),
+    var(--folder-strip-dark)
+  );
+  --folder-strip-light: color-mix(
+    in srgb,
+    var(--color-surface-raised) 25%,
+    var(--color-surface)
+  );
+  --folder-strip-dark: color-mix(
+    in srgb,
+    var(--color-surface-raised) 55%,
+    var(--color-surface)
+  );
+  --tab-height: 2.75rem;
+  --strip-height: 2.75rem;
+  /* The phone's folded lines, the edge of its open card, and its position bar. */
+  --folder-folded: light-dark(
+    var(--color-surface-muted),
+    var(--color-border-subtle)
+  );
+  --folder-bar: color-mix(
+    in srgb,
+    var(--color-on-surface-muted) 80%,
+    var(--color-surface)
+  );
+  --folder-edge: light-dark(var(--color-border), var(--folder-bar));
 }
 
+/* Tabs: two radios drawn as the folder's tabs. Arrow keys move between them. */
+.folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  height: var(--tab-height);
+  margin: 0;
+  padding: 0 0 0 var(--space-4);
+  border: 0;
+}
+
+.folder-tabs input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.folder-tab {
+  --tab-fill: var(--folder-tab-idle);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: var(--tab-height);
+  color: var(--color-on-surface-muted);
+  cursor: pointer;
+}
+
+.folder-tab ~ .folder-tab {
+  margin-left: -1.25rem;
+}
+
+input:checked + .folder-tab {
+  --tab-fill: var(--color-surface);
+  z-index: 3;
+  height: calc(var(--tab-height) + 1px);
+  margin-bottom: -1px;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.folder-tab-end {
+  flex: none;
+  width: 1.75rem;
+  height: 100%;
+  overflow: visible;
+}
+
+.folder-tab-end.right {
+  transform: scaleX(-1);
+}
+
+.folder-tab-fill {
+  fill: var(--tab-fill);
+}
+
+.folder-tab-line {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1px;
+}
+
+.folder-tab-label {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin-inline: -0.5px;
+  padding: var(--space-1) var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--tab-fill);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+/* The idle tab sits behind the folder; the open one covers its top edge. */
+input:not(:checked) + .folder-tab {
+  height: calc(var(--tab-height) - 3px);
+  overflow: hidden;
+}
+
+input:not(:checked) + .folder-tab:hover {
+  color: var(--color-text);
+}
+
+input:focus-visible + .folder-tab .folder-tab-line {
+  stroke: var(--color-link-hover);
+  stroke-width: 2px;
+}
+
+input:focus-visible + .folder-tab .folder-tab-label {
+  border-top: 2px solid var(--color-link-hover);
+  text-decoration: underline 2px var(--color-link-hover);
+  text-underline-offset: 0.35em;
+}
+
+.folder-body {
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+/* On paper, and in a browser without :has(), both groups show. */
+@media screen {
+  .folder:has(#tab-peer-reviewed:checked) .publication-group.preprints,
+  .folder:has(#tab-preprints:checked) .publication-group.peer-reviewed {
+    display: none;
+  }
+}
+
+/* The folder's front pocket. */
+.folder-foot {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.publication-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+}
+
+/* A sheet of paper with its first page clipped to it. */
 .publication {
-  margin-bottom: var(--space-7);
-}
-
-.publication-title {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
+  display: grid;
+  grid-template-areas:
+    "thumbnail title number"
+    "thumbnail meta number"
+    "thumbnail links number";
+  grid-template-columns: 6.25rem minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--space-5);
+  padding: var(--space-5);
   overflow-wrap: break-word;
 }
 
+.publication-thumbnail {
+  grid-area: thumbnail;
+  align-self: center;
+  aspect-ratio: 112 / 145;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-print);
+  box-shadow: var(--shadow-sm);
+}
+
+.publication-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.publication-title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  text-wrap: pretty;
+}
+
 .publication-meta {
-  margin-bottom: var(--space-2);
+  grid-area: meta;
+  margin: var(--space-2) 0 0;
+  line-height: var(--line-height-normal);
+}
+
+.publication-meta small {
+  font-size: var(--font-size-md);
+  font-style: italic;
 }
 
 .publication-links {
-  margin-top: 0;
-  margin-bottom: 0;
+  grid-area: links;
+  margin: var(--space-2) 0 0;
   font-size: var(--font-size-sm);
+}
+
+.publication-links a {
+  display: inline-block;
+  min-width: var(--space-5);
+  min-height: var(--space-5);
+}
+
+.publication-arxiv {
+  grid-area: number;
+  align-self: center;
+  margin: 0 calc(-1 * var(--space-2)) 0 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+/* Shorter windows take closer sheets, so that more fit. */
+@media (width > 45rem) and (height < 62rem) {
+  .publication {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    padding-block: var(--space-4);
+  }
+
+  /* A leafed sheet is centred in its spare room, so it needs less of its own. */
+  .leafing .publication {
+    padding-block: var(--space-2);
+  }
+
+  .publication-meta,
+  .publication-links {
+    margin-top: var(--space-1);
+  }
+}
+
+/* Leaf scroll. Every rule needs .leafing, which the script sets. */
+
+.leafing .folder-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.folder-port {
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.folder-port:focus-visible {
+  border-radius: var(--radius-md);
+  outline-offset: -3px;
+}
+
+.folder-stage {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+}
+
+.leafing .publication-list {
+  gap: 0;
+  padding: 0 var(--space-3);
+}
+
+/* --open is how far a sheet is unfolded, 0 to 1; --inset how much narrower a
+   folded one is; --lift centres a card in a sheet given spare room. The script
+   sets all three. */
+.leafing li {
+  --open: 0;
+  --inset: 0px;
+  --lift: 0px;
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  margin-inline: var(--inset);
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(
+    in srgb,
+    var(--color-surface-raised) calc(var(--open) * 100%),
+    var(--folder-strip)
+  );
+  box-shadow: var(--shadow-sm);
+}
+
+.leafing li:not(.open) {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.leafing li.older:not(.open) {
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.leafing li.open {
+  border-color: var(--color-border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+/* Both faces keep one width whatever the inset, so their heights hold. */
+.folder-strip,
+.leafing .publication {
+  position: absolute;
+  left: calc(-1 * var(--inset) - 1px);
+  right: calc(-1 * var(--inset) - 1px);
+}
+
+.folder-strip {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-content: center;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  top: 0;
+  bottom: 0;
+  left: calc(var(--space-3) - var(--inset));
+  right: calc(var(--space-3) - var(--inset));
+  box-sizing: border-box;
+  min-height: var(--strip-height);
+  padding: var(--space-2) var(--space-3);
+  opacity: clamp(0, (0.5 - var(--open)) * 2.5, 1);
+  line-height: var(--line-height-normal);
+  cursor: pointer;
+}
+
+.measuring .folder-strip {
+  bottom: auto;
+}
+
+.strip-year,
+.strip-venue {
+  color: var(--color-text-muted);
+}
+
+.strip-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.strip-title {
+  text-wrap: pretty;
+}
+
+.strip-venue {
+  font-style: italic;
+}
+
+.strip-found {
+  position: absolute;
+}
+
+.folder-strip:hover .strip-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.leafing .publication {
+  top: var(--lift);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  opacity: clamp(0, (var(--open) - 0.5) * 2, 1);
+}
+
+.leafing .publication:focus-visible {
+  outline-offset: -4px;
+}
+
+.leafing li:not(.open) .publication,
+.leafing li.open .folder-strip {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leafing li {
+    transition: translate 140ms ease;
+  }
+
+  .leafing li.open:hover,
+  .leafing li.open:focus-within {
+    translate: 0 -2px;
+  }
+}
+
+/* The rail is the folder's scroll bar. It stands as far from the folder's right
+   edge as the sheets do from its left. */
+.folder-rail {
+  position: relative;
+  width: calc(var(--space-5) + 4ch);
+  margin: var(--space-3) var(--space-3) var(--space-3) 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+.folder-track {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--space-5);
+  cursor: grab;
+  touch-action: none;
+}
+
+.folder-track:active {
+  cursor: grabbing;
+}
+
+.folder-track::before,
+.folder-marker {
+  position: absolute;
+  left: var(--space-2);
+  width: 0.375rem;
+  border-radius: var(--radius-lg);
+}
+
+.folder-track::before {
+  content: "";
+  inset-block: 0;
+  background: var(--color-border);
+}
+
+.folder-marker {
+  background: var(--color-accent);
+}
+
+.folder-rail a {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  min-height: var(--space-5);
+  color: var(--color-on-surface-muted);
+}
+
+.folder-rail a:hover {
+  color: var(--color-text);
+}
+
+.folder-rail a[aria-current] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Phones: the plain stack. The first page sits beside the title, and the rest
+   takes the sheet's whole width. */
+@media (width <= 45rem) {
+  .folder {
+    --tab-height: 3rem;
+  }
+
+  .folder-tabs {
+    padding-left: var(--space-2);
+  }
+
+  .folder-tab-end {
+    width: 1.5rem;
+  }
+
+  .folder-foot {
+    padding-inline: var(--space-4);
+  }
+
+  .publication {
+    grid-template-areas:
+      "thumbnail title"
+      "meta meta"
+      "links links"
+      "number number";
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    grid-template-rows: auto;
+    column-gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .publication-thumbnail,
+  .publication-title {
+    align-self: start;
+  }
+
+  .publication-title {
+    font-size: var(--font-size-md);
+  }
+
+  .publication-meta {
+    margin-top: var(--space-3);
+  }
+
+  .publication-meta,
+  .publication-meta small {
+    font-size: var(--font-size-sm);
+  }
+
+  .publication-arxiv {
+    justify-self: end;
+    margin: var(--space-1) 0 0;
+    writing-mode: horizontal-tb;
+    rotate: none;
+  }
+}
+
+@media (width < 360px) {
+  .folder-tabs {
+    padding-left: 0;
+    font-size: var(--font-size-sm);
+  }
+
+  .folder-tab-end {
+    width: 1.25rem;
+  }
+
+  .folder-tab-label {
+    padding-inline: var(--space-1);
+  }
+}
+
+/* Phone leaf scroll. Every rule needs .folding, which the script sets: one paper
+   is open and the others are single lines. */
+@media (width <= 45rem) {
+  /* A little wider than the text column. */
+  .folder:has(.folding) {
+    --folder-tab-idle: var(--folder-folded);
+    margin-inline: calc(-1 * var(--space-3));
+    container-type: inline-size;
+  }
+
+  .folding .folder-foot {
+    display: none;
+  }
+
+  .folding .folder-port {
+    border-radius: var(--radius-lg);
+  }
+
+  .folding .publication-list {
+    display: block;
+    padding: var(--space-2);
+  }
+
+  /* --fade is the opacity of a sheet's face while it opens or closes. */
+  .folding li {
+    --fade: 1;
+    display: flow-root;
+    position: relative;
+  }
+
+  .folding li + li {
+    margin-top: 2px;
+  }
+
+  .folding li:not(.open),
+  .folding li.moving {
+    overflow: clip;
+  }
+
+  .folding .folder-strip {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--strip-height);
+    padding: 0 var(--space-3);
+    background: var(--folder-folded);
+    opacity: var(--fade, 1);
+  }
+
+  .folding li.open .folder-strip {
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .folding .strip-year {
+    flex: none;
+    color: var(--color-on-surface-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-sm);
+  }
+
+  .folding .strip-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--font-size-sm);
+  }
+
+  .folding .folder-strip:hover .strip-title {
+    text-decoration: none;
+  }
+
+  .folding .strip-venue {
+    display: none;
+  }
+
+  .folding .publication {
+    display: flex;
+    flex-direction: column;
+    margin-block: var(--space-2);
+    padding: var(--space-5) var(--space-4) var(--space-2);
+    border-color: var(--folder-edge);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    opacity: var(--fade, 1);
+  }
+
+  .folding .publication:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .folding li:first-child .publication {
+    margin-top: 0;
+  }
+
+  .folding li:last-child .publication {
+    margin-bottom: 0;
+  }
+
+  .folding li:not(.open) .publication {
+    position: absolute;
+    inset: 0 0 auto;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .folding .publication-thumbnail,
+  .folding .publication-arxiv,
+  .folding .publication-separator,
+  .folding .publication-meta br {
+    display: none;
+  }
+
+  .folding .publication-title {
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-tight);
+  }
+
+  /* The venue goes above the authors. */
+  .folding .publication-meta {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+  }
+
+  .folding .publication-meta small {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+  }
+
+  .folding .publication-authors {
+    color: var(--color-text-muted);
+  }
+
+  .folding .publication-authors strong {
+    color: var(--color-text);
+  }
+
+  .folding .publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-md);
+  }
+
+  .folding .publication-links a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--strip-height);
+    min-height: var(--strip-height);
+  }
+
+  .folder-bar {
+    position: absolute;
+    inset-block: var(--space-3);
+    right: 0.125rem;
+    width: 0.1875rem;
+  }
+
+  .folding:not(.flow) .folder-bar {
+    display: none;
+  }
+
+  .folder-bar span {
+    display: block;
+    border-radius: var(--radius-lg);
+    background: var(--folder-bar);
+  }
+}
+
+@media (width < 360px) {
+  .folding .publication {
+    padding-top: var(--space-3);
+  }
+
+  .folding .publication-title {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Large text: a single cut line would show two words, and the tabs need the
+   room their shoulders take. */
+@container (width < 17rem) {
+  .folding .folder-strip {
+    display: block;
+    padding-block: var(--space-2);
+  }
+
+  .folding .strip-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+
+  .folding .publication {
+    padding: var(--space-3) var(--space-2) var(--space-2);
+  }
+
+  .folding .publication-title {
+    font-size: var(--font-size-md);
+  }
+
+  .folder-tabs {
+    padding-left: 0;
+    font-size: var(--font-size-xs);
+  }
+
+  .folder-tab {
+    min-width: 0;
+  }
+
+  .folder-tab-end {
+    width: 0.25rem;
+  }
+
+  .folder-tab ~ .folder-tab {
+    margin-left: 0;
+  }
+
+  .folder-tab-label {
+    min-width: 0;
+    padding-inline: 1px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
+
+/* The tabs that name the groups are of no use on paper, so the headings show. */
+@media print {
+  .folder-tabs {
+    display: none;
+  }
+
+  .publication-group h2.sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: var(--space-4) var(--space-3) 0;
+    clip-path: none;
+  }
 }

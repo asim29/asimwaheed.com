@@ -7,6 +7,7 @@ const PAPER = {
   title: "A Paper",
   authors: ["Ada Lovelace", "Asim Waheed"],
   venue: "Some Venue",
+  shortVenue: "SV",
   year: 2025,
   links: { paper: "https://example.org/paper" },
 };
@@ -14,7 +15,9 @@ const PAPER = {
 describe("publication", () => {
   it("bolds only the site owner", () => {
     const html = publication(PAPER);
-    assert.ok(html.includes("Ada Lovelace, <strong>Asim Waheed</strong><br>"));
+    assert.ok(
+      html.includes("Ada Lovelace, <strong>Asim Waheed</strong></span><br>")
+    );
   });
 
   it("explains the asterisk when an author contributed equally", () => {
@@ -23,7 +26,7 @@ describe("publication", () => {
       authors: ["Asim Waheed*", "Ada Lovelace*"],
     });
     assert.ok(
-      html.includes("<strong>Asim Waheed</strong>*, Ada Lovelace*<br>")
+      html.includes("<strong>Asim Waheed</strong>*, Ada Lovelace*</span><br>")
     );
     assert.ok(html.includes("Some Venue · 2025 · * equal contribution"));
     assert.ok(!publication(PAPER).includes("equal contribution"));

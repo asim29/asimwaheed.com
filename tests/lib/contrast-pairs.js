@@ -8,10 +8,13 @@ export const TEXT_FLOOR = 4.6;
 export const GRAPHIC_FLOOR = 3.1;
 
 const onPage = "--color-bg";
-const manila = "--color-surface";
+const folder = "--color-surface";
 const card = "--color-surface-raised";
-const recessed = "--color-surface-muted";
-const collapsed = "--color-surface-chip";
+// Mixed from two roles in publications.css.
+const idleTab = "--folder-tab-idle";
+const strip = "--folder-strip";
+// The phone's folded line and idle tab, and its position bar.
+const line = "--folder-folded";
 
 function rows(floor, foreground, surfaces, where) {
   return surfaces.map((surface) => ({
@@ -31,14 +34,16 @@ export const PAIRS = [
     [onPage],
     "name, nav, headings, body, lead, Menu, footer links"
   ),
-  ...text("text", [card], "card titles, authors, sheet rows, postcard"),
-  ...text("text", [manila], "active tab label"),
-  ...text("text", [collapsed], "collapsed card title"),
+  ...text("text", [card], "card titles, authors, links, postcard"),
+  ...text("text", [folder], "active tab label"),
+  ...text("text", [strip], "folded paper title"),
+  ...text("text", [line], "phone folded paper title"),
+  ...text("on-surface-muted", [line], "phone folded year, inactive tab label"),
   ...text("text-muted", [onPage], "years, captions, footer meta, menu email"),
   ...text("text-muted", [card], "venue, arXiv number, CV label"),
-  ...text("text-muted", [manila], "count line, year-rail labels"),
-  ...text("text-muted", [recessed], "inactive tab label"),
-  ...text("text-muted", [collapsed], "collapsed card year and venue"),
+  ...text("on-surface-muted", [folder], "count line, year-rail labels"),
+  ...text("on-surface-muted", [idleTab], "inactive tab label"),
+  ...text("text-muted", [strip], "folded paper year and venue"),
   ...text("link", [onPage], "body links"),
   ...text("link", [card], "paper, arXiv, code, CV and email links"),
   ...text("link-hover", [onPage, card], "hovered link"),
@@ -47,7 +52,14 @@ export const PAIRS = [
   ...graphic("text", [onPage], "theme toggle icon"),
   ...graphic("accent", [onPage], "timeline dots and line, accented toggle"),
   ...graphic("accent", [card], "postcard stamp and postmark"),
-  ...graphic("accent", [manila], "year-rail thumb on the folder"),
+  ...graphic("accent", [folder], "year-rail thumb on the folder"),
   ...graphic("accent", ["--color-border"], "year-rail thumb on its track"),
-  ...graphic("link-hover", [onPage, card, manila, recessed], "focus ring"),
+  {
+    foreground: "--folder-bar",
+    surface: folder,
+    floor: GRAPHIC_FLOOR,
+    where: "phone position bar on the folder",
+  },
+  ...graphic("link-hover", [line], "focus ring on the phone's idle tab"),
+  ...graphic("link-hover", [onPage, card, folder, idleTab], "focus ring"),
 ];

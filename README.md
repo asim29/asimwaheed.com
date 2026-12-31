@@ -3,7 +3,7 @@
 Personal website for [Asim Waheed](https://asimwaheed.com). Static HTML and CSS,
 built from `src/` and `public/` by a small Node script with no dependencies, and
 served by Cloudflare Pages. The only JavaScript visitors receive is the light/dark
-theme toggle.
+theme toggle and, on the publications page, the folder's scroll.
 
 ## Development
 

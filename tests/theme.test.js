@@ -40,16 +40,31 @@ for (const { route, file } of PAGES) {
 
     // A blocking script in <head> applies a stored theme before the first
     // paint; async, defer, or type="module" would paint the default first.
-    it("loads the theme script, and only that, blocking in <head>", () => {
-      const scripts = page.querySelectorAll("script");
-      assert.deepEqual(
-        scripts.map((script) => script.getAttributeValue("src")),
-        ["/js/theme.js"]
-      );
-      assert.ok(page.querySelector("head script"));
+    it("loads the theme script blocking in <head>", () => {
+      const theme = page.querySelector('head script[src="/js/theme.js"]');
+      assert.ok(theme);
       for (const name of ["async", "defer", "type"]) {
-        assert.ok(!scripts[0].hasAttribute(name), name);
+        assert.ok(!theme.hasAttribute(name), name);
       }
+    });
+
+    // A module is deferred, so it cannot hold up the first paint. Only the
+    // publications page has a script of its own.
+    it("loads no other script but its own, deferred", () => {
+      assert.deepEqual(
+        page
+          .querySelectorAll("script")
+          .map((script) => [
+            script.getAttributeValue("src"),
+            script.getAttributeValue("type"),
+          ]),
+        [
+          ["/js/theme.js", null],
+          ...(route === "/publications/"
+            ? [["/js/publications.js", "module"]]
+            : []),
+        ]
+      );
     });
 
     it("renders a labelled theme toggle button", () => {

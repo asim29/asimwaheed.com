@@ -97,9 +97,16 @@ for (const { route, file, title, heading } of PAGES) {
       );
     });
 
-    it("gives every image alt text", () => {
+    // An empty alt is for decoration, which is also hidden from screen readers.
+    it("gives every image alt text, or hides it as decoration", () => {
+      const decorative = page.querySelectorAll('[aria-hidden="true"] img');
       for (const image of page.querySelectorAll("img")) {
-        assert.ok(image.getAttributeValue("alt"));
+        const alt = image.getAttributeValue("alt");
+        if (decorative.some((hidden) => hidden === image)) {
+          assert.equal(alt, "");
+        } else {
+          assert.ok(alt);
+        }
       }
     });
   });
