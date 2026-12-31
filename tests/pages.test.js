@@ -36,7 +36,7 @@ it("the sitemap lists every page except the 404", () => {
   );
 });
 
-for (const { route, file, title } of PAGES) {
+for (const { route, file, title, heading } of PAGES) {
   describe(route, () => {
     const page = loadPage(file);
 
@@ -50,7 +50,7 @@ for (const { route, file, title } of PAGES) {
       assert.deepEqual(messages, []);
     });
 
-    it("carries its title in <title>, og:title and exactly one h1", () => {
+    it("carries its title in <title> and og:title, under exactly one h1", () => {
       assert.equal(page.querySelector("title")?.textContent, title);
       assert.equal(
         attributeOf(page, 'meta[property="og:title"]', "content"),
@@ -58,8 +58,15 @@ for (const { route, file, title } of PAGES) {
       );
       assert.deepEqual(
         page.querySelectorAll("h1").map((h1) => h1.textContent.trim()),
-        [title]
+        [heading ?? title]
       );
+    });
+
+    it("keeps the h1 in <main>, with the masthead and footer outside it", () => {
+      assert.equal(page.querySelectorAll("main").length, 1);
+      assert.ok(page.querySelector("main h1"));
+      assert.equal(page.querySelector("main header"), null);
+      assert.equal(page.querySelector("main footer"), null);
     });
 
     it("declares lang, charset, and viewport", () => {

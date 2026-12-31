@@ -19,7 +19,9 @@ function sharedRegion(file, { open, close }) {
   const start = html.indexOf(open);
   const end = html.indexOf(close, start);
   assert.ok(start !== -1 && end !== -1, `${file} has no ${open} … ${close}`);
-  return html.slice(start, end).replaceAll('"nav-link active"', '"nav-link"');
+  return html
+    .slice(start, end)
+    .replaceAll('"nav-link active" aria-current="page"', '"nav-link"');
 }
 
 for (const region of SHARED_REGIONS) {
@@ -53,6 +55,12 @@ describe("navigation", () => {
         assert.deepEqual(
           links
             .filter((link) => link.classList.contains("active"))
+            .map((link) => link.getAttributeValue("href")),
+          hrefs.filter((href) => href === own)
+        );
+        assert.deepEqual(
+          links
+            .filter((link) => link.getAttributeValue("aria-current") === "page")
             .map((link) => link.getAttributeValue("href")),
           hrefs.filter((href) => href === own)
         );

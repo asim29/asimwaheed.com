@@ -11,3 +11,6 @@ Asim Waheed, all rights reserved.
 
 The fonts in public/fonts/ are licensed under the SIL Open Font License 1.1.
 See public/fonts/OFL.txt.
+
+The icon paths in src/components/icon.js are from Tabler Icons 3.62.0, licensed
+under the MIT License. See public/icons/tabler-LICENSE.txt.

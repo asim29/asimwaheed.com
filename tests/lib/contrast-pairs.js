@@ -26,16 +26,20 @@ const text = (...args) => rows(TEXT_FLOOR, ...args);
 const graphic = (...args) => rows(GRAPHIC_FLOOR, ...args);
 
 export const PAIRS = [
-  ...text("text", [onPage], "name, nav, headings, body, lead, Menu"),
+  ...text(
+    "text",
+    [onPage],
+    "name, nav, headings, body, lead, Menu, footer links"
+  ),
   ...text("text", [card], "card titles, authors, sheet rows, postcard"),
   ...text("text", [manila], "active tab label"),
   ...text("text", [collapsed], "collapsed card title"),
-  ...text("text-muted", [onPage], "years, captions, footer meta, idle nav"),
+  ...text("text-muted", [onPage], "years, captions, footer meta, menu email"),
   ...text("text-muted", [card], "venue, arXiv number, CV label"),
   ...text("text-muted", [manila], "count line, year-rail labels"),
   ...text("text-muted", [recessed], "inactive tab label"),
   ...text("text-muted", [collapsed], "collapsed card year and venue"),
-  ...text("link", [onPage], "body and footer links, organisation names"),
+  ...text("link", [onPage], "body links, organisation names"),
   ...text("link", [card], "paper, arXiv, code, CV and email links"),
   ...text("link-hover", [onPage, card], "hovered link"),
   ...text("on-accent-fill", ["--color-accent-fill"], "pronunciation pill"),
@@ -45,5 +49,4 @@ export const PAIRS = [
   ...graphic("accent", [manila], "year-rail thumb on the folder"),
   ...graphic("accent", ["--color-border"], "year-rail thumb on its track"),
   ...graphic("link-hover", [onPage, card, manila, recessed], "focus ring"),
-  ...graphic("link", [onPage, card], "underline on a link in running text"),
 ];

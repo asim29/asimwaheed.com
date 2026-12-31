@@ -4,7 +4,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
-import { AA_GRAPHIC, AA_TEXT, contrastRatio } from "./lib/contrast.js";
+import {
+  AA_GRAPHIC,
+  AA_TEXT,
+  composite,
+  contrastRatio,
+} from "./lib/contrast.js";
 import { GRAPHIC_FLOOR, PAIRS, TEXT_FLOOR } from "./lib/contrast-pairs.js";
 import { readSiteFile, SITE_DIR, siteFiles } from "./lib/site.js";
 import { TEXTURE } from "./lib/texture-extremes.js";
@@ -68,6 +73,29 @@ for (const [theme, { tile, sha256, page, darkest, lightest }] of Object.entries(
     }
   });
 }
+
+// The underline is the non-colour cue for a link in running text, so softening
+// it must not take it under the graphics floor.
+describe("link underline", () => {
+  const mix = "text-decoration-color: color-mix(in srgb, var(--color-link) ";
+  const [, rest] = readSiteFile("css/base.css").split(mix);
+  const strength = Number.parseFloat(rest) / 100;
+
+  for (const [theme, { darkest, lightest }] of Object.entries(TEXTURE)) {
+    const grounds = [
+      darkest,
+      lightest,
+      resolveColor(TOKENS_CSS, "--color-surface-raised", theme),
+    ];
+    for (const ground of grounds) {
+      it(`${theme}, over ${ground}`, () => {
+        const link = resolveColor(TOKENS_CSS, "--color-link", theme);
+        const ratio = contrastRatio(composite(link, ground, strength), ground);
+        assert.ok(ratio >= AA_GRAPHIC, `${ratio.toFixed(2)} is under 3`);
+      });
+    }
+  }
+});
 
 // text-subtle does not clear the text floor on every ground the site draws on, so
 // small text takes text-muted instead.

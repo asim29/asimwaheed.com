@@ -13,7 +13,7 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 100%;
 }
 
 body {
@@ -46,7 +46,7 @@ h6 {
   margin-top: 0;
   margin-bottom: var(--space-4);
 
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   color: var(--color-text);
@@ -54,7 +54,8 @@ h6 {
 
 /* The brand type scale sets h1 at 4xl and h2 at 3xl. Both render at 2xl here: a
    page carries one subject and the masthead already establishes identity, so a
-   heading at brand h1 size outweighs the page under it. */
+   heading at brand h1 size outweighs the page under it. The home greeting is the
+   exception, sized in home.css. */
 h1,
 h2,
 h3 {
@@ -97,9 +98,33 @@ a {
   text-decoration: none;
 }
 
+/* Only links in running text are underlined at rest: position already marks
+   navigation and footer links. The line is as soft as it can be while keeping
+   3:1 against the textured page. */
+main p a,
+main li a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-link) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.22em;
+}
+
 a:hover {
   color: var(--color-link-hover);
   text-decoration: underline;
+}
+
+main p a:hover,
+main li a:hover,
+main p a:focus-visible,
+main li a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link-hover);
+  outline-offset: 2px;
 }
 
 /* The one sanctioned raw ramp step: amber is identical in both themes, so the ink
@@ -117,12 +142,6 @@ samp {
   font-size: var(--font-size-sm);
 }
 
-.ipa {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-}
-
 /* Reaches the accessibility tree while occupying no space. `clip-path` alone
    would leave the element in the layout, so the 1px box and absolute position
    carry the collapse. */
@@ -138,19 +157,29 @@ samp {
   border: 0;
 }
 
+/* A column the height of the window, so the footer stays at its foot on a short
+   page. */
 .container {
-  width: min(100% - (2 * var(--space-6)), var(--max-width-lg));
-  margin-inline: auto;
-  padding-block: var(--space-7);
-}
-
-.content {
-  max-width: var(--max-width-md);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100% - (2 * var(--space-7)), var(--max-width-lg));
+  min-height: 100dvh;
   margin-inline: auto;
 }
 
-.icon-link {
-  color: var(--color-text-muted);
-  display: inline-flex;
-  align-items: center;
+.page {
+  flex: 1;
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-8);
+}
+
+@media (width <= 45rem) {
+  .container {
+    width: min(100% - (2 * var(--space-5)), var(--max-width-lg));
+  }
+
+  .page {
+    margin-bottom: var(--space-7);
+  }
 }

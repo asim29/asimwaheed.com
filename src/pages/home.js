@@ -1,18 +1,30 @@
 import { OWNER } from "../site.js";
 
+const heading = "Hi, I’m Asim";
+
 export const home = {
   route: "/",
   file: "index.html",
   title: OWNER,
+  heading,
   description:
     "PhD researcher at the University of Waterloo working on machine learning security, privacy, and provenance.",
   stylesheets: ["/css/home.css"],
   body: `<div class="intro">
-  <img class="intro-photo" src="/images/AsimPhoto-220.webp" alt="Portrait of Asim Waheed" width="220" height="220" loading="lazy" decoding="async">
+  <figure class="portrait">
+    <div class="portrait-print">
+      <img src="/images/AsimPhoto-276.webp" srcset="/images/AsimPhoto-276.webp 276w, /images/AsimPhoto-552.webp 552w" sizes="(width <= 45rem) 10.5rem, 17rem" alt="Portrait of ${OWNER}" width="276" height="368" fetchpriority="high" decoding="async">
+    </div>
+    <figcaption class="portrait-caption">PhD student @ University&nbsp;of&nbsp;Waterloo</figcaption>
+  </figure>
 
   <div class="intro-text">
+    <div class="greeting">
+      <h1 class="greeting-heading">${heading}</h1>
+      <p class="pronunciation"><span class="sr-only">Pronounced </span><span lang="en-fonipa">/ˈɑːsɪm/</span></p>
+    </div>
+
     <p>
-      Hi, I’m <strong>Asim</strong> (/ˈɑːsɪm/).
       I’m a Computer Science PhD student at the
       <a href="https://cs.uwaterloo.ca/" target="_blank" rel="noopener noreferrer">University of Waterloo</a> in the
       <a href="https://crysp.uwaterloo.ca/" target="_blank" rel="noopener noreferrer">Cryptography, Security, and Privacy Group (CrySP)</a>,

@@ -8,7 +8,8 @@ const LINKS = [
 export function navLinks(route) {
   return LINKS.map(({ href, label }) => {
     const own = href === "/" ? href : `${href}/`;
-    const active = own === route ? " active" : "";
-    return `<a class="nav-link${active}" href="${href}">${label}</a>`;
+    const [active, current] =
+      own === route ? [" active", ' aria-current="page"'] : ["", ""];
+    return `<a class="nav-link${active}"${current} href="${href}">${label}</a>`;
   }).join("\n");
 }

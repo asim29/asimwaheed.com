@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { readSiteFile, siteFiles } from "./lib/site.js";
+import { loadPage, readSiteFile, siteFiles } from "./lib/site.js";
 import { definedTokens, resolveColor, usedTokens } from "./lib/tokens.js";
 
 const FONTS_CSS = readSiteFile("css/fonts.css");
@@ -116,6 +116,29 @@ describe("self-hosted fonts", () => {
       assert.ok(families.has(fallback), fallback);
     });
   }
+
+  // A character outside every unicode-range is drawn in some other font, with no
+  // error.
+  it("covers each character of the pronunciation with Source Sans 3", () => {
+    const ranges = faces
+      .filter(
+        (face) => declaredValue(face, "font-family") === '"Source Sans 3"'
+      )
+      .flatMap((face) => declaredValue(face, "unicode-range").split(","))
+      .map((range) => {
+        const [first, last = first] = range.trim().slice(2).split("-");
+        return [Number.parseInt(first, 16), Number.parseInt(last, 16)];
+      });
+    const spoken = loadPage("index.html").querySelector('[lang="en-fonipa"]');
+
+    assert.deepEqual(
+      [...spoken.textContent.trim()].filter((character) => {
+        const code = character.codePointAt(0);
+        return !ranges.some(([first, last]) => code >= first && code <= last);
+      }),
+      []
+    );
+  });
 
   it("declares exactly the font files that are shipped", () => {
     const declared = FONTS_CSS.split('url("/')

@@ -8,7 +8,9 @@ localhost:4321, and rebuilds when `src/` or `public/` changes (reload the browse
 
 ## Structure
 
-- `src/layout.js` — the document shell, including each page's `<h1>`.
+- `src/layout.js` — the document shell: masthead, `<main>`, footer. It adds a visually hidden
+  `<h1>` from the page's `title`, unless the page sets `heading` and writes that `<h1>` in its own
+  body.
 - `src/components/` — one component per file: a function that returns HTML.
 - `src/pages/` — one module per page: route, output file, title, description, stylesheets, and body.
   `src/pages/index.js` lists them.
@@ -35,8 +37,9 @@ are shown in the order written.
 - The timeline in `src/pages/work.js` runs newest first.
 - Links to other sites take `target="_blank" rel="noopener noreferrer"`.
 - "Last updated" in the footer is set by hand and tracks content changes, not deploys.
-- `public/images/AsimPhoto-220.webp` is the portrait on the home page; `AsimPhoto.jpg` is the
-  full-size original, used for link previews. `assets/` holds files that must not be published.
+- `public/images/AsimPhoto-276.webp` and `-552.webp` are the 1x and 2x portraits on the home page,
+  3:4 crops of `AsimPhoto.jpg`, the full-size original, which link previews use. The photo is only
+  cropped and resized, never retouched. `assets/` holds files that must not be published.
 
 `public/js/theme.js` is the only script, admitted because CSS cannot persist a theme across page
 loads. It must stay a plain blocking script in `<head>`, or the default theme shows before the
@@ -105,16 +108,22 @@ dark values, so referencing `--color-violet-800` opts out of the dark theme. The
 exception is `::selection`, which pins `--color-slate-950` because amber is identical in both
 themes and its ink must not flip.
 
-**Colour means "interactive"; weight means "important".** Links take `--color-link`; `<strong>`
-is weight-only. Content mixes bold words and bold links, so colouring `strong` renders
-identical markup two different ways and puts unclickable coloured words beside clickable ones.
-The web palette therefore omits `--color-emphasis-text`, which is written for documents and slides
-where nothing competes for colour.
+**Colour means "interactive"; weight means "important".** Links in running text take `--color-link`
+and a softened 1px underline, set once in `base.css` and held to 3:1 by test. Masthead and footer
+links are ink with no underline at rest, because their position identifies them. `<strong>` is
+weight-only. Content mixes bold words and bold links, so colouring `strong` renders identical markup
+two different ways and puts unclickable coloured words beside clickable ones. The web palette
+therefore omits `--color-emphasis-text`, which is written for documents and slides where nothing
+competes for colour.
 
 **Orchid is currently unused here, and that is deliberate — do not add it back ad hoc.** Prose
 emphasis, hairline rules, all-headings, and chrome were each built and rejected on review. A
 proposal needs to be one sentence applicable to elements that don't exist yet, recur in a fixed
 position on every page, and have enough visual mass to read as a hue.
+
+Icons are inline SVG from `src/components/icon.js`, painted with `currentColor`. Take Tabler's
+outline icons first, Phosphor second and Lucide last; brand logos come from Tabler or Phosphor,
+because current Lucide has none.
 
 Dark theme: `prefers-color-scheme` by default, overridden by `[data-theme]` on `<html>` from the
 script in `public/js/theme.js`. Component CSS needs no light/dark branches. `color-scheme`
@@ -125,13 +134,17 @@ lives in `base.css` so native UI follows a pinned theme.
 stay smooth. Its tiles are in `public/textures/`, baked against `--color-bg`, so changing that
 colour or a tile means new tiles or new measurements in `tests/lib/texture-extremes.js`.
 
+`--font-display` (serif) is for the greeting, site name, page titles and paper titles;
+`--font-heading` (sans) is for headings that organise a page. Body text is serif.
+
 Not every literal is a defect — a one-off with no shared decision behind it beats a token used
 once. Breakpoints stay literal: `var()` is invalid in a `@media` prelude.
 
 `public/css/fonts.css` declares the self-hosted fonts and points the font tokens at them. It loads
 after `tokens.css` and overrides the same three tokens, so stylesheet order matters. Its
 "… Fallback" faces carry measured metrics that stop text reflowing when a font loads; replacing a
-font means recomputing them.
+font means recomputing them. `source-sans-3-ipa.woff2` holds only the pronunciation's IPA
+characters; a new character there needs adding to the subset and its `unicode-range`.
 
 Biome does not catch a misspelt keyword value (`display: flexx`) or a `calc()` missing the spaces
 around its operator, and browsers drop such declarations silently. Look at the rendered page after

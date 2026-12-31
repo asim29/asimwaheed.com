@@ -39,5 +39,5 @@ headers ship via `public/_headers`.
 
 Code is MIT-licensed; see [LICENSE](LICENSE). Site content — prose, publications
 data, photographs, signature, and CV — is copyright Asim Waheed, all rights
-reserved, and the fonts are under the SIL Open Font License, as recorded in
-[NOTICE](NOTICE).
+reserved. The fonts are under the SIL Open Font License and the icons are from
+Tabler Icons under the MIT License, as recorded in [NOTICE](NOTICE).

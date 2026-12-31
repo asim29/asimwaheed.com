@@ -19,3 +19,16 @@ export function contrastRatio(a, b) {
   const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (high + 0.05) / (low + 0.05);
 }
+
+/** The colour seen when `top` is painted at `alpha` over `bottom`, in sRGB. */
+export function composite(top, bottom, alpha) {
+  const channels = [1, 3, 5].map((at) => {
+    const [a, b] = [top, bottom].map((hex) =>
+      Number.parseInt(hex.slice(at, at + 2), 16)
+    );
+    return Math.round(a * alpha + b * (1 - alpha))
+      .toString(16)
+      .padStart(2, "0");
+  });
+  return `#${channels.join("")}`;
+}
