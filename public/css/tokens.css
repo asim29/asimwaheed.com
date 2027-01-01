@@ -162,6 +162,8 @@
   --color-surface-muted-on-dark: var(--color-paper-950);
   --color-surface-chip-on-light: var(--color-paper-100);
   --color-surface-chip-on-dark: var(--color-paper-900);
+  --color-surface-shaded-on-light: var(--color-paper-100);
+  --color-surface-shaded-on-dark: var(--color-paper-975);
   --color-surface-print-on-light: var(--color-paper-25);
   --color-surface-print-on-dark: var(--color-paper-250);
   --color-on-surface-muted-on-light: var(--color-paper-800);
@@ -257,6 +259,7 @@
   --color-surface-raised: var(--color-surface-raised-on-light);
   --color-surface-muted: var(--color-surface-muted-on-light);
   --color-surface-chip: var(--color-surface-chip-on-light);
+  --color-surface-shaded: var(--color-surface-shaded-on-light);
   --color-surface-print: var(--color-surface-print-on-light);
   --color-on-surface-muted: var(--color-on-surface-muted-on-light);
   --color-text: var(--color-text-on-light);
@@ -366,6 +369,7 @@
     --color-surface-raised: var(--color-surface-raised-on-dark);
     --color-surface-muted: var(--color-surface-muted-on-dark);
     --color-surface-chip: var(--color-surface-chip-on-dark);
+    --color-surface-shaded: var(--color-surface-shaded-on-dark);
     --color-surface-print: var(--color-surface-print-on-dark);
     --color-on-surface-muted: var(--color-on-surface-muted-on-dark);
     --color-text: var(--color-text-on-dark);
@@ -419,6 +423,7 @@
   --color-surface-raised: var(--color-surface-raised-on-dark);
   --color-surface-muted: var(--color-surface-muted-on-dark);
   --color-surface-chip: var(--color-surface-chip-on-dark);
+  --color-surface-shaded: var(--color-surface-shaded-on-dark);
   --color-surface-print: var(--color-surface-print-on-dark);
   --color-on-surface-muted: var(--color-on-surface-muted-on-dark);
   --color-text: var(--color-text-on-dark);

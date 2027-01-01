@@ -12,9 +12,9 @@ const folder = "--color-surface";
 const card = "--color-surface-raised";
 // Mixed from two roles in publications.css.
 const idleTab = "--folder-tab-idle";
-const strip = "--folder-strip";
-// The phone's folded line and idle tab, and its position bar.
-const line = "--folder-folded";
+// A folded paper, wide screen or phone.
+const shade = "--color-surface-shaded";
+const phoneIdleTab = "--folder-tab-idle-phone";
 
 function rows(floor, foreground, surfaces, where) {
   return surfaces.map((surface) => ({
@@ -36,14 +36,14 @@ export const PAIRS = [
   ),
   ...text("text", [card], "card titles, authors, links, postcard"),
   ...text("text", [folder], "active tab label"),
-  ...text("text", [strip], "folded paper title"),
-  ...text("text", [line], "phone folded paper title"),
-  ...text("on-surface-muted", [line], "phone folded year, inactive tab label"),
+  ...text("text", [shade], "folded paper title"),
+  ...text("on-surface-muted", [shade], "phone folded year"),
+  ...text("on-surface-muted", [phoneIdleTab], "phone inactive tab label"),
   ...text("text-muted", [onPage], "years, captions, footer meta, menu email"),
   ...text("text-muted", [card], "venue, arXiv number, CV label"),
   ...text("on-surface-muted", [folder], "count line, year-rail labels"),
   ...text("on-surface-muted", [idleTab], "inactive tab label"),
-  ...text("text-muted", [strip], "folded paper year and venue"),
+  ...text("text-muted", [shade], "folded paper year and venue"),
   ...text("link", [onPage], "body links"),
   ...text("link", [card], "paper, arXiv, code, CV and email links"),
   ...text("link-hover", [onPage, card], "hovered link"),
@@ -60,6 +60,10 @@ export const PAIRS = [
     floor: GRAPHIC_FLOOR,
     where: "phone position bar on the folder",
   },
-  ...graphic("link-hover", [line], "focus ring on the phone's idle tab"),
+  ...graphic(
+    "link-hover",
+    [phoneIdleTab],
+    "focus ring on the phone's idle tab"
+  ),
   ...graphic("link-hover", [onPage, card, folder, idleTab], "focus ring"),
 ];

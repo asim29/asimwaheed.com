@@ -8,26 +8,10 @@
     var(--color-surface-muted) 80%,
     var(--color-surface)
   );
-  /* The folded strips of the wide screen. The dark canvas needs a larger share to
-     tell them from the folder. */
-  --folder-strip: light-dark(
-    var(--folder-strip-light),
-    var(--folder-strip-dark)
-  );
-  --folder-strip-light: color-mix(
-    in srgb,
-    var(--color-surface-raised) 25%,
-    var(--color-surface)
-  );
-  --folder-strip-dark: color-mix(
-    in srgb,
-    var(--color-surface-raised) 55%,
-    var(--color-surface)
-  );
   --tab-height: 2.75rem;
   --strip-height: 2.75rem;
-  /* The phone's folded lines, the edge of its open card, and its position bar. */
-  --folder-folded: light-dark(
+  /* The phone's idle tab, then its position bar and the edge of its open card. */
+  --folder-tab-idle-phone: light-dark(
     var(--color-surface-muted),
     var(--color-border-subtle)
   );
@@ -342,7 +326,7 @@ input:focus-visible + .folder-tab .folder-tab-label {
   background: color-mix(
     in srgb,
     var(--color-surface-raised) calc(var(--open) * 100%),
-    var(--folder-strip)
+    var(--color-surface-shaded)
   );
   box-shadow: var(--shadow-sm);
 }
@@ -580,7 +564,7 @@ input:focus-visible + .folder-tab .folder-tab-label {
 @media (width <= 45rem) {
   /* A little wider than the text column. */
   .folder:has(.folding) {
-    --folder-tab-idle: var(--folder-folded);
+    --folder-tab-idle: var(--folder-tab-idle-phone);
     margin-inline: max(-1 * var(--space-3), (100% - 100vw) / 2);
     container-type: inline-size;
   }
@@ -621,7 +605,7 @@ input:focus-visible + .folder-tab .folder-tab-label {
     gap: var(--space-3);
     min-height: var(--strip-height);
     padding: 0 var(--space-3);
-    background: var(--folder-folded);
+    background: var(--color-surface-shaded);
     opacity: var(--fade, 1);
   }
 
