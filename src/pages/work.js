@@ -31,10 +31,10 @@ Most of my time goes into audio watermarking, LLM fingerprinting, and seeing how
 
 ${timelineItem(
   "2023 – 2025",
-  "Research Engineer",
+  "Research Assistant",
   "CrySP",
   "https://crysp.uwaterloo.ca/",
-  `I worked as a Research Engineer in CrySP, initially using Intel SGX to prove properties like a model’s accuracy or fairness without exposing the model itself.
+  `I worked as a Research Assistant in CrySP, initially using Intel SGX to prove properties like a model’s accuracy or fairness without exposing the model itself.
 I later built <a href="https://github.com/ssg-research/amulet" target="_blank" rel="noopener noreferrer">Amulet</a> because evaluating and comparing multiple machine learning security and privacy defenses was unnecessarily painful.`
 )}
 
