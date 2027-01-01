@@ -97,7 +97,13 @@ function* folds() {
     const fulls = Array.from({ length: count }, () => between(180, 420));
     const least = Math.max(...fulls) + 2 * (Math.max(...strips) + gap) + pad;
     const height = between(least, 1100);
-    const offsets = foldOffsets({ strips, fulls, gap, pad, height });
+    const { offsets, extras } = foldOffsets({
+      strips,
+      fulls,
+      gap,
+      pad,
+      height,
+    });
     const edges = strips.map(
       (_, i) => strips.slice(0, i).reduce((a, b) => a + b, 0) + gap * i
     );
@@ -109,16 +115,29 @@ function* folds() {
         full -
         strips[i]
     );
-    yield { offsets, edges, totals, fulls, height, pad };
+    yield { offsets, extras, edges, totals, fulls, height, pad };
   }
 }
 
 describe("a resting phone folder", () => {
   it("shows the open card whole", () => {
-    for (const { offsets, edges, fulls, height, pad } of folds()) {
+    for (const { offsets, extras, edges, fulls, height, pad } of folds()) {
       offsets.forEach((offset, i) => {
-        const top = pad / 2 + edges[i] - offset;
+        // The lines above the card are each taller by its share of the spare.
+        const top = pad / 2 + edges[i] + i * extras[i] - offset;
         assert.ok(top >= 0 && top + fulls[i] <= height, `${top} of ${height}`);
+      });
+    }
+  });
+
+  // The list's foot padding is part of its total, so this is no blank folder.
+  it("fills the folder, sharing any spare height among the folded lines", () => {
+    for (const { offsets, extras, totals, height } of folds()) {
+      const lines = offsets.length - 1;
+      offsets.forEach((offset, i) => {
+        const filled = totals[i] + lines * extras[i];
+        assert.ok(filled - offset >= height - 0.001, `${filled - offset}`);
+        assert.equal(extras[i] > 0, totals[i] < height);
       });
     }
   });

@@ -61,6 +61,20 @@ describe("publication", () => {
     assert.ok(!html.includes("publication-cover"));
   });
 
+  it("writes arXiv and PyPI as they are named", () => {
+    const html = publication({
+      ...PAPER,
+      links: {
+        arxiv: "https://arxiv.org/abs/2501.00001",
+        pypi: "https://pypi.org/project/x/",
+        code: "https://example.org/code",
+      },
+    });
+    for (const label of [">arXiv</a>", ">PyPI</a>", ">code</a>"]) {
+      assert.ok(html.includes(label), label);
+    }
+  });
+
   it("escapes characters that would break the markup", () => {
     const html = publication({
       ...PAPER,

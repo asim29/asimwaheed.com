@@ -21,16 +21,21 @@ const MARGIN = 16;
 /**
  * How far the list is moved up with each paper open. The open paper travels from
  * the top of the folder to its foot, and short of the ends the list rests with a
- * line's edge at the top. `strips` and `fulls` are each paper's height folded and
- * open, `gap` the space between sheets, `pad` the list's top and bottom padding
- * together, and `height` what the folder shows.
+ * line's edge at the top. Where the list with a paper open is shorter than the
+ * folder, the folded lines share the spare height, as `extras` each. `strips`
+ * and `fulls` are each paper's height folded and open, `gap` the space between
+ * sheets, `pad` the list's top and bottom padding together, and `height` what
+ * the folder shows.
  */
 export function foldOffsets({ strips, fulls, gap, pad, height }) {
   const count = strips.length;
   const edges = strips.map((_, i) => sum(strips.slice(0, i)) + gap * i);
   const folded = pad + sum(strips) + gap * (count - 1);
 
-  return fulls.map((full, j) => {
+  const extras = fulls.map(
+    (full, j) => Math.max(0, height - (folded + full - strips[j])) / (count - 1)
+  );
+  const offsets = fulls.map((full, j) => {
     const over = Math.max(0, folded + full - strips[j] - height);
     if (!over || !j) return 0;
     if (j === count - 1) return over;
@@ -43,6 +48,7 @@ export function foldOffsets({ strips, fulls, gap, pad, height }) {
       ? fits.reduce((best, edge) => (miss(edge) < miss(best) ? edge : best))
       : clamp(want, least, most);
   });
+  return { offsets, extras };
 }
 
 /** Turns one tab's list into the phone's leaf scroll. */
@@ -53,6 +59,7 @@ export function narrowLeaf(panel) {
   let strips = [];
   let fulls = [];
   let offsets = [];
+  let extras = [];
   let flowing = false;
   let frame = 0;
   let idle = 0;
@@ -66,7 +73,7 @@ export function narrowLeaf(panel) {
     scrolled,
     tapped,
   });
-  const { list, items, port, spacer, stage } = mounted;
+  const { list, items, folds, port, spacer, stage } = mounted;
   const bar = element("div", "folder-bar", stage);
   bar.setAttribute("aria-hidden", "true");
   const thumb = element("span", "", bar);
@@ -89,6 +96,9 @@ export function narrowLeaf(panel) {
       (best, weight, i) => (weight > weights[best] ? i : best),
       target
     );
+    const blend = (values) =>
+      sum(weights.map((weight, i) => weight * values[i]));
+    const extra = flowing ? blend(extras) : 0;
     items.forEach((item, i) => {
       const weight = weights[i];
       const moving = weight > 0 && weight < 1;
@@ -97,12 +107,13 @@ export function narrowLeaf(panel) {
       // Halfway, one face has faded out and the other is about to fade in.
       item.style.setProperty("--fade", moving ? Math.abs(2 * weight - 1) : 1);
       if (flowing) {
-        item.style.height = `${strips[i] + weight * (fulls[i] - strips[i])}px`;
+        const line = strips[i] + extra;
+        folds[i].style.minHeight = `${line}px`;
+        item.style.height = `${line + weight * (fulls[i] - line)}px`;
       }
     });
     if (flowing) {
-      const offset = sum(weights.map((weight, i) => weight * offsets[i]));
-      list.style.translate = `0 ${-offset}px`;
+      list.style.translate = `0 ${-blend(offsets)}px`;
     }
   }
 
@@ -191,7 +202,7 @@ export function narrowLeaf(panel) {
     target = paper;
     flowing = false;
     panel.classList.remove("flow");
-    for (const node of [list, port, stage, spacer, ...items]) {
+    for (const node of [list, port, stage, spacer, ...items, ...folds]) {
       node.removeAttribute("style");
     }
 
@@ -218,7 +229,13 @@ export function narrowLeaf(panel) {
     const folded = pad + sum(strips) + GAP * (count - 1);
     const totals = fulls.map((full, i) => folded + full - strips[i]);
     const height = Math.floor(Math.min(Math.max(...totals), room));
-    offsets = foldOffsets({ strips, fulls, gap: GAP, pad, height });
+    ({ offsets, extras } = foldOffsets({
+      strips,
+      fulls,
+      gap: GAP,
+      pad,
+      height,
+    }));
 
     panel.classList.add("flow");
     port.style.height = stage.style.height = `${height}px`;

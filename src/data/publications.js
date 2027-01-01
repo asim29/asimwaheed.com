@@ -47,7 +47,7 @@ export const peerReviewed = [
   },
   {
     title:
-      "Darwin's Theory of Censorship: Analysing the Evolution of Censored Topics with Dynamic Topic Models",
+      "Darwin’s Theory of Censorship: Analysing the Evolution of Censored Topics with Dynamic Topic Models",
     authors: [
       "Asim Waheed*",
       "Sara Qunaibi*",

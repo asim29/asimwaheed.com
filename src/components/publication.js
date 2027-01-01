@@ -2,6 +2,8 @@ import { OWNER } from "../site.js";
 import { escapeHtml } from "./escape-html.js";
 
 const ARXIV = "https://arxiv.org/abs/";
+// A link is labelled with its key, except where the name has its own capitals.
+const LABELS = { arxiv: "arXiv", pypi: "PyPI" };
 
 function author(name) {
   const bare = name.endsWith("*") ? name.slice(0, -1) : name;
@@ -27,9 +29,9 @@ export function publication(
     : "";
   // publications.css stretches this one link over the whole card.
   const cover = links.arxiv ? "arxiv" : "paper";
-  const anchors = Object.entries(links).map(([label, href]) => {
-    const covering = label === cover ? ' class="publication-cover"' : "";
-    return `<a${covering} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+  const anchors = Object.entries(links).map(([key, href]) => {
+    const covering = key === cover ? ' class="publication-cover"' : "";
+    return `<a${covering} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(LABELS[key] ?? key)}</a>`;
   });
   const arxiv = links.arxiv?.startsWith(ARXIV)
     ? `\n  <p class="publication-arxiv">arXiv:${escapeHtml(links.arxiv.slice(ARXIV.length))}</p>`
