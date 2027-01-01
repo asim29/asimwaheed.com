@@ -143,9 +143,13 @@ carries no links: rust on it is under the text floor.
 Two token layers: primitive ramps (`50`→`950` on one perceptual lightness scale) and semantic
 roles (`--color-text`, `--color-link`, …). **Consume roles, not ramp steps** — only roles carry
 dark values, so referencing `--color-paper-800` opts out of the dark theme. `::selection` takes
-`--color-on-highlight`, which is the same in both themes, as the highlight is.
+`--color-highlight` and `--color-on-highlight`, which are the same in both themes, and paints the
+highlight at 99.6% because Safari turns an opaque selection colour translucent.
 `tests/tokens.test.js` fails on a raw colour or a ramp step in a component stylesheet, and on a
 colour role that no stylesheet reads.
+
+**Rust is the primary colour.** Nothing on the site is stronger than it, and a new colour is
+placed by its relation to rust: a step of hue from it, at or under its chroma.
 
 **Colour means "interactive"; weight means "important".** Links in running text take `--color-link`
 and a softened 1px underline, set once in `base.css` and held to 3:1 by test. In `<main>`, rust plus

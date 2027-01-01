@@ -6,7 +6,6 @@
    lands in diff. */
 :root {
   /* Primitives - raw ramps */
-  --color-slate-950: #1E2A40;
 
   --color-paper-25: #FCFAF2;
   --color-paper-50: #F9F4E9;
@@ -29,17 +28,17 @@
   --color-folder-200: #DDC09D;
   --color-folder-300: #D1B596;
 
-  --color-amber-50: #FCF5EA;
-  --color-amber-100: #F8E9D1;
-  --color-amber-200: #F2D3A3;
-  --color-amber-300: #EBB65B;
-  --color-amber-400: #DE9600;
-  --color-amber-500: #C08000;
-  --color-amber-600: #A06A00;
-  --color-amber-700: #835500;
-  --color-amber-800: #674100;
-  --color-amber-900: #4E2F00;
-  --color-amber-950: #3E2400;
+  --color-amber-50: #F9F5EF;
+  --color-amber-100: #F3EADE;
+  --color-amber-200: #E7D5BD;
+  --color-amber-300: #ECB567;
+  --color-amber-400: #CA9E5E;
+  --color-amber-500: #B78332;
+  --color-amber-600: #A06900;
+  --color-amber-700: #865200;
+  --color-amber-800: #6A3F00;
+  --color-amber-900: #502D00;
+  --color-amber-950: #402200;
 
   --color-rust-50: #FBF4F1;
   --color-rust-100: #F7E7E2;
@@ -98,14 +97,14 @@
   --color-on-accent-fill-on-dark: var(--color-rust-950);
   --color-highlight-on-light: var(--color-amber-300);
   --color-highlight-on-dark: var(--color-amber-300);
+  --color-on-highlight-on-light: var(--color-paper-975);
+  --color-on-highlight-on-dark: var(--color-paper-975);
   --color-link-underline-on-light: color-mix(in srgb, var(--color-link-on-light) 70%, transparent);
   --color-link-underline-on-dark: color-mix(in srgb, var(--color-link-on-dark) 70%, transparent);
   --color-folder-bar-on-light: color-mix(in srgb, var(--color-on-surface-muted-on-light) 80%, var(--color-surface-on-light));
   --color-folder-bar-on-dark: color-mix(in srgb, var(--color-on-surface-muted-on-dark) 80%, var(--color-surface-on-dark));
   --color-folder-edge-on-light: var(--color-border-on-light);
   --color-folder-edge-on-dark: var(--color-folder-bar-on-dark);
-  --color-on-highlight-on-light: var(--color-slate-950);
-  --color-on-highlight-on-dark: var(--color-slate-950);
   --shadow-sm-on-light: 0 1px 3px color-mix(in srgb, var(--color-paper-800) 14%, transparent);
   --shadow-sm-on-dark: 0 1px 3px color-mix(in srgb, black 35%, transparent);
   --shadow-md-on-light: 0 1px 3px color-mix(in srgb, var(--color-paper-800) 10%, transparent), 0 8px 20px color-mix(in srgb, var(--color-paper-800) 14%, transparent);
@@ -133,10 +132,10 @@
   --color-accent-fill: var(--color-accent-fill-on-light);
   --color-on-accent-fill: var(--color-on-accent-fill-on-light);
   --color-highlight: var(--color-highlight-on-light);
+  --color-on-highlight: var(--color-on-highlight-on-light);
   --color-link-underline: var(--color-link-underline-on-light);
   --color-folder-bar: var(--color-folder-bar-on-light);
   --color-folder-edge: var(--color-folder-edge-on-light);
-  --color-on-highlight: var(--color-on-highlight-on-light);
   --shadow-sm: var(--shadow-sm-on-light);
   --shadow-md: var(--shadow-md-on-light);
   --texture-paper: var(--texture-paper-on-light);
@@ -232,10 +231,10 @@
     --color-accent-fill: var(--color-accent-fill-on-dark);
     --color-on-accent-fill: var(--color-on-accent-fill-on-dark);
     --color-highlight: var(--color-highlight-on-dark);
+    --color-on-highlight: var(--color-on-highlight-on-dark);
     --color-link-underline: var(--color-link-underline-on-dark);
     --color-folder-bar: var(--color-folder-bar-on-dark);
     --color-folder-edge: var(--color-folder-edge-on-dark);
-    --color-on-highlight: var(--color-on-highlight-on-dark);
     --shadow-sm: var(--shadow-sm-on-dark);
     --shadow-md: var(--shadow-md-on-dark);
     --texture-paper: var(--texture-paper-on-dark);
@@ -262,10 +261,10 @@
   --color-accent-fill: var(--color-accent-fill-on-dark);
   --color-on-accent-fill: var(--color-on-accent-fill-on-dark);
   --color-highlight: var(--color-highlight-on-dark);
+  --color-on-highlight: var(--color-on-highlight-on-dark);
   --color-link-underline: var(--color-link-underline-on-dark);
   --color-folder-bar: var(--color-folder-bar-on-dark);
   --color-folder-edge: var(--color-folder-edge-on-dark);
-  --color-on-highlight: var(--color-on-highlight-on-dark);
   --shadow-sm: var(--shadow-sm-on-dark);
   --shadow-md: var(--shadow-md-on-dark);
   --texture-paper: var(--texture-paper-on-dark);

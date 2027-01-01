@@ -234,6 +234,17 @@ describe("component stylesheets", () => {
   });
 });
 
+// WebKit paints an opaque ::selection colour as a translucent one, which darkens
+// it on the dark canvas.
+describe("selected text", () => {
+  it("stays just short of opaque, so Safari paints the highlight", () => {
+    const base = readSiteFile("css/base.css");
+    const rule = base.slice(base.indexOf("::selection {"));
+    const words = rule.slice(0, rule.indexOf("}")).split(/\s+/).join(" ");
+    assert.ok(words.includes("var(--color-highlight) 99.6%, transparent"));
+  });
+});
+
 describe("self-hosted fonts", () => {
   const faces = FONTS_CSS.split("@font-face {")
     .slice(1)

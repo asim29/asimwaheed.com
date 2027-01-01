@@ -127,7 +127,12 @@ main li a:focus-visible {
 }
 
 ::selection {
-  background-color: var(--color-highlight);
+  /* Safari turns an opaque selection colour translucent, so stop just short. */
+  background-color: color-mix(
+    in srgb,
+    var(--color-highlight) 99.6%,
+    transparent
+  );
   color: var(--color-on-highlight);
 }
 
