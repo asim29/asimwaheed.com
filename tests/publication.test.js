@@ -40,6 +40,27 @@ describe("publication", () => {
     );
   });
 
+  it("covers the card with the arXiv link wherever it is listed", () => {
+    const html = publication({
+      ...PAPER,
+      links: { ...PAPER.links, arxiv: "https://arxiv.org/abs/2501.00001" },
+    });
+    assert.equal(html.split('class="publication-cover"').length, 2);
+    assert.ok(
+      html.includes(
+        'class="publication-cover" href="https://arxiv.org/abs/2501.00001"'
+      )
+    );
+  });
+
+  it("covers the card with no link when there is neither arXiv nor paper", () => {
+    const html = publication({
+      ...PAPER,
+      links: { code: "https://example.org/code" },
+    });
+    assert.ok(!html.includes("publication-cover"));
+  });
+
   it("escapes characters that would break the markup", () => {
     const html = publication({
       ...PAPER,

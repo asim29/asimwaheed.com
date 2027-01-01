@@ -202,6 +202,7 @@ export function wideLeaf(panel) {
       // Each folded sheet is tucked behind its neighbour nearer the window.
       item.style.zIndex = o > 0.5 ? count + 1 : older ? count - i : i;
       item.classList.toggle("open", o > 0.5);
+      item.classList.toggle("moving", o > 0 && o < 1);
       item.classList.toggle("older", older);
     });
     list.style.translate = `0 ${-mix(from.offset, to.offset)}px`;

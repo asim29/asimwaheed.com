@@ -25,10 +25,12 @@ export function publication(
   const note = authors.some((name) => name.endsWith("*"))
     ? " · * equal contribution"
     : "";
-  const anchors = Object.entries(links).map(
-    ([label, href]) =>
-      `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
-  );
+  // publications.css stretches this one link over the whole card.
+  const cover = links.arxiv ? "arxiv" : "paper";
+  const anchors = Object.entries(links).map(([label, href]) => {
+    const covering = label === cover ? ' class="publication-cover"' : "";
+    return `<a${covering} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+  });
   const arxiv = links.arxiv?.startsWith(ARXIV)
     ? `\n  <p class="publication-arxiv">arXiv:${escapeHtml(links.arxiv.slice(ARXIV.length))}</p>`
     : "";

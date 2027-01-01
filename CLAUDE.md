@@ -33,6 +33,7 @@ To add a paper: add an object to `peerReviewed` or `preprints` in `src/data/publ
 update `LAST_UPDATED` in `src/site.js`. Each group is shown newest year first; papers of one year
 keep their order in the file. A trailing `*` on an author's name marks equal contribution. `links`
 are shown in the order written; an arXiv number is read from an `arxiv.org/abs/` link.
+A click anywhere on a card opens its arXiv link, or its `paper` link when there is none.
 `shortVenue` names the venue where there is room for only a few words. `thumbnail` is optional and
 names two lossy WebP renderings of the paper's first page in `public/images/papers/`,
 `<name>-112.webp` (112×145) and `<name>-224.webp` (224×290); without it the paper gets a blank

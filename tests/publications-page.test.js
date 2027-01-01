@@ -45,6 +45,34 @@ describe("publications without script", () => {
     });
   }
 
+  // The covering link is stretched over the whole card, so a click anywhere on
+  // the card opens it.
+  for (const { id, heading, papers } of GROUPS) {
+    it(`covers each ${heading} card with one link: arXiv, or else the paper`, () => {
+      const covers = panel(id)
+        .querySelectorAll("article")
+        .map((card) =>
+          card
+            .querySelectorAll("a.publication-cover")
+            .map((link) => link.getAttributeValue("href"))
+        );
+      assert.deepEqual(
+        covers,
+        newestFirst(papers).map((paper) => [
+          paper.links.arxiv ?? paper.links.paper,
+        ])
+      );
+    });
+  }
+
+  it("links no heading: the covering link is one of the card's small ones", () => {
+    assert.equal(page.querySelectorAll("h3 a").length, 0);
+    assert.equal(
+      page.querySelectorAll(".publication-links a.publication-cover").length,
+      page.querySelectorAll("a.publication-cover").length
+    );
+  });
+
   it("shows no title above the folder: its one h1 is for screen readers", () => {
     const headings = page.querySelectorAll("main h1");
     assert.deepEqual(

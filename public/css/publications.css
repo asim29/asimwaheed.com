@@ -210,6 +210,31 @@ input:focus-visible + .folder-tab .folder-tab-label {
   min-height: var(--space-5);
 }
 
+/* On screen the whole sheet opens the paper: one link is stretched over it, and
+   the others sit above that. */
+@media screen {
+  .publication {
+    position: relative;
+  }
+
+  .publication-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .publication-links :where(a:not(.publication-cover)) {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* A sheet still opening or closing is not yet there to be clicked. */
+  .moving .publication-cover::after {
+    content: none;
+  }
+}
+
 .publication-arxiv {
   grid-area: number;
   align-self: center;
