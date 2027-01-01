@@ -44,7 +44,19 @@
   text-wrap: pretty;
 }
 
+/* The card's frame and the postage are the accent, softened into the card. */
 .postcard {
+  --postcard-edge: color-mix(
+    in srgb,
+    var(--color-accent) 25%,
+    var(--color-surface-raised)
+  );
+  --postcard-ink: color-mix(
+    in srgb,
+    var(--color-accent) 75%,
+    var(--color-surface-raised)
+  );
+
   grid-area: 1 / 2;
   margin-top: var(--space-1);
   padding: var(--space-3);
@@ -52,8 +64,7 @@
 
 .postcard-face {
   padding: var(--space-3) var(--space-4) var(--space-4);
-  border: 1px solid
-    color-mix(in srgb, var(--color-accent) 25%, var(--color-surface-raised));
+  border: 1px solid var(--postcard-edge);
   border-radius: var(--radius-sm);
   overflow-wrap: anywhere;
 }
@@ -64,11 +75,7 @@
   width: min(6.5rem, 100%);
   height: auto;
   margin: 0 0 var(--space-4) auto;
-  color: color-mix(
-    in srgb,
-    var(--color-accent) 75%,
-    var(--color-surface-raised)
-  );
+  color: var(--postcard-ink);
 }
 
 .postcard p {

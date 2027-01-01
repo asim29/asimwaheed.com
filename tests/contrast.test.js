@@ -25,24 +25,23 @@ const tokensIn = (value) =>
     .slice(1)
     .map((part) => part.slice(0, part.indexOf(")")));
 
-/**
- * A colour is a role token, or what publications.css declares it as: a mix of two
- * colours, or one for each theme.
- */
+/** A role token, or a colour that publications.css mixes from two of them. */
 function resolve(name, theme) {
   if (name.startsWith("--color-")) {
-    return resolveColor(TOKENS_CSS, name, theme);
+    const value = resolveColor(TOKENS_CSS, name, theme);
+    return value.startsWith("color-mix(") ? mixed(value, theme) : value;
   }
   const opening = `${name}: `;
   const start = FOLDER_CSS.indexOf(opening);
   assert.notEqual(start, -1, `publications.css declares no colour ${name}`);
-  const value = FOLDER_CSS.slice(
-    start + opening.length,
-    FOLDER_CSS.indexOf(";", start)
+  return mixed(
+    FOLDER_CSS.slice(start + opening.length, FOLDER_CSS.indexOf(";", start)),
+    theme
   );
-  if (value.startsWith("light-dark(")) {
-    return resolve(tokensIn(value)[theme === "light" ? 0 : 1], theme);
-  }
+}
+
+/** The colour a `color-mix()` of two colours paints. */
+function mixed(value, theme) {
   const [space, first, second] = value.slice(value.indexOf("(") + 1).split(",");
   assert.equal(space.trim(), "in srgb");
   const share = Number.parseFloat(first.slice(first.indexOf(") ") + 2)) / 100;
@@ -113,9 +112,13 @@ for (const [theme, { tile, sha256, page, darkest, lightest }] of Object.entries(
 // The underline is the non-colour cue for a link in running text, so softening
 // it must not take it under the graphics floor.
 describe("link underline", () => {
-  const mix = "text-decoration-color: color-mix(in srgb, var(--color-link) ";
-  const [, rest] = readSiteFile("css/base.css").split(mix);
-  const strength = Number.parseFloat(rest) / 100;
+  it("is what running text draws", () => {
+    assert.ok(
+      readSiteFile("css/base.css").includes(
+        "text-decoration-color: var(--color-link-underline);"
+      )
+    );
+  });
 
   for (const [theme, { darkest, lightest }] of Object.entries(TEXTURE)) {
     const grounds = [
@@ -125,7 +128,10 @@ describe("link underline", () => {
     ];
     for (const ground of grounds) {
       it(`${theme}, over ${ground}`, () => {
+        const mix = resolveColor(TOKENS_CSS, "--color-link-underline", theme);
+        const strength = Number.parseFloat(mix.split(") ")[1]) / 100;
         const link = resolveColor(TOKENS_CSS, "--color-link", theme);
+        assert.equal(resolve(tokensIn(mix)[0], theme), link);
         const ratio = contrastRatio(composite(link, ground, strength), ground);
         assert.ok(ratio >= AA_GRAPHIC, `${ratio.toFixed(2)} is under 3`);
       });

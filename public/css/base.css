@@ -87,7 +87,7 @@ small {
 }
 
 /* No colour here: content mixes bold words and bold links, so colouring this
-   renders identical markup two different ways. Overrides --color-emphasis-text. */
+   renders identical markup two different ways. */
 strong,
 b {
   font-weight: var(--font-weight-semibold);
@@ -99,12 +99,11 @@ a {
 }
 
 /* Only links in running text are underlined at rest: position already marks
-   navigation and footer links. The line is as soft as it can be while keeping
-   3:1 against the textured page. */
+   navigation and footer links. */
 main p a,
 main li a {
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--color-link) 70%, transparent);
+  text-decoration-color: var(--color-link-underline);
   text-decoration-thickness: 1px;
   text-decoration-skip-ink: auto;
   text-underline-offset: 0.22em;
@@ -123,15 +122,13 @@ main li a:focus-visible {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-link-hover);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--color-link-hover);
+  outline-offset: var(--focus-ring-offset);
 }
 
-/* The one sanctioned raw ramp step: amber is identical in both themes, so the ink
-   on it must not flip with the theme the way a semantic role would. */
 ::selection {
   background-color: var(--color-highlight);
-  color: var(--color-slate-950);
+  color: var(--color-on-highlight);
 }
 
 code,

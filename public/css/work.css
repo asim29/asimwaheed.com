@@ -39,7 +39,7 @@
 .timeline {
   --timeline-gap: var(--space-6);
   --timeline-dot: var(--space-3);
-  --timeline-line: 2px;
+  --timeline-line: var(--rule-width);
   /* Half the height of an entry's first line. */
   --timeline-dot-centre: calc(
     var(--font-size-lg) *

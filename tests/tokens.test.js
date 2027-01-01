@@ -91,6 +91,149 @@ describe("every token a stylesheet uses is defined", () => {
   }
 });
 
+// A component takes every colour from a role in tokens.css: a literal misses the
+// dark theme, and so does a ramp step.
+const NAMED_COLOURS = [
+  "aqua",
+  "black",
+  "blue",
+  "fuchsia",
+  "gray",
+  "green",
+  "grey",
+  "lime",
+  "maroon",
+  "navy",
+  "olive",
+  "orange",
+  "purple",
+  "red",
+  "silver",
+  "teal",
+  "white",
+  "yellow",
+];
+const COLOUR_FUNCTIONS = "rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color";
+// A name inside a longer one, as in `white-space` or `--color-red-500`, is not a
+// colour.
+const RAW_COLOUR = new RegExp(
+  `#[0-9a-f]{3,8}\\b|(?<![\\w-])(?:(?:${COLOUR_FUNCTIONS})\\(|(?:${NAMED_COLOURS.join("|")})(?![\\w-]))`,
+  "gi"
+);
+const RAMP_STEP = /^--color-[a-z]+-\d+$/;
+
+const withoutComments = (css) =>
+  css
+    .split("/*")
+    .map((part, i) => (i ? part.slice(part.indexOf("*/") + 2) : part))
+    .join("");
+
+/** Colours written out in declaration values, not in selectors. */
+function rawColours(css) {
+  return withoutComments(css)
+    .split(/[;{}]/)
+    .filter((part) => part.includes(":"))
+    .flatMap(
+      (part) => part.slice(part.indexOf(":") + 1).match(RAW_COLOUR) ?? []
+    );
+}
+
+const rampSteps = (css) =>
+  [...usedTokens(css)].filter((token) => RAMP_STEP.test(token));
+
+/** Colour roles of `tokens` that no stylesheet reaches through var(). */
+function unreadRoles(tokens, stylesheets) {
+  const values = new Map();
+  for (const declaration of withoutComments(tokens).split(/[;{}]/)) {
+    const [name, ...value] = declaration.split(":");
+    const token = name.trim();
+    if (!token.startsWith("--")) continue;
+    values.set(token, `${values.get(token) ?? ""} ${value.join(":")}`);
+  }
+  const reached = new Set();
+  const queue = stylesheets.flatMap((css) => [...usedTokens(css)]);
+  while (queue.length) {
+    const token = queue.pop();
+    if (reached.has(token)) continue;
+    reached.add(token);
+    queue.push(...usedTokens(values.get(token) ?? ""));
+  }
+  return [...values.keys()].filter(
+    (token) =>
+      token.startsWith("--color-") &&
+      !RAMP_STEP.test(token) &&
+      !token.endsWith("-on-light") &&
+      !token.endsWith("-on-dark") &&
+      !reached.has(token)
+  );
+}
+
+describe("the colour guard", () => {
+  it("finds a hex, a colour function and a colour name", () => {
+    assert.deepEqual(
+      rawColours(
+        "a#add { color: #fff; border: 1px solid rgb(0 0 0); background: color-mix(in srgb, Black 22%, white); }"
+      ),
+      ["#fff", "rgb(", "Black", "white"]
+    );
+  });
+
+  it("passes tokens, keywords, comments and property names", () => {
+    assert.deepEqual(
+      rawColours(
+        "/* red: #000 */ a:hover { white-space: nowrap; color: var(--color-red-500); fill: currentColor; background: color-mix(in srgb, var(--color-link) 70%, transparent); }"
+      ),
+      []
+    );
+  });
+
+  it("finds a ramp step, not a role", () => {
+    assert.deepEqual(
+      rampSteps(
+        "a { color: var(--color-slate-950) var(--color-on-highlight); }"
+      ),
+      ["--color-slate-950"]
+    );
+  });
+
+  it("finds a role that nothing reads, following one role to another", () => {
+    const tokens = `:root {
+      --color-paper-50: #FFF;
+      --color-bar-on-light: var(--color-paper-50);
+      --color-bar: var(--color-bar-on-light);
+      --color-edge-on-light: var(--color-bar);
+      --color-edge: var(--color-edge-on-light);
+      --color-spark: var(--color-paper-50);
+    }`;
+    assert.deepEqual(unreadRoles(tokens, ["a { color: var(--color-edge); }"]), [
+      "--color-spark",
+    ]);
+  });
+});
+
+describe("component stylesheets", () => {
+  const components = siteFiles("css/*.css").filter(
+    (file) => !["css/tokens.css", "css/fonts.css"].includes(file)
+  );
+
+  for (const file of components) {
+    it(`${file} writes no colour out`, () => {
+      assert.deepEqual(rawColours(readSiteFile(file)), []);
+    });
+
+    it(`${file} reads no ramp step`, () => {
+      assert.deepEqual(rampSteps(readSiteFile(file)), []);
+    });
+  }
+
+  it("between them read every colour role in tokens.css", () => {
+    assert.deepEqual(
+      unreadRoles(readSiteFile("css/tokens.css"), components.map(readSiteFile)),
+      []
+    );
+  });
+});
+
 describe("self-hosted fonts", () => {
   const faces = FONTS_CSS.split("@font-face {")
     .slice(1)

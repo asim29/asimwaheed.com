@@ -119,7 +119,9 @@ check that runs on _every_ PR may be required, which is why path-filtered CodeQL
 ## CSS
 
 Consume tokens for every color, spacing, and typography value; no raw hex or magic numbers in
-component CSS.
+component CSS. That covers focus rings (`--focus-ring-*`), rules (`--rule-width`), touch targets
+(`--size-target`) and motion (`--duration-fast`). A colour mixed for one component is a custom
+property of that component.
 
 **`public/css/tokens.css` is generated — never hand-edit it.** The palette tool,
 `BrandGuidelines/tools/palette`, emits it from OKLCH seeds with contrast verified. To change a
@@ -127,17 +129,23 @@ color, edit the seed and regenerate with `--apply`, keeping the file's provenanc
 site's copy is ahead of the brand repo's `css/tokens.css`, so copying that file over it loses
 values. `biome.json` excludes it, so regenerating never lands in diff.
 
-The publications folder has its own short ramp, `folder`, because its card brown is deeper and
-less yellow than `paper` at that lightness; `--color-surface`, `--color-surface-muted` and
-`--color-border` take it on the light canvas. Muted text on those takes `--color-on-surface-muted`,
-since `--color-text-muted` is too faint there, and the folder carries no links: rust on it is under
-the text floor.
+The site's `tokens.css` holds the colour roles its stylesheets read, the `paper`, `folder`, `rust`
+and `amber` ramps whole, and the other steps those roles reach. Adopting a role the file lacks means
+regenerating it. Brand colours left out were tuned for earlier canvases and may need to be updated:
+check one against the current grounds before adopting it.
+
+The publications folder has its own short ramp, `folder`, because its card brown is deeper and less
+yellow than `paper` at that lightness; `--color-surface`, `--color-surface-muted`, `--color-border`,
+`--color-folder-tab` and `--color-folder-track` take it on the light canvas. Muted text on those
+takes `--color-on-surface-muted`, since `--color-text-muted` is too faint there, and the folder
+carries no links: rust on it is under the text floor.
 
 Two token layers: primitive ramps (`50`→`950` on one perceptual lightness scale) and semantic
 roles (`--color-text`, `--color-link`, …). **Consume roles, not ramp steps** — only roles carry
-dark values, so referencing `--color-violet-800` opts out of the dark theme. The one sanctioned
-exception is `::selection`, which pins `--color-slate-950` because amber is identical in both
-themes and its ink must not flip.
+dark values, so referencing `--color-paper-800` opts out of the dark theme. `::selection` takes
+`--color-on-highlight`, which is the same in both themes, as the highlight is.
+`tests/tokens.test.js` fails on a raw colour or a ramp step in a component stylesheet, and on a
+colour role that no stylesheet reads.
 
 **Colour means "interactive"; weight means "important".** Links in running text take `--color-link`
 and a softened 1px underline, set once in `base.css` and held to 3:1 by test. In `<main>`, rust plus
