@@ -437,7 +437,7 @@ input:focus-visible + .folder-tab .folder-tab-label {
   }
 
   .leafing li.open:hover,
-  .leafing li.open:focus-within {
+  .leafing li.open:has(:focus-visible) {
     translate: 0 -2px;
   }
 }
