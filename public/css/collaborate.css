@@ -32,8 +32,8 @@
 /* No taller than the heading's capitals and descenders. */
 .section-stamp {
   flex: none;
-  width: 0.867em;
-  height: 0.867em;
+  width: 0.8em;
+  height: 0.8em;
   color: var(--color-accent);
 }
 
