@@ -66,11 +66,12 @@ function makeRail(label, cards) {
   const track = element("div", "folder-track", rail);
   track.setAttribute("aria-hidden", "true");
   const marker = element("span", "folder-marker", track);
+  const tab = document.querySelector(".folder-tabs input:checked");
   const years = [...new Set(cards.map((card) => card.dataset.year))].map(
     (year) => {
       const first = cards.findIndex((card) => card.dataset.year === year);
       const link = element("a", "", rail);
-      link.href = `#tab-${label.toLowerCase()}`;
+      link.href = `#${tab.id}`;
       link.textContent = year;
       return { link, first, year };
     }
