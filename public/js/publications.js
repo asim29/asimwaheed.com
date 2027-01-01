@@ -11,6 +11,10 @@ const wide = matchMedia("(width > 45rem)");
 const panels = [...document.querySelectorAll(".publication-group")];
 const leafed = new Map();
 const papers = new Map();
+const cards = [...document.querySelectorAll(".publication")];
+const heights = () => cards.map((card) => card.offsetHeight);
+let laidOut = [];
+let printing = false;
 let size = [innerWidth, innerHeight];
 
 function drop(panel) {
@@ -38,6 +42,7 @@ function arrange() {
     leafed.delete(panel);
     papers.set(panel, paper);
   }
+  laidOut = heights();
 }
 
 for (const tab of document.querySelectorAll(".folder-tabs input")) {
@@ -53,8 +58,22 @@ addEventListener("resize", () => {
 });
 // On paper every publication is listed.
 addEventListener("beforeprint", () => {
+  printing = true;
   for (const panel of panels) drop(panel);
 });
-addEventListener("afterprint", arrange);
+addEventListener("afterprint", () => {
+  printing = false;
+  arrange();
+});
 arrange();
 document.fonts.ready.then(arrange);
+
+// A change of text size moves every resting place and need not fire resize.
+// The cards' heights follow the text; a pixel either way is only rounding.
+const observer = new ResizeObserver(() => {
+  if (printing) return;
+  if (heights().some((height, i) => Math.abs(height - laidOut[i]) > 1)) {
+    requestAnimationFrame(arrange);
+  }
+});
+for (const card of cards) observer.observe(card);
