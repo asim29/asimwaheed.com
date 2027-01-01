@@ -155,14 +155,15 @@ colour role that no stylesheet reads.
 **Rust is the primary colour.** Nothing on the site is stronger than it, and a new colour is
 placed by its relation to rust: a step of hue from it, at or under its chroma.
 
-**An underline marks a link; bold rust without one is emphasis,** used only for the workplaces on
-the Work page, in `--color-accent`. Links in running text take `--color-link` and a softened 1px
-underline, set once in `base.css` and held to 3:1 by test. Headings carry no links: timeline roles
-and paper titles are plain ink. Masthead and footer links are ink with no underline at rest, because
-their position identifies them. `<strong>` is weight-only. Content mixes bold words and bold links,
-so colouring `strong` renders identical markup two different ways and puts unclickable coloured
-words beside clickable ones. The web palette therefore omits `--color-emphasis-text`, which is
-written for documents and slides where nothing competes for colour.
+**An underline marks a link in running text.** Links there take `--color-link` and a softened 1px
+underline, set once in `base.css` and held to 3:1 by test. The exception is the workplace in each
+Work timeline heading: a link in bold rust, `--color-accent`, that is underlined only on hover.
+Those are the only links in headings; roles and paper titles are plain ink. Masthead and footer
+links are ink with no underline at rest, because their position identifies them. `<strong>` is
+weight-only. Content mixes bold words and bold links, so colouring `strong` renders identical markup
+two different ways and puts unclickable coloured words beside clickable ones. The web palette
+therefore omits `--color-emphasis-text`, which is written for documents and slides where nothing
+competes for colour.
 
 **Orchid is currently unused here, and that is deliberate — do not add it back ad hoc.** Prose
 emphasis, hairline rules, all-headings, and chrome were each built and rejected on review. A

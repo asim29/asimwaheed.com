@@ -94,8 +94,13 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* A link with no underline at rest, against the rule for links in <main>. */
 .timeline-workplace {
   color: var(--color-accent);
+}
+
+.timeline-role .timeline-workplace:not(:hover) {
+  text-decoration: none;
 }
 
 .timeline-entry p {

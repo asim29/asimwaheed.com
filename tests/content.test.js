@@ -48,14 +48,17 @@ describe("/work/", () => {
     );
   });
 
-  it("gives every timeline entry one date and one role heading without links", () => {
+  it("gives every timeline entry one date and one heading, linking its workplace", () => {
     const entries =
       loadPage("work/index.html").querySelectorAll(".timeline > li");
     assert.ok(entries.length > 0);
     for (const entry of entries) {
       assert.equal(entry.querySelectorAll(".timeline-dates").length, 1);
       assert.equal(entry.querySelectorAll("h2").length, 1, entry.textContent);
-      assert.equal(entry.querySelectorAll("h2 a").length, 0, entry.textContent);
+      const links = entry.querySelectorAll("h2 a");
+      assert.equal(links.length, 1, entry.textContent);
+      assert.ok(links[0].classList.contains("timeline-workplace"));
+      assert.equal(links[0].getAttributeValue("target"), "_blank");
     }
   });
 
