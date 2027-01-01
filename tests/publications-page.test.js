@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 
 import { publication } from "../src/components/publication.js";
 import { peerReviewed, preprints } from "../src/data/publications.js";
-import { loadPage, SITE_DIR } from "./lib/site.js";
+import { loadPage, SITE_DIR, siteFiles } from "./lib/site.js";
 import { webpSize } from "./lib/webp.js";
 
 const GROUPS = [
@@ -91,6 +91,21 @@ describe("publications without script", () => {
         tab.hasAttribute("checked"),
       ]),
       GROUPS.map(({ heading }, index) => [heading, index === 0])
+    );
+  });
+});
+
+// A module's imports are asked for only once it has arrived; naming them in the
+// head saves a slow connection those round trips.
+describe("the folder's script", () => {
+  it("preloads every module it imports", () => {
+    const preloads = page
+      .querySelectorAll('link[rel="modulepreload"]')
+      .map((link) => link.getAttributeValue("href"));
+
+    assert.deepEqual(
+      preloads.toSorted(),
+      siteFiles("js/publications/*.js").map((file) => `/${file}`)
     );
   });
 });

@@ -97,6 +97,18 @@ for (const { route, file, title, heading } of PAGES) {
       );
     });
 
+    // Without its stylesheet, a drawing with no size of its own fills the screen.
+    it("gives every inline drawing a width and a height", () => {
+      for (const drawing of page.querySelectorAll("svg")) {
+        for (const name of ["width", "height"]) {
+          assert.ok(
+            Number(drawing.getAttributeValue(name)) > 0,
+            `<svg class="${drawing.getAttributeValue("class")}"> lacks ${name}`
+          );
+        }
+      }
+    });
+
     // An empty alt is for decoration, which is also hidden from screen readers.
     it("gives every image alt text, or hides it as decoration", () => {
       const decorative = page.querySelectorAll('[aria-hidden="true"] img');

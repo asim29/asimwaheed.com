@@ -6,6 +6,12 @@ export const sum = (values) =>
   values.reduce((total, value) => total + value, 0);
 export const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
+/** The first paper of the plain stack whose middle is still on screen or below. */
+export function readingIndex(boxes) {
+  const next = boxes.findIndex(({ top, bottom }) => top + bottom > 0);
+  return next < 0 ? boxes.length - 1 : next;
+}
+
 export function element(tag, className, parent) {
   const node = document.createElement(tag);
   node.className = className;

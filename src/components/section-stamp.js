@@ -10,7 +10,7 @@ export function sectionStamp(name) {
     notch: 3,
   });
 
-  return `<svg class="section-stamp" viewBox="-0.75 -0.75 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  return `<svg class="section-stamp" width="24" height="24" viewBox="-0.75 -0.75 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="${edge}" />
   <g transform="translate(3.25 3.25) scale(0.75)" stroke-width="2">
   ${shape(name)}

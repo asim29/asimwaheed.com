@@ -7,7 +7,7 @@ const IN_FIRST_VIEW = 3;
 const END = "M0 44.5C6.5 44.5 9 41 10.5 35L17 9C18.6 3 22 .5 28 .5";
 
 function tabEnd(side) {
-  return `<svg class="folder-tab-end ${side}" viewBox="0 0 28 44" preserveAspectRatio="none" aria-hidden="true">
+  return `<svg class="folder-tab-end ${side}" width="28" height="44" viewBox="0 0 28 44" preserveAspectRatio="none" aria-hidden="true">
   <path class="folder-tab-fill" d="${END}V45H0Z" />
   <path class="folder-tab-line" d="${END}" vector-effect="non-scaling-stroke" />
 </svg>`;

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { foldOffsets } from "../public/js/publications/narrow.js";
+import { readingIndex } from "../public/js/publications/panel.js";
 import { LIP, restLayout } from "../public/js/publications/wide.js";
 
 // A repeatable stream of numbers in [0, 1).
@@ -160,5 +161,25 @@ describe("a resting phone folder", () => {
         }
       }
     }
+  });
+});
+
+describe("the paper being read in the plain stack", () => {
+  // Three sheets of 200px with 20px between them, the page scrolled by `by`.
+  const scrolled = (by) =>
+    [150, 370, 590].map((at) => ({ top: at - by, bottom: at - by + 200 }));
+
+  it("is the first paper before any of it has left the screen", () => {
+    assert.equal(readingIndex(scrolled(0)), 0);
+    assert.equal(readingIndex(scrolled(5)), 0);
+  });
+
+  it("stays a paper until its middle leaves the screen", () => {
+    assert.equal(readingIndex(scrolled(449)), 1);
+    assert.equal(readingIndex(scrolled(471)), 2);
+  });
+
+  it("is the last paper for a reader below them all", () => {
+    assert.equal(readingIndex(scrolled(5000)), 2);
   });
 });

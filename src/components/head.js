@@ -6,14 +6,18 @@ export function head({
   description,
   stylesheets = [],
   modules = [],
+  preloads = [],
 }) {
   const url = `${ORIGIN}${route}`;
   const pageStylesheets = stylesheets
     .map((href) => `\n    <link rel="stylesheet" href="${href}">`)
     .join("");
 
-  const pageModules = modules
-    .map((src) => `\n    <script type="module" src="${src}"></script>`)
+  const pageModules = [
+    ...preloads.map((href) => `<link rel="modulepreload" href="${href}">`),
+    ...modules.map((src) => `<script type="module" src="${src}"></script>`),
+  ]
+    .map((tag) => `\n    ${tag}`)
     .join("");
 
   return `    <meta charset="utf-8">

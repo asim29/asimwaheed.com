@@ -4,6 +4,7 @@
 // and without script, the stack stays.
 
 import { narrowLeaf } from "./publications/narrow.js";
+import { readingIndex } from "./publications/panel.js";
 import { wideLeaf } from "./publications/wide.js";
 
 // Matches the phone breakpoint of publications.css.
@@ -27,6 +28,9 @@ function drop(panel) {
 
 // A hidden tab cannot be measured, so each is arranged when it is shown.
 function arrange() {
+  if (printing) return;
+  // Measuring shortens the page for a moment, which would pull the reader up.
+  const y = scrollY;
   size = [innerWidth, innerHeight];
   const make = wide.matches ? wideLeaf : narrowLeaf;
   for (const panel of panels) {
@@ -43,6 +47,7 @@ function arrange() {
     papers.set(panel, paper);
   }
   laidOut = heights();
+  scrollTo({ top: y, behavior: "instant" });
 }
 
 for (const tab of document.querySelectorAll(".folder-tabs input")) {
@@ -56,6 +61,8 @@ addEventListener("resize", () => {
   }
   arrange();
 });
+// WebKit and Firefox fire resize before the query has changed.
+wide.addEventListener("change", arrange);
 // On paper every publication is listed.
 addEventListener("beforeprint", () => {
   printing = true;
@@ -65,7 +72,18 @@ addEventListener("afterprint", () => {
   printing = false;
   arrange();
 });
+// A reader who scrolled the plain stack while this loaded keeps their paper.
+const shown = panels.find((panel) => panel.getClientRects().length);
+const read = [...shown.querySelectorAll("article")];
+const here = readingIndex(read.map((card) => card.getBoundingClientRect()));
+const { top } = read[here].getBoundingClientRect();
+if (here) papers.set(shown, here);
 arrange();
+if (here) {
+  const to = leafed.has(shown) ? Math.max(0, top) : top;
+  const by = read[here].getBoundingClientRect().top - to;
+  scrollBy({ top: by, behavior: "instant" });
+}
 document.fonts.ready.then(arrange);
 
 // A change of text size moves every resting place and need not fire resize.
