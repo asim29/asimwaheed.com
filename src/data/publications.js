@@ -56,6 +56,7 @@ export const peerReviewed = [
     ],
     venue: "Workshop on Privacy in the Electronic Society (WPES)",
     shortVenue: "WPES",
+    thumbnail: "darwin",
     year: 2022,
     links: {
       paper: "https://dl.acm.org/doi/10.1145/3559613.3563206",

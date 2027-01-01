@@ -32,6 +32,14 @@ describe("publication", () => {
     assert.ok(!publication(PAPER).includes("equal contribution"));
   });
 
+  it("draws a blank sheet for a paper that names no thumbnail", () => {
+    assert.ok(
+      publication(PAPER).includes(
+        '<span class="publication-thumbnail" aria-hidden="true"></span>'
+      )
+    );
+  });
+
   it("escapes characters that would break the markup", () => {
     const html = publication({
       ...PAPER,
