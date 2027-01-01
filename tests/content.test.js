@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { loadPage, OWNER } from "./lib/site.js";
+import { shape } from "../src/components/icon.js";
+import { loadPage, OWNER, readSiteFile } from "./lib/site.js";
 
 function assertNewestFirst(years) {
   assert.ok(years.length > 0);
@@ -115,8 +116,26 @@ describe("/collaborate/", () => {
     }
   });
 
+  it("marks the address with the envelope, as the footer does", () => {
+    const html = readSiteFile("collaborate/index.html");
+    const address = html.slice(html.indexOf('class="postcard-address"'));
+    assert.ok(
+      address.slice(0, address.indexOf("</a>")).includes(shape("mail"))
+    );
+  });
+
   it("hides the drawn stamp from screen readers", () => {
     const stamp = page.querySelector(".postcard svg.postage");
     assert.equal(stamp?.getAttributeValue("aria-hidden"), "true");
+  });
+});
+
+describe("/404", () => {
+  it("names itself the same in the tab and on the page", () => {
+    const page = loadPage("404.html");
+    assert.equal(
+      page.querySelector("title").textContent,
+      page.querySelector("main h2").textContent
+    );
   });
 });

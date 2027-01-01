@@ -68,3 +68,28 @@ describe("navigation", () => {
     }
   }
 });
+
+describe("masthead", () => {
+  const page = loadPage("index.html");
+
+  // masthead.css sizes each link by a hidden bold copy of this, so that marking
+  // the current page does not move the others.
+  it("gives each primary link its own name to reserve", () => {
+    const links = page.querySelectorAll('nav[aria-label="Primary"] a');
+    assert.ok(links.length > 0);
+    for (const link of links) {
+      assert.equal(link.getAttributeValue("data-label"), link.textContent);
+    }
+  });
+
+  it("draws the menu's close mark as a hidden icon", () => {
+    const mark = page.querySelector(".menu-close");
+    assert.equal(mark.textContent.trim(), "");
+    assert.deepEqual(
+      mark
+        .querySelectorAll("svg")
+        .map((icon) => icon.getAttributeValue("aria-hidden")),
+      ["true"]
+    );
+  });
+});

@@ -112,10 +112,6 @@
   margin-top: var(--space-8);
 }
 
-.work-other h2 {
-  margin-bottom: var(--space-4);
-}
-
 /* Every line box inside is one row tall, and nothing adds a fraction of one, so
    the rules always fall between lines, clear of descenders and underlines. The
    top padding is an index card's header margin, closed by the first rule. */

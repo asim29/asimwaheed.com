@@ -10,6 +10,6 @@ export function navLinks(route) {
     const own = href === "/" ? href : `${href}/`;
     const [active, current] =
       own === route ? [" active", ' aria-current="page"'] : ["", ""];
-    return `<a class="nav-link${active}"${current} href="${href}">${label}</a>`;
+    return `<a class="nav-link${active}"${current} href="${href}" data-label="${label}">${label}</a>`;
   }).join("\n");
 }

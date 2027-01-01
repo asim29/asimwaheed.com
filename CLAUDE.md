@@ -176,7 +176,8 @@ because current Lucide has none.
 
 Dark theme: `prefers-color-scheme` by default, overridden by `[data-theme]` on `<html>` from the
 script in `public/js/theme.js`. Component CSS needs no light/dark branches. `color-scheme`
-lives in `base.css` so native UI follows a pinned theme.
+lives in `base.css` so native UI follows a pinned theme. The dark values apply on screen only, so
+print takes the light ones.
 
 `--texture-paper` is the page's paper grain, one background layer to write before the colour:
 `background: var(--texture-paper) var(--color-bg)`. Only the page takes it; cards and the folder

@@ -209,8 +209,9 @@
   --max-width-lg: 57rem;
 }
 
-/* Dark theme: follows the OS preference, or force with [data-theme] */
-@media (prefers-color-scheme: dark) {
+/* Dark theme: follows the OS preference, or force with [data-theme]. On screen
+   only, so that paper gets the light colours. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-bg: var(--color-bg-on-dark);
     --color-surface: var(--color-surface-on-dark);
@@ -241,33 +242,35 @@
   }
 }
 
-[data-theme="dark"] {
-  --color-bg: var(--color-bg-on-dark);
-  --color-surface: var(--color-surface-on-dark);
-  --color-surface-raised: var(--color-surface-raised-on-dark);
-  --color-surface-muted: var(--color-surface-muted-on-dark);
-  --color-surface-shaded: var(--color-surface-shaded-on-dark);
-  --color-surface-print: var(--color-surface-print-on-dark);
-  --color-on-surface-muted: var(--color-on-surface-muted-on-dark);
-  --color-text: var(--color-text-on-dark);
-  --color-text-muted: var(--color-text-muted-on-dark);
-  --color-border: var(--color-border-on-dark);
-  --color-border-subtle: var(--color-border-subtle-on-dark);
-  --color-folder-tab: var(--color-folder-tab-on-dark);
-  --color-folder-track: var(--color-folder-track-on-dark);
-  --color-link: var(--color-link-on-dark);
-  --color-link-hover: var(--color-link-hover-on-dark);
-  --color-accent: var(--color-accent-on-dark);
-  --color-accent-fill: var(--color-accent-fill-on-dark);
-  --color-on-accent-fill: var(--color-on-accent-fill-on-dark);
-  --color-highlight: var(--color-highlight-on-dark);
-  --color-on-highlight: var(--color-on-highlight-on-dark);
-  --color-link-underline: var(--color-link-underline-on-dark);
-  --color-folder-bar: var(--color-folder-bar-on-dark);
-  --color-folder-edge: var(--color-folder-edge-on-dark);
-  --shadow-sm: var(--shadow-sm-on-dark);
-  --shadow-md: var(--shadow-md-on-dark);
-  --texture-paper: var(--texture-paper-on-dark);
+@media screen {
+  [data-theme="dark"] {
+    --color-bg: var(--color-bg-on-dark);
+    --color-surface: var(--color-surface-on-dark);
+    --color-surface-raised: var(--color-surface-raised-on-dark);
+    --color-surface-muted: var(--color-surface-muted-on-dark);
+    --color-surface-shaded: var(--color-surface-shaded-on-dark);
+    --color-surface-print: var(--color-surface-print-on-dark);
+    --color-on-surface-muted: var(--color-on-surface-muted-on-dark);
+    --color-text: var(--color-text-on-dark);
+    --color-text-muted: var(--color-text-muted-on-dark);
+    --color-border: var(--color-border-on-dark);
+    --color-border-subtle: var(--color-border-subtle-on-dark);
+    --color-folder-tab: var(--color-folder-tab-on-dark);
+    --color-folder-track: var(--color-folder-track-on-dark);
+    --color-link: var(--color-link-on-dark);
+    --color-link-hover: var(--color-link-hover-on-dark);
+    --color-accent: var(--color-accent-on-dark);
+    --color-accent-fill: var(--color-accent-fill-on-dark);
+    --color-on-accent-fill: var(--color-on-accent-fill-on-dark);
+    --color-highlight: var(--color-highlight-on-dark);
+    --color-on-highlight: var(--color-on-highlight-on-dark);
+    --color-link-underline: var(--color-link-underline-on-dark);
+    --color-folder-bar: var(--color-folder-bar-on-dark);
+    --color-folder-edge: var(--color-folder-edge-on-dark);
+    --shadow-sm: var(--shadow-sm-on-dark);
+    --shadow-md: var(--shadow-md-on-dark);
+    --texture-paper: var(--texture-paper-on-dark);
+  }
 }
 
 /* The doubled selectors outrank both dark blocks. */

@@ -1,9 +1,10 @@
 /* The card shares the first row with the first section, and the other sections
    run below both. It follows them in the source, so it is read and stacked
-   last. */
+   last. It is kept shorter than that section, by a wide column and close
+   spacing, so that the gaps between sections stay equal. */
 .collaborate {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(19rem, 42%, 24rem);
+  grid-template-columns: minmax(0, 1fr) clamp(19rem, 50%, 28rem);
   gap: var(--space-7) var(--space-6);
   align-items: start;
 }
@@ -25,7 +26,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin: 0 0 var(--space-3);
   overflow-wrap: anywhere;
 }
 
@@ -39,7 +39,6 @@
 
 .offer p {
   margin: 0;
-  font-size: var(--font-size-lg);
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
@@ -63,7 +62,7 @@
 }
 
 .postcard-face {
-  padding: var(--space-3) var(--space-4) var(--space-4);
+  padding: var(--space-2) var(--space-4) var(--space-3);
   border: 1px solid var(--postcard-edge);
   border-radius: var(--radius-sm);
   overflow-wrap: anywhere;
@@ -72,14 +71,14 @@
 /* In the flow, above the text, so no text size can run one into the other. */
 .postage {
   display: block;
-  width: min(6.5rem, 100%);
+  width: min(6rem, 100%);
   height: auto;
-  margin: 0 0 var(--space-4) auto;
+  margin: 0 0 var(--space-2) auto;
   color: var(--postcard-ink);
 }
 
 .postcard p {
-  font-size: var(--font-size-md);
+  margin-bottom: var(--space-3);
   text-wrap: pretty;
 }
 
@@ -94,6 +93,7 @@
 .postcard-address svg {
   width: 1em;
   height: 1em;
+  margin-right: var(--space-1);
   vertical-align: middle;
 }
 
@@ -104,11 +104,6 @@
 
   .offer:first-of-type {
     grid-area: auto;
-  }
-
-  .offer p,
-  .postcard p {
-    font-size: var(--font-size-md);
   }
 
   .postcard {

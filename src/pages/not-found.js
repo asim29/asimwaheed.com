@@ -1,7 +1,7 @@
 export const notFound = {
   route: "/404/",
   file: "404.html",
-  title: "Page Not Found",
+  title: "Page not found",
   description: "This page does not exist.",
   body: `<section>
   <h2>Page not found</h2>

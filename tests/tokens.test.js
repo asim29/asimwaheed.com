@@ -319,6 +319,21 @@ describe("paper texture", () => {
   });
 });
 
+// Paper gets the light colours whichever theme is on screen.
+describe("dark theme", () => {
+  const blocks = readSiteFile("css/tokens.css").split(
+    "--color-bg: var(--color-bg-on-dark);"
+  );
+
+  it("applies only on screen, chosen or inherited from the system", () => {
+    assert.equal(blocks.length, 3);
+    for (const before of blocks.slice(0, -1)) {
+      const query = before.slice(before.lastIndexOf("@media"));
+      assert.ok(query.startsWith("@media screen"), query);
+    }
+  });
+});
+
 // The role tokens point at the family tokens rather than naming fonts, so they
 // pick up the stacks fonts.css overrides, fallback faces included.
 describe("font roles", () => {

@@ -60,8 +60,15 @@
   }
 }
 
-/* The three profiles no longer fit on one line, so every contact takes its own. */
+/* The narrowest phones in common use are 360px wide. */
 @media (width < 23rem) {
+  .footer-links {
+    column-gap: var(--space-3);
+  }
+}
+
+/* The three profiles no longer fit on one line, so every contact takes its own. */
+@media (width < 22.25rem) {
   .footer-links {
     flex-direction: column;
     gap: var(--space-2);

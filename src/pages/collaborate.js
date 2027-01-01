@@ -4,7 +4,6 @@ import { sectionStamp } from "../components/section-stamp.js";
 import { EMAIL } from "../site.js";
 
 const [user, domain] = EMAIL.split("@");
-const lastDot = domain.lastIndexOf(".") + 1;
 
 export const collaborate = {
   route: "/collaborate/",
@@ -47,7 +46,7 @@ export const collaborate = {
         No formal pitch needed. A short note with a bit of context is more than enough.
       </p>
       <p class="postcard-address">
-        <a href="mailto:${EMAIL}">${user}@<wbr>${domain.slice(0, lastDot)}<span>${domain.slice(lastDot)}${icon("arrow-up-right")}</span></a>
+        <a href="mailto:${EMAIL}"><span>${icon("mail")}${user}</span>@<wbr>${domain}</a>
       </p>
     </div>
   </section>

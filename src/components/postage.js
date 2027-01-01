@@ -1,3 +1,4 @@
+import { shape } from "./icon.js";
 import { perforation } from "./perforation.js";
 
 function wave(y) {
@@ -11,6 +12,9 @@ export function postage() {
   return `<svg class="postage" viewBox="0 4 112 61" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="${edge}" />
   <rect x="71" y="11" width="35" height="47" fill="currentColor" fill-opacity="0.07" />
+  <g transform="translate(80.5 24) scale(0.875)" stroke-width="1.6">
+  ${shape("send")}
+  </g>
   <circle cx="66" cy="34.5" r="19" />
   ${[20.5, 26.5, 32.5, 38.5, 44.5].map(wave).join("\n  ")}
 </svg>`;

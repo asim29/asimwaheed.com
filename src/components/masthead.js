@@ -1,4 +1,5 @@
 import { EMAIL, OWNER } from "../site.js";
+import { icon } from "./icon.js";
 import { navLinks } from "./nav-links.js";
 import { themeToggle } from "./theme-toggle.js";
 
@@ -18,7 +19,7 @@ export function masthead(route) {
     <details class="menu-details">
       <summary class="menu-summary">
         <span class="menu-label">Menu</span>
-        <span class="menu-close" aria-hidden="true">×</span>
+        <span class="menu-close">${icon("x")}</span>
       </summary>
 
       <nav class="menu-panel" aria-label="Mobile primary">

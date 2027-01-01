@@ -37,6 +37,17 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* A hidden bold copy holds each link at its widest, so marking the current page
+   moves none of the others. Hidden text is not read aloud. */
+.masthead-nav .nav-link::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--font-weight-bold);
+  visibility: hidden;
+}
+
 .nav-link:hover {
   color: var(--color-text);
   text-underline-offset: 0.3em;
@@ -136,11 +147,18 @@
 
   .menu-close {
     display: none;
-    font-size: var(--font-size-2xl);
+  }
+
+  /* Sized up to match the toggle's circle, with the stroke thinned to match the
+     toggle's too: 2 units of 24 at the toggle's size. */
+  .menu-close svg {
+    width: var(--font-size-2xl);
+    height: var(--font-size-2xl);
+    stroke-width: 1.13;
   }
 
   .menu-details[open] .menu-close {
-    display: inline;
+    display: flex;
   }
 
   /* Kept in the accessibility tree, so the control is still named "Menu". */
@@ -202,5 +220,13 @@
 
   .masthead-name {
     font-size: var(--font-size-xl);
+  }
+}
+
+@media print {
+  .masthead .masthead-nav,
+  :root .masthead .theme-toggle,
+  .masthead .masthead-menu {
+    display: none;
   }
 }

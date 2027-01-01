@@ -31,12 +31,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media print {
-  body {
-    background: var(--color-bg);
-  }
-}
-
 h1,
 h2,
 h3,
@@ -61,6 +55,11 @@ h2,
 h3 {
   font-size: var(--font-size-2xl);
   margin-bottom: var(--space-2);
+}
+
+/* One space under every section heading. */
+h2 {
+  margin-bottom: var(--space-3);
 }
 
 h4 {
@@ -194,5 +193,22 @@ samp {
 
   .page {
     margin-bottom: var(--space-7);
+  }
+}
+
+/* Paper: no canvas, native colours light whichever theme is chosen, and no
+   screen height to fill, which would spill onto a second sheet. */
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+  }
+
+  body {
+    background: none;
+  }
+
+  .container {
+    min-height: 0;
   }
 }
