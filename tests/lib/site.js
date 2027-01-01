@@ -4,27 +4,12 @@ import { fileURLToPath } from "node:url";
 
 import { Parser, StaticConfigLoader } from "html-validate";
 
-const SITE_DIR = fileURLToPath(new URL("../../public", import.meta.url));
+export { PAGES } from "../../src/pages/index.js";
+
+export const SITE_DIR = fileURLToPath(new URL("../../dist", import.meta.url));
 
 export const ORIGIN = "https://asimwaheed.com";
 export const OWNER = "Asim Waheed";
-
-/** Every page of the site, with its canonical title. */
-export const PAGES = [
-  { route: "/", file: "index.html", title: OWNER },
-  { route: "/work/", file: "work/index.html", title: "Work" },
-  {
-    route: "/publications/",
-    file: "publications/index.html",
-    title: "Publications",
-  },
-  {
-    route: "/collaborate/",
-    file: "collaborate/index.html",
-    title: "Collaborate",
-  },
-  { route: "/404/", file: "404.html", title: "Page Not Found" },
-];
 
 export const VALIDATOR_CONFIG = { extends: ["html-validate:recommended"] };
 

@@ -7,6 +7,7 @@ import {
   attributeOf,
   loadPage,
   ORIGIN,
+  OWNER,
   PAGES,
   readSiteFile,
   siteFiles,
@@ -36,7 +37,7 @@ it("the sitemap lists every page except the 404", () => {
   );
 });
 
-for (const { route, file, title } of PAGES) {
+for (const { route, file, title, heading } of PAGES) {
   describe(route, () => {
     const page = loadPage(file);
 
@@ -50,16 +51,24 @@ for (const { route, file, title } of PAGES) {
       assert.deepEqual(messages, []);
     });
 
-    it("carries its title in <title>, og:title and exactly one h1", () => {
-      assert.equal(page.querySelector("title")?.textContent, title);
+    it("names the page and its owner in <title> and og:title, under one h1", () => {
+      const full = route === "/" ? OWNER : `${title} – ${OWNER}`;
+      assert.equal(page.querySelector("title")?.textContent, full);
       assert.equal(
         attributeOf(page, 'meta[property="og:title"]', "content"),
-        title
+        full
       );
       assert.deepEqual(
         page.querySelectorAll("h1").map((h1) => h1.textContent.trim()),
-        [title]
+        [heading ?? title]
       );
+    });
+
+    it("keeps the h1 in <main>, with the masthead and footer outside it", () => {
+      assert.equal(page.querySelectorAll("main").length, 1);
+      assert.ok(page.querySelector("main h1"));
+      assert.equal(page.querySelector("main header"), null);
+      assert.equal(page.querySelector("main footer"), null);
     });
 
     it("declares lang, charset, and viewport", () => {
@@ -90,9 +99,28 @@ for (const { route, file, title } of PAGES) {
       );
     });
 
-    it("gives every image alt text", () => {
+    // Without its stylesheet, a drawing with no size of its own fills the screen.
+    it("gives every inline drawing a width and a height", () => {
+      for (const drawing of page.querySelectorAll("svg")) {
+        for (const name of ["width", "height"]) {
+          assert.ok(
+            Number(drawing.getAttributeValue(name)) > 0,
+            `<svg class="${drawing.getAttributeValue("class")}"> lacks ${name}`
+          );
+        }
+      }
+    });
+
+    // An empty alt is for decoration, which is also hidden from screen readers.
+    it("gives every image alt text, or hides it as decoration", () => {
+      const decorative = page.querySelectorAll('[aria-hidden="true"] img');
       for (const image of page.querySelectorAll("img")) {
-        assert.ok(image.getAttributeValue("alt"));
+        const alt = image.getAttributeValue("alt");
+        if (decorative.some((hidden) => hidden === image)) {
+          assert.equal(alt, "");
+        } else {
+          assert.ok(alt);
+        }
       }
     });
   });

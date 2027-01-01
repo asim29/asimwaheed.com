@@ -13,14 +13,14 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 100%;
 }
 
 body {
   margin: 0;
   padding: 0;
 
-  background-color: var(--color-bg);
+  background: var(--texture-paper) var(--color-bg);
   color: var(--color-text);
 
   font-family: var(--font-serif);
@@ -40,7 +40,7 @@ h6 {
   margin-top: 0;
   margin-bottom: var(--space-4);
 
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   color: var(--color-text);
@@ -48,12 +48,19 @@ h6 {
 
 /* The brand type scale sets h1 at 4xl and h2 at 3xl. Both render at 2xl here: a
    page carries one subject and the masthead already establishes identity, so a
-   heading at brand h1 size outweighs the page under it. */
+   heading at brand h1 size outweighs the page under it. The home greeting is the
+   exception, sized in home.css. */
 h1,
 h2,
 h3 {
   font-size: var(--font-size-2xl);
   margin-bottom: var(--space-2);
+}
+
+/* One space under every section heading. */
+h2,
+.section-heading {
+  margin-bottom: var(--space-3);
 }
 
 h4 {
@@ -80,7 +87,7 @@ small {
 }
 
 /* No colour here: content mixes bold words and bold links, so colouring this
-   renders identical markup two different ways. Overrides --color-emphasis-text. */
+   renders identical markup two different ways. */
 strong,
 b {
   font-weight: var(--font-weight-semibold);
@@ -91,16 +98,42 @@ a {
   text-decoration: none;
 }
 
+/* Only links in running text are underlined at rest: position already marks
+   navigation and footer links. */
+main p a,
+main li a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-link-underline);
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.22em;
+}
+
 a:hover {
   color: var(--color-link-hover);
   text-decoration: underline;
 }
 
-/* The one sanctioned raw ramp step: amber is identical in both themes, so the ink
-   on it must not flip with the theme the way a semantic role would. */
+main p a:hover,
+main li a:hover,
+main p a:focus-visible,
+main li a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link-hover);
+  outline-offset: var(--focus-ring-offset);
+}
+
 ::selection {
-  background-color: var(--color-highlight);
-  color: var(--color-slate-950);
+  /* Safari turns an opaque selection colour translucent, so stop just short. */
+  background-color: color-mix(
+    in srgb,
+    var(--color-highlight) 99.6%,
+    transparent
+  );
+  color: var(--color-on-highlight);
 }
 
 code,
@@ -111,10 +144,11 @@ samp {
   font-size: var(--font-size-sm);
 }
 
-.ipa {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
+.paper {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
 }
 
 /* Reaches the accessibility tree while occupying no space. `clip-path` alone
@@ -132,19 +166,50 @@ samp {
   border: 0;
 }
 
+/* A column the height of the window, so the footer stays at its foot on a short
+   page. */
 .container {
-  width: min(100% - (2 * var(--space-6)), var(--max-width-lg));
-  margin-inline: auto;
-  padding-block: var(--space-7);
-}
-
-.content {
-  max-width: var(--max-width-md);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100% - (2 * var(--space-7)), var(--max-width-lg));
+  min-height: 100dvh;
   margin-inline: auto;
 }
 
-.icon-link {
-  color: var(--color-text-muted);
-  display: inline-flex;
-  align-items: center;
+.page {
+  flex: 1;
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-8);
+}
+
+@media (width <= 45rem) {
+  /* The full gutter from 320px at the default text size; large text narrows it,
+     to leave a long word its line. */
+  .container {
+    --gutter: clamp(var(--space-2), 100vw - 18.5rem, var(--space-5));
+
+    width: min(100% - (2 * var(--gutter)), var(--max-width-lg));
+  }
+
+  .page {
+    margin-bottom: var(--space-7);
+  }
+}
+
+/* Paper: no canvas, native colours light whichever theme is chosen, and no
+   screen height to fill, which would spill onto a second sheet. */
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+  }
+
+  body {
+    background: none;
+  }
+
+  .container {
+    min-height: 0;
+  }
 }

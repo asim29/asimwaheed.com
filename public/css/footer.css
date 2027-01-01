@@ -1,32 +1,81 @@
 .footer {
-  margin-top: var(--space-8);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-sm);
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-5);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.footer svg {
+  flex: none;
+  width: var(--font-size-md);
+  height: var(--font-size-md);
+}
+
+.footer a:hover {
+  color: var(--color-link-hover);
+}
+
+.footer-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .footer-links {
   display: flex;
-  align-items: center;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .footer-meta {
-  margin-top: var(--space-4);
-  font-size: var(--font-size-sm);
+  margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
 }
 
-.footer-heading {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
+@media (width <= 45rem) {
+  .footer {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
 
-  letter-spacing: 0.04em;
+  .footer-aside {
+    align-items: flex-start;
+  }
 }
 
-.footer-contact {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  max-width: var(--max-width-md);
+/* The narrowest phones in common use are 360px wide. */
+@media (width < 23rem) {
+  .footer-links {
+    column-gap: var(--space-3);
+  }
+}
+
+/* The three profiles no longer fit on one line, so every contact takes its own. */
+@media (width < 22.25rem) {
+  .footer-links {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  /* Without this each item adds a line box's leading, and the rows space unevenly. */
+  .footer-links li {
+    display: flex;
+  }
 }

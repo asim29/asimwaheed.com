@@ -6,6 +6,7 @@ import {
   loadPage,
   ORIGIN,
   PAGES,
+  readSiteFile,
   urlResolves,
 } from "./lib/site.js";
 
@@ -24,6 +25,18 @@ for (const { route, file } of PAGES) {
         local.filter((url) => !urlResolves(url)),
         []
       );
+    });
+
+    it("links every page with the slash it is served under", () => {
+      const slashless = page
+        .querySelectorAll("a[href]")
+        .map((link) => link.getAttributeValue("href"))
+        .filter((url) => url.startsWith("/"))
+        .filter((url) => {
+          const path = url.split("#")[0].split("?")[0];
+          return PAGES.some((other) => other.route === `${path}/`);
+        });
+      assert.deepEqual(slashless, []);
     });
 
     it("og:image is a file on this site", () => {
@@ -45,6 +58,14 @@ for (const { route, file } of PAGES) {
     });
   });
 }
+
+// The old home page's portrait, still held by caches and search results.
+it("redirects the old portrait to the one that replaced it", () => {
+  const rules = readSiteFile("_redirects").split("\n");
+  const target = "/images/AsimPhoto-276.webp";
+  assert.ok(rules.includes(`/images/AsimPhoto-220.webp ${target} 301`));
+  assert.ok(urlResolves(target));
+});
 
 describe("files requested by name rather than linked", () => {
   for (const url of [

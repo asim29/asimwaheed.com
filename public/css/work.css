@@ -1,105 +1,173 @@
-.timeline {
-  --timeline-gutter: var(--space-4);
-  --timeline-axis: var(--space-1);
-  --timeline-rule-width: 2px;
-  --timeline-marker-size: var(--space-2);
-
-  /* Holds the widest rendered range ("Sep 2019 – Jun 2021") on one line; the
-     dates are nowrap, so too narrow a column overflows instead of wrapping. */
-  --timeline-date-width: 110px;
-
-  margin-top: var(--space-6);
+.work-intro {
   display: grid;
-  grid-template-columns: var(--timeline-gutter) 1fr;
-  row-gap: var(--space-6);
-  position: relative;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--timeline-axis);
-  transform: translateX(-50%);
-  width: var(--timeline-rule-width);
-  background: var(--color-border);
-  z-index: 0;
-}
-
-.timeline-item {
-  display: contents;
-}
-
-.timeline-marker {
-  grid-column: 1;
-  width: var(--timeline-marker-size);
-  height: var(--timeline-marker-size);
-  margin-top: var(--space-1);
-  border-radius: 50%;
-  background: var(--color-bg);
-  border: var(--timeline-rule-width) solid var(--color-border);
-  justify-self: start;
-  margin-left: var(--timeline-axis);
-  transform: translateX(-50%);
-  z-index: 1;
-}
-
-.timeline-content {
-  grid-column: 2;
-  max-width: var(--max-width-md);
-  display: grid;
-  grid-template-columns: var(--timeline-date-width) 1fr;
-  column-gap: var(--space-1);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-6) var(--space-8);
   align-items: start;
 }
 
-.timeline-dates {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  margin-bottom: 0;
+.work-lead {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-normal);
+  text-wrap: pretty;
+}
+
+/* Level with the tops of the lead's capitals, below its half-leading. */
+.work-cv {
+  margin-top: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+}
+
+.work-cv p {
+  margin: 0;
+}
+
+.work-cv a {
   white-space: nowrap;
 }
 
-@media (width <= 520px) {
-  .timeline-content {
-    grid-template-columns: 1fr;
-  }
+.work-cv svg {
+  width: 1em;
+  height: 1em;
+  margin-right: -0.15em;
+  vertical-align: middle;
+}
+
+/* The line is drawn one entry at a time, from each dot down to the next, so it
+   ends at the last dot whatever the entries' heights. Dots and line are borders,
+   which forced colours keep. */
+.timeline {
+  --timeline-gap: var(--space-6);
+  --timeline-dot: var(--space-3);
+  --timeline-line: var(--rule-width);
+  /* Half the height of an entry's first line. */
+  --timeline-dot-centre: calc(
+    var(--font-size-lg) *
+    var(--line-height-tight) /
+    2
+  );
+
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--timeline-gap) var(--space-6);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-entry {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-content: start;
+  align-items: baseline;
+  padding-left: var(--space-6);
+}
+
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--timeline-dot-centre) - var(--timeline-dot) / 2);
+  left: 0;
+  border: calc(var(--timeline-dot) / 2) solid var(--color-accent);
+  border-radius: 50%;
+}
+
+.timeline-entry:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: var(--timeline-dot-centre);
+  bottom: calc(-1 * (var(--timeline-gap) + var(--timeline-dot-centre)));
+  left: calc((var(--timeline-dot) - var(--timeline-line)) / 2);
+  border-left: var(--timeline-line) solid var(--color-accent);
+}
+
+.timeline-dates {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.timeline-role {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+/* A link with no underline at rest, against the rule for links in <main>. */
+.timeline-workplace {
+  color: var(--color-accent);
+}
+
+.timeline-role .timeline-workplace:not(:hover) {
+  text-decoration: none;
+}
+
+.timeline-entry p {
+  grid-column: -2;
+  margin: var(--space-1) 0 0;
 }
 
 .work-other {
-  margin-top: var(--space-7);
-  padding-top: var(--space-5);
-  max-width: var(--max-width-md);
+  margin-top: var(--space-8);
 }
 
-.work-other h2 {
-  margin-bottom: var(--space-3);
-  font-size: var(--font-size-xl);
-  color: var(--color-text-muted);
+/* Every line box inside is one row tall, and nothing adds a fraction of one, so
+   the rules always fall between lines, clear of descenders and underlines. The
+   top padding is an index card's header margin, closed by the first rule. */
+.ruled {
+  --indent: var(--space-4);
+
+  padding: var(--space-4) var(--space-5) 0.5lh;
+  background-image: linear-gradient(
+    transparent calc(1lh - 1px),
+    var(--color-border-subtle) 0
+  );
+  background-origin: content-box;
+  background-size: 100% 1lh;
+  line-height: round(up, 2em, 1px);
+  overflow-wrap: break-word;
 }
 
-.work-other p {
-  margin-bottom: 0;
-  color: var(--color-text-muted);
-}
-
-.work-other ul {
+.ruled ul,
+.ruled p {
   margin: 0;
-  padding-left: var(--space-5);
+  padding-left: var(--indent);
 }
 
-.work-other li {
-  margin-bottom: var(--space-2);
-  color: var(--color-text-muted);
+.ruled li::marker {
+  font-size: 0.75em;
 }
 
-/* These stay at the end of the file because `p + p` outranks `.work-other p`
-   above, which Biome enforces. */
-.timeline-content p {
-  margin: 0;
+.ruled p {
+  margin-top: 1lh;
 }
 
-.timeline-content p + p {
-  margin-top: var(--space-3);
+@media (width <= 45rem) {
+  .work-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-lead {
+    font-size: var(--font-size-xl);
+  }
+
+  .work-cv {
+    margin-top: 0;
+  }
+
+  .timeline {
+    --timeline-dot-centre: calc(
+      var(--font-size-md) *
+      var(--line-height-relaxed) /
+      2
+    );
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline-entry {
+    display: block;
+    padding-left: var(--space-5);
+  }
 }

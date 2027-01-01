@@ -1,22 +1,102 @@
-/* flow-root contains the float without a clearfix pseudo-element. */
+/* The portrait comes first in the markup, which is its place in the stacked
+   layout; the two-column layout moves it to the right. */
 .intro {
-  display: flow-root;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 30vw, 18.5rem);
+  column-gap: var(--space-7);
+  align-items: start;
+  margin-top: var(--space-1);
 }
 
-/* Sized by the width and height attributes on the <img>. */
-.intro-photo {
-  float: right;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  margin-left: var(--space-6);
+.intro-text {
+  grid-area: 1 / 1;
+  max-width: var(--max-width-xs);
+}
+
+.intro-text p {
   margin-bottom: var(--space-4);
-  display: block;
-  box-shadow: 0 0 0 1px var(--color-border-subtle);
 }
 
-@media (width <= 768px) {
-  .intro-photo {
-    float: none;
-    margin: 0 auto var(--space-4);
+/* Takes the heading's font so that the pill's `vertical-align: middle` centres
+   it on the heading's lowercase letters. */
+.greeting {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-tight);
+}
+
+.greeting-heading {
+  display: inline;
+  margin-right: var(--space-2);
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.intro-text .pronunciation {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent-fill);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-tight);
+}
+
+.portrait {
+  grid-area: 1 / 2;
+  margin: var(--space-1) 0 0;
+}
+
+.portrait-print {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-print);
+  box-shadow: var(--shadow-md);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Stays on one line while it fits, and wraps between words when it cannot. */
+.portrait-caption span {
+  display: inline-block;
+}
+
+.portrait-caption {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (width <= 45rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-6);
+    margin-top: 0;
+  }
+
+  .intro-text,
+  .portrait {
+    grid-area: auto;
+  }
+
+  .portrait {
+    margin-top: 0;
+  }
+
+  .portrait-print {
+    box-sizing: border-box;
+    width: min(12rem, 100%);
+    margin-inline: auto;
   }
 }

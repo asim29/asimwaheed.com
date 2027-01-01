@@ -1,81 +1,56 @@
-/* Stacking order is load-bearing: scrim < summary < panel. The scrim must sit
-   under the summary so tapping it closes the menu, and the panel over both. */
 .masthead {
-  --z-scrim: 1;
-  --z-summary-text: 2;
-  --z-summary: 50;
-  --z-menu-panel: 60;
-  --masthead-transition: 150ms;
-
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin-bottom: var(--space-6);
-}
-
-.masthead-top {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-}
-
-.masthead-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-8) var(--space-4);
+  border-bottom: var(--rule-width) solid var(--color-border-subtle);
 }
 
 .masthead-name {
-  text-decoration: none;
+  margin-right: auto;
   color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-display);
   font-size: var(--font-size-3xl);
-  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  white-space: nowrap;
+}
+
+.masthead-name:hover {
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 .masthead-nav {
   display: flex;
-  gap: var(--space-5);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border-subtle);
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
 }
 
 .nav-link {
-  text-decoration: none;
-  font-size: var(--font-size-lg);
-  color: var(--color-text-muted);
+  color: var(--color-text);
   line-height: var(--line-height-normal);
-
-  border-bottom: 1px solid transparent;
-
-  transition:
-    color var(--masthead-transition) ease,
-    border-color var(--masthead-transition) ease;
 }
 
 .nav-link.active {
-  color: var(--color-text);
   font-weight: var(--font-weight-bold);
 }
 
-.nav-link:not(.active) {
-  font-weight: var(--font-weight-medium);
+/* A hidden bold copy holds each link at its widest, so marking the current page
+   moves none of the others. Hidden text is not read aloud. */
+.masthead-nav .nav-link::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--font-weight-bold);
+  visibility: hidden;
 }
 
-.nav-link:hover,
-.nav-link:focus-visible {
-  text-decoration: none; /* <- important */
+.nav-link:hover {
   color: var(--color-text);
-  border-bottom-color: var(--color-border-subtle);
-}
-
-.masthead-menu {
-  display: none;
-}
-
-.email-icon {
-  display: flex;
-  align-items: center;
+  text-underline-offset: 0.3em;
 }
 
 /* Hidden until /js/theme.js sets data-theme-controls, so a visitor
@@ -83,140 +58,175 @@
    not a leftover. */
 .theme-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-inline: calc(-1 * var(--space-2));
   padding: 0;
   border: none;
+  border-radius: var(--radius-md);
   background: none;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   cursor: pointer;
-  transition: color var(--masthead-transition) ease;
 }
 
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-  color: var(--color-text);
+.theme-toggle svg {
+  width: var(--font-size-md);
+  height: var(--font-size-md);
+}
+
+.theme-toggle:hover {
+  color: var(--color-link-hover);
 }
 
 :root[data-theme-controls="ready"] .theme-toggle {
   display: inline-flex;
-  align-items: center;
 }
 
-@media (width <= 640px) {
+.masthead-menu {
+  display: none;
+}
+
+/* The open menu pushes the page down instead of covering it, so nothing that
+   holds focus can be hidden behind it. To do that <details> spans the whole
+   masthead row, and the name and toggle sit on top of its empty left side. */
+@media (width <= 45rem) {
+  .masthead {
+    container: masthead / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto var(--space-7);
+    align-items: start;
+    column-gap: var(--space-2);
+    padding-block: var(--space-5) var(--space-4);
+  }
+
   .masthead-nav {
     display: none;
   }
 
-  .masthead-menu {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .email-icon {
-    display: none;
-  }
-
-  .menu-details {
+  .masthead-name,
+  .theme-toggle {
+    grid-row: 1;
     position: relative;
-    display: inline-block;
+    z-index: 1;
+    min-height: var(--space-7);
+  }
+
+  .masthead-name {
+    grid-column: 1;
+    justify-self: start;
+    line-height: var(--space-7);
+    white-space: normal;
+  }
+
+  .theme-toggle {
+    grid-column: 2;
+    margin-inline: 0;
+  }
+
+  .masthead-menu {
+    display: block;
+    grid-area: 1 / 1 / 2 / -1;
   }
 
   .menu-summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: var(--space-7);
+    min-height: var(--space-7);
+    margin-left: auto;
     cursor: pointer;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-muted);
     list-style: none;
-
-    position: relative;
-    z-index: var(--z-summary);
-  }
-
-  .menu-summary > * {
-    position: relative;
-    z-index: var(--z-summary-text);
   }
 
   .menu-summary::-webkit-details-marker {
     display: none;
   }
 
-  /* Full-screen scrim built as the summary's ::after rather than its own element,
-     so tapping anywhere on it also closes the menu. */
-  .menu-details[open] .menu-summary::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-
-    background: color-mix(in srgb, var(--color-bg) 96%, transparent);
-
-    z-index: var(--z-scrim);
-  }
-
-  .menu-panel {
-    position: absolute;
-    top: calc(100% + var(--space-2));
-    right: 0;
-
-    padding: var(--space-4);
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-3);
-
-    color: var(--color-text-muted);
-
-    z-index: var(--z-menu-panel);
-  }
-
-  .menu-panel .nav-link {
-    padding: 0;
-    border-bottom: none;
-    line-height: var(--line-height-normal);
-  }
-
-  .menu-panel .nav-link.active {
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text);
-  }
-
-  .menu-contact {
-    margin-top: var(--space-4);
-    padding-top: var(--space-3);
-
-    border-top: 1px solid var(--color-text-muted);
-
-    font-size: var(--font-size-sm);
-    color: var(--color-text-muted);
-
-    align-self: stretch;
-    text-align: right;
-  }
-
-  .menu-contact a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .menu-contact a:hover,
-  .menu-contact a:focus-visible {
-    text-decoration: underline;
-  }
-
   .menu-close {
     display: none;
-    font-size: var(--font-size-2xl);
-    line-height: var(--line-height-tight);
-    font-weight: var(--font-weight-medium);
   }
 
-  .menu-details[open] .menu-label {
-    display: none;
+  /* Sized up to match the toggle's circle, with the stroke thinned to match the
+     toggle's too: 2 units of 24 at the toggle's size. */
+  .menu-close svg {
+    width: var(--font-size-2xl);
+    height: var(--font-size-2xl);
+    stroke-width: 1.13;
   }
 
   .menu-details[open] .menu-close {
-    display: inline;
+    display: flex;
+  }
+
+  /* Kept in the accessibility tree, so the control is still named "Menu". */
+  .menu-details[open] .menu-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .menu-panel {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .menu-panel a {
+    display: flex;
+    align-items: center;
+    min-height: var(--space-7);
+    border-bottom: 1px solid var(--color-border-subtle);
+    font-size: var(--font-size-lg);
+  }
+
+  .menu-panel .menu-email {
+    overflow-wrap: anywhere;
+    border-bottom: none;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Large text: the name takes its own row, above the toggle and Menu. */
+@container masthead (width < 13rem) {
+  .masthead-name {
+    grid-column: 1 / -1;
+    min-height: 0;
+    line-height: var(--line-height-tight);
+  }
+
+  .theme-toggle {
+    grid-row: 2;
+  }
+
+  .masthead-menu {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}
+
+@media (width < 360px) {
+  /* The smaller name sits higher in its row, so less padding keeps the same gap
+     to the rule. */
+  .masthead {
+    padding-bottom: var(--space-1);
+  }
+
+  .masthead-name {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media print {
+  .masthead .masthead-nav,
+  :root .masthead .theme-toggle,
+  .masthead .masthead-menu {
+    display: none;
   }
 }

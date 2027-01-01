@@ -51,6 +51,18 @@
   font-style: normal;
 }
 
+/* The IPA characters of the pronunciation, which the latin subset lacks: subset
+   from google/fonts ofl/sourcesans3 at 914ec11, version 3.052, with
+   `pyftsubset --unicodes=U+0251,U+026A,U+02C8,U+02D0 --layout-features='*'`. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-ipa.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0251, U+026A, U+02C8, U+02D0;
+  font-weight: 200 900;
+  font-style: normal;
+}
+
 @font-face {
   font-family: "Source Sans 3 Fallback";
   src: local("Arial");
