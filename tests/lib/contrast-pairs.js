@@ -43,6 +43,7 @@ export const PAIRS = [
   ...text("on-surface-muted", [folder], "count line, year-rail labels"),
   ...text("on-surface-muted", [idleTab], "inactive tab label"),
   ...text("text-muted", [shade], "folded paper year and venue"),
+  ...text("accent", [onPage], "timeline workplaces"),
   ...text("link", [onPage], "body links"),
   ...text("link", [card], "paper, arXiv, code, CV and email links"),
   ...text("link-hover", [onPage, card], "hovered link"),

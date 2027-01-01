@@ -58,6 +58,26 @@ describe("/work/", () => {
       assert.equal(entry.querySelectorAll("h2 a").length, 0, entry.textContent);
     }
   });
+
+  it("names one role and one workplace in every timeline heading", () => {
+    const entries =
+      loadPage("work/index.html").querySelectorAll(".timeline > li");
+    assert.ok(entries.length > 0);
+    for (const entry of entries) {
+      const roles = entry.querySelectorAll("h2 .timeline-title");
+      const workplaces = entry.querySelectorAll("h2 .timeline-workplace");
+      assert.equal(roles.length, 1, entry.textContent);
+      assert.equal(workplaces.length, 1, entry.textContent);
+      const [role, workplace] = [roles[0], workplaces[0]].map((part) =>
+        part.textContent.trim()
+      );
+      assert.ok(role && workplace, entry.textContent);
+      assert.equal(
+        entry.querySelector("h2").textContent.trim(),
+        `${role}, ${workplace}`
+      );
+    }
+  });
 });
 
 describe("/collaborate/", () => {

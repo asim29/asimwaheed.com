@@ -94,6 +94,10 @@
   font-weight: var(--font-weight-bold);
 }
 
+.timeline-workplace {
+  color: var(--color-accent);
+}
+
 .timeline-entry p {
   grid-column: -2;
   margin: var(--space-1) 0 0;
