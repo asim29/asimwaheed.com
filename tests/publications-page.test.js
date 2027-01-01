@@ -157,11 +157,22 @@ describe("first-page thumbnails", () => {
     );
   });
 
+  // By card, not by image: a thumbnail is optional.
   it("loads only those in the first view eagerly", () => {
-    assert.deepEqual(
-      images.map((image) => image.getAttributeValue("loading")),
-      images.map((_, index) => (index < 3 ? null : "lazy"))
-    );
+    GROUPS.forEach(({ id }, group) => {
+      panel(id)
+        .querySelectorAll("article")
+        .forEach((card, index) => {
+          const image = card.querySelector("img");
+          if (!image) return;
+          const first = group === 0 && index < 3;
+          assert.equal(
+            image.getAttributeValue("loading"),
+            first ? null : "lazy",
+            card.querySelector("h3").textContent
+          );
+        });
+    });
   });
 
   it("has a 1x and a 2x file of the declared shape", () => {

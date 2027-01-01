@@ -6,8 +6,11 @@ and tests — is licensed under the MIT License. See LICENSE.
 
 The site content is NOT covered by the MIT License. All prose, publications
 data, photographs, signature, and CV — the text in src/pages/ and src/data/,
-and everything under public/images/, public/cv/, and assets/ — is copyright
-Asim Waheed, all rights reserved.
+everything under public/images/, public/cv/, and assets/, and the icons at the
+root of public/, which carry the signature — is copyright Asim Waheed, all rights
+reserved. The exception is public/images/papers/: those images are renderings of
+the first pages of published papers, and the rights in them rest with the papers'
+authors or publishers.
 
 The fonts in public/fonts/ are licensed under the SIL Open Font License 1.1.
 See public/fonts/OFL.txt.

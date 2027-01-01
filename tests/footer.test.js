@@ -5,7 +5,7 @@ import { loadPage, PAGES } from "./lib/site.js";
 
 const CONTACTS = [
   ["contact@asimwaheed.com", "mailto:contact@asimwaheed.com"],
-  ["GitHub", "https://www.github.com/asim29"],
+  ["GitHub", "https://github.com/asim29"],
   ["Google Scholar", "https://scholar.google.com/citations?user=PgPuHyQAAAAJ"],
   ["LinkedIn", "https://www.linkedin.com/in/asim-waheed97/"],
 ];

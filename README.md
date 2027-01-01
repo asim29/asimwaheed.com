@@ -2,8 +2,9 @@
 
 Personal website for [Asim Waheed](https://asimwaheed.com). Static HTML and CSS,
 built from `src/` and `public/` by a small Node script with no dependencies, and
-served by Cloudflare Pages. The only JavaScript visitors receive is the light/dark
-theme toggle and, on the publications page, the folder's scroll.
+served by Cloudflare Pages. The site's own JavaScript is the light/dark theme toggle
+and, on the publications page, the folder's scroll; Cloudflare also injects its
+bot-detection script.
 
 ## Development
 
@@ -29,9 +30,9 @@ paper.
 
 ## CI & Security
 
-GitHub Actions run the checks and `pnpm audit` on every push and PR, with dependency
-review on PRs and CodeQL when JavaScript changes. Dependabot opens grouped weekly
-update PRs; minor/patch updates auto-merge once CI passes. Actions are pinned to
+GitHub Actions run the checks and `pnpm audit` on pull requests and on pushes to
+`main`, with dependency review on PRs and CodeQL when JavaScript changes. Dependabot
+opens grouped weekly update PRs; minor/patch updates auto-merge once CI passes. Actions are pinned to
 commit SHAs (enforced by the repository's SHA-pinning setting), and HTTP security
 headers ship via `public/_headers`.
 

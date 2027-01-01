@@ -33,14 +33,16 @@ To add a paper: add an object to `peerReviewed` or `preprints` in `src/data/publ
 update `LAST_UPDATED` in `src/site.js`. Each group is shown newest year first; papers of one year
 keep their order in the file. A trailing `*` on an author's name marks equal contribution. `links`
 are shown in the order written; an arXiv number is read from an `arxiv.org/abs/` link.
-A click anywhere on a card opens its arXiv link, or its `paper` link when there is none.
+A click anywhere on a card opens its arXiv link, or its `paper` link when there is none, so a paper
+needs one of the two.
 `shortVenue` names the venue where there is room for only a few words. `thumbnail` is optional and
 names two lossy WebP renderings of the paper's first page in `public/images/papers/`,
 `<name>-112.webp` (112×145) and `<name>-224.webp` (224×290); without it the paper gets a blank
 sheet. Render the paper's own first page, not a proceedings cover sheet.
 
 - The timeline in `src/pages/work.js` runs newest first. Each entry has one `<h2>` naming the
-  role and the organisation.
+  role and the organisation. Add one with `timelineItem`, writing its dates as "start – end" with an
+  en dash and giving an address for the workplace.
 - Links to other sites take `target="_blank" rel="noopener noreferrer"`.
 - "Last updated" in the footer is set by hand and tracks content changes, not deploys.
 - `public/images/AsimPhoto-276.webp` and `-552.webp` are the 1x and 2x portraits on the home page,
@@ -128,10 +130,12 @@ component CSS. That covers focus rings (`--focus-ring-*`), rules (`--rule-width`
 property of that component.
 
 **`public/css/tokens.css` is generated — never hand-edit it.** The palette tool,
-`BrandGuidelines/tools/palette`, emits it from OKLCH seeds with contrast verified. To change a
-color, edit the seed and regenerate with `--apply`, keeping the file's provenance header. The
-site's copy is ahead of the brand repo's `css/tokens.css`, so copying that file over it loses
-values. `biome.json` excludes it, so regenerating never lands in diff.
+`brand-guidelines/tools/palette`, emits it from OKLCH seeds with contrast verified. The site's
+`tokens.css` and paper textures come from a newer copy of its seeds that is in neither this
+repository nor the brand one, so do not regenerate them from the brand repository's version. A
+color change is an edit to a seed in that copy, regenerated with `--apply`, keeping the file's
+provenance header. The site's copy is ahead of the brand repo's `css/tokens.css`, so copying that
+file over it loses values. `biome.json` excludes it, so regenerating never lands in diff.
 
 The site's `tokens.css` holds the colour roles its stylesheets read, the `paper`, `folder`, `rust`
 and `amber` ramps whole, and the other steps those roles reach. Adopting a role the file lacks means
@@ -141,11 +145,12 @@ check one against the current grounds before adopting it.
 The publications folder has its own short ramp, `folder`, because its card brown is deeper and less
 yellow than `paper` at that lightness; `--color-surface`, `--color-surface-muted`, `--color-border`,
 `--color-folder-tab` and `--color-folder-track` take it on the light canvas. Muted text on those
-takes `--color-on-surface-muted`, since `--color-text-muted` is too faint there, and the folder
-carries no links: rust on it is under the text floor.
+takes `--color-on-surface-muted`, since `--color-text-muted` is too faint there, and links on the
+folder, the year links, are never rust: rust on it is under the text floor.
 
-Two token layers: primitive ramps (`50`→`950` on one perceptual lightness scale) and semantic
-roles (`--color-text`, `--color-link`, …). **Consume roles, not ramp steps** — only roles carry
+Two token layers: primitive ramps (on one perceptual lightness scale; `paper` runs `25`→`975`,
+`rust` and `amber` `50`→`950`) and semantic roles
+(`--color-text`, `--color-link`, …). **Consume roles, not ramp steps** — only roles carry
 dark values, so referencing `--color-paper-800` opts out of the dark theme. `::selection` takes
 `--color-highlight` and `--color-on-highlight`, which are the same in both themes, and paints the
 highlight at 99.6% because Safari turns an opaque selection colour translucent.

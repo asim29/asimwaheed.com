@@ -7,6 +7,7 @@ import {
   attributeOf,
   loadPage,
   ORIGIN,
+  OWNER,
   PAGES,
   readSiteFile,
   siteFiles,
@@ -50,11 +51,12 @@ for (const { route, file, title, heading } of PAGES) {
       assert.deepEqual(messages, []);
     });
 
-    it("carries its title in <title> and og:title, under exactly one h1", () => {
-      assert.equal(page.querySelector("title")?.textContent, title);
+    it("names the page and its owner in <title> and og:title, under one h1", () => {
+      const full = route === "/" ? OWNER : `${title} – ${OWNER}`;
+      assert.equal(page.querySelector("title")?.textContent, full);
       assert.equal(
         attributeOf(page, 'meta[property="og:title"]', "content"),
-        title
+        full
       );
       assert.deepEqual(
         page.querySelectorAll("h1").map((h1) => h1.textContent.trim()),

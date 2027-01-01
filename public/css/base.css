@@ -58,7 +58,8 @@ h3 {
 }
 
 /* One space under every section heading. */
-h2 {
+h2,
+.section-heading {
   margin-bottom: var(--space-3);
 }
 

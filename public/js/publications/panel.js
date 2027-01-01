@@ -67,6 +67,7 @@ export function mountPanel(panel, className, hooks) {
   const items = [...list.children];
   const cards = items.map((item) => item.querySelector("article"));
   const served = foot.textContent;
+  let handing = false;
   const listeners = new AbortController();
   const { signal } = listeners;
 
@@ -88,6 +89,7 @@ export function mountPanel(panel, className, hooks) {
     item.addEventListener(
       "focusin",
       (event) => {
+        if (handing) return;
         const to = hooks.windowFor(i);
         hooks.go(to, true);
         requestAnimationFrame(() => {
@@ -103,6 +105,8 @@ export function mountPanel(panel, className, hooks) {
   stage.append(list);
   file.append(port);
   panel.classList.add(className);
+  // A screen reader reads every paper, whichever ones the window shows.
+  foot.setAttribute("aria-hidden", "true");
 
   port.addEventListener(
     "scroll",
@@ -124,8 +128,16 @@ export function mountPanel(panel, className, hooks) {
   function release(first, open) {
     const held = items.indexOf(document.activeElement?.closest("li"));
     if (held >= 0 && (held < first || held >= first + open)) {
-      port.focus({ preventScroll: true });
+      const focusVisible = document.activeElement.matches(":focus-visible");
+      port.focus({ preventScroll: true, focusVisible });
     }
+  }
+
+  /** Focuses a paper the window is already moving to, leaving the move alone. */
+  function handFocus(i, focusVisible) {
+    handing = true;
+    cards[i].focus({ preventScroll: true, focusVisible });
+    handing = false;
   }
 
   function destroy() {
@@ -140,6 +152,7 @@ export function mountPanel(panel, className, hooks) {
     list.classList.remove("measuring");
     file.replaceChildren(list);
     foot.textContent = served;
+    foot.removeAttribute("aria-hidden");
     panel.classList.remove(className, "flow");
   }
 
@@ -155,6 +168,7 @@ export function mountPanel(panel, className, hooks) {
     spacer,
     stage,
     release,
+    handFocus,
     destroy,
   };
 }

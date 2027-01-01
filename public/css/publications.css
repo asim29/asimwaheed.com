@@ -813,6 +813,18 @@ input:focus-visible + .folder-tab .folder-tab-label {
   }
 }
 
+/* Forced colours paint over backgrounds, unless they are system colours. */
+@media (forced-colors: active) {
+  .folder-track::before {
+    background: GrayText;
+  }
+
+  .folder-marker,
+  .folder-bar span {
+    background: CanvasText;
+  }
+}
+
 /* The tabs that name the groups are of no use on paper, so the headings show. */
 @media print {
   .folder-tabs {

@@ -131,11 +131,17 @@ describe("/collaborate/", () => {
 });
 
 describe("/404", () => {
+  const page = loadPage("404.html");
+
   it("names itself the same in the tab and on the page", () => {
-    const page = loadPage("404.html");
     assert.equal(
       page.querySelector("title").textContent,
-      page.querySelector("main h2").textContent
+      `${page.querySelector("main h1").textContent} – ${OWNER}`
     );
+  });
+
+  it("says it once: its one heading is on show", () => {
+    assert.equal(page.querySelectorAll("h2").length, 0);
+    assert.ok(!page.querySelector("main h1").classList.contains("sr-only"));
   });
 });

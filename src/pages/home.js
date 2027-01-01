@@ -44,7 +44,7 @@ export const home = {
     </p>
 
     <p>
-      If you’re curious how I ended up here, see my <a href="/work">work</a>, or browse my <a href="/publications">publications</a>.
+      If you’re curious how I ended up here, see my <a href="/work/">work</a>, or browse my <a href="/publications/">publications</a>.
     </p>
   </div>
 </div>`,

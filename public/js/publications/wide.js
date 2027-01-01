@@ -300,6 +300,7 @@ export function wideLeaf(panel) {
     link.addEventListener("click", (event) => {
       event.preventDefault();
       go(clamp(first, 0, max));
+      mounted.handFocus(first, link.matches(":focus-visible"));
     });
   }
 

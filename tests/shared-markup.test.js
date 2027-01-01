@@ -1,44 +1,32 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { loadPage, PAGES, readSiteFile } from "./lib/site.js";
+import { loadPage, PAGES } from "./lib/site.js";
 
-const REFERENCE = "index.html";
-const SHARED_REGIONS = [
-  {
-    name: "head",
-    open: "<!-- shared head -->",
-    close: "<!-- /shared head -->",
-  },
-  { name: "masthead", open: '<header class="masthead">', close: "</header>" },
-  { name: "footer", open: '<footer class="footer">', close: "</footer>" },
+// fonts.css overrides tokens that tokens.css sets, so the order matters.
+const SHARED_STYLESHEETS = [
+  "/css/tokens.css",
+  "/css/fonts.css",
+  "/css/base.css",
+  "/css/masthead.css",
+  "/css/footer.css",
 ];
 
-function sharedRegion(file, { open, close }) {
-  const html = readSiteFile(file);
-  const start = html.indexOf(open);
-  const end = html.indexOf(close, start);
-  assert.ok(start !== -1 && end !== -1, `${file} has no ${open} … ${close}`);
-  return html
-    .slice(start, end)
-    .replaceAll('"nav-link active" aria-current="page"', '"nav-link"');
-}
-
-for (const region of SHARED_REGIONS) {
-  describe(`shared ${region.name}`, () => {
-    for (const { file } of PAGES.filter(({ file }) => file !== REFERENCE)) {
-      it(`${file} matches ${REFERENCE}`, () => {
-        assert.equal(
-          sharedRegion(file, region),
-          sharedRegion(REFERENCE, region)
-        );
-      });
-    }
-  });
-}
+describe("stylesheets", () => {
+  for (const { route, file, stylesheets = [] } of PAGES) {
+    it(`${route} loads the shared ones in order, then its own`, () => {
+      assert.deepEqual(
+        loadPage(file)
+          .querySelectorAll('link[rel="stylesheet"]')
+          .map((link) => link.getAttributeValue("href")),
+        [...SHARED_STYLESHEETS, ...stylesheets]
+      );
+    });
+  }
+});
 
 describe("navigation", () => {
-  const hrefs = ["/", "/work", "/publications", "/collaborate"];
+  const hrefs = ["/", "/work/", "/publications/", "/collaborate/"];
 
   for (const { route, file } of PAGES) {
     for (const label of ["Primary", "Mobile primary"]) {
@@ -46,8 +34,6 @@ describe("navigation", () => {
         const links = loadPage(file).querySelectorAll(
           `nav[aria-label="${label}"] .nav-link`
         );
-        const own = route === "/" ? route : route.replace(/\/$/, "");
-
         assert.deepEqual(
           links.map((link) => link.getAttributeValue("href")),
           hrefs
@@ -56,13 +42,13 @@ describe("navigation", () => {
           links
             .filter((link) => link.classList.contains("active"))
             .map((link) => link.getAttributeValue("href")),
-          hrefs.filter((href) => href === own)
+          hrefs.filter((href) => href === route)
         );
         assert.deepEqual(
           links
             .filter((link) => link.getAttributeValue("aria-current") === "page")
             .map((link) => link.getAttributeValue("href")),
-          hrefs.filter((href) => href === own)
+          hrefs.filter((href) => href === route)
         );
       });
     }

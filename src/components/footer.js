@@ -4,7 +4,7 @@ import { icon } from "./icon.js";
 const PROFILES = [
   {
     label: "GitHub",
-    href: "https://www.github.com/asim29",
+    href: "https://github.com/asim29",
     mark: "brand-github",
   },
   {

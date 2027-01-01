@@ -9,6 +9,7 @@ export function head({
   preloads = [],
 }) {
   const url = `${ORIGIN}${route}`;
+  const fullTitle = title === OWNER ? title : `${title} – ${OWNER}`;
   const pageStylesheets = stylesheets
     .map((href) => `\n    <link rel="stylesheet" href="${href}">`)
     .join("");
@@ -22,10 +23,10 @@ export function head({
 
   return `    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${title}</title>
+    <title>${fullTitle}</title>
     <meta name="description" content="${description}">
     <link rel="canonical" href="${url}">
-    <meta property="og:title" content="${title}">
+    <meta property="og:title" content="${fullTitle}">
     <meta property="og:description" content="${description}">
     <meta property="og:url" content="${url}">
 
