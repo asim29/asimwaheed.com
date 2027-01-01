@@ -6,10 +6,10 @@
 export const TEXTURE = {
   light: {
     tile: "textures/paper-light.webp",
-    sha256: "aa8292265d6bd7051daf75d188e498119da4a2bf9a254e3cdd277a045039a5e3",
+    sha256: "018e6242e47f9d7c6bcaeaf96576fa80f64bd0252eca5d31c06cb5c2dbac40f5",
     page: "#F9F4E9",
-    darkest: "#E9E1D3",
-    lightest: "#FEFEFA",
+    darkest: "#EAE3D6",
+    lightest: "#FEFDF8",
   },
   dark: {
     tile: "textures/paper-dark.webp",
