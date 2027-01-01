@@ -8,6 +8,10 @@
   align-items: start;
 }
 
+.page {
+  container: page / inline-size;
+}
+
 .offer {
   grid-column: 1 / -1;
 }
@@ -110,5 +114,20 @@
 
   .postcard-face {
     padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+}
+
+/* Large text on a wide screen: stack before the card squeezes out the text. */
+@container page (width < 36rem) {
+  .collaborate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer:first-of-type {
+    grid-area: auto;
+  }
+
+  .postcard {
+    grid-area: auto;
   }
 }

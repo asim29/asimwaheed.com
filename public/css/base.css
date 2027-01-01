@@ -182,8 +182,12 @@ samp {
 }
 
 @media (width <= 45rem) {
+  /* The full gutter from 320px at the default text size; large text narrows it,
+     to leave a long word its line. */
   .container {
-    width: min(100% - (2 * var(--space-5)), var(--max-width-lg));
+    --gutter: clamp(var(--space-2), 100vw - 18.5rem, var(--space-5));
+
+    width: min(100% - (2 * var(--gutter)), var(--max-width-lg));
   }
 
   .page {

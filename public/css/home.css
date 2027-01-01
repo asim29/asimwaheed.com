@@ -5,6 +5,7 @@
   grid-template-columns: minmax(0, 1fr) clamp(12rem, 30vw, 18.5rem);
   column-gap: var(--space-7);
   align-items: start;
+  margin-top: var(--space-1);
 }
 
 .intro-text {
@@ -81,6 +82,7 @@
   .intro {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-6);
+    margin-top: 0;
   }
 
   .intro-text,

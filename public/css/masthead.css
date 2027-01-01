@@ -82,6 +82,7 @@
    masthead row, and the name and toggle sit on top of its empty left side. */
 @media (width <= 45rem) {
   .masthead {
+    container: masthead / inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto var(--space-7);
     align-items: start;
@@ -172,6 +173,23 @@
     border-bottom: none;
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
+  }
+}
+
+/* Large text: the name takes its own row, above the toggle and Menu. */
+@container masthead (width < 13rem) {
+  .masthead-name {
+    grid-column: 1 / -1;
+    min-height: 0;
+    line-height: var(--line-height-tight);
+  }
+
+  .theme-toggle {
+    grid-row: 2;
+  }
+
+  .masthead-menu {
+    grid-area: 2 / 1 / 3 / -1;
   }
 }
 

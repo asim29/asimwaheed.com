@@ -266,6 +266,36 @@ input:focus-visible + .folder-tab .folder-tab-label {
   }
 }
 
+.page {
+  container: page / inline-size;
+}
+
+/* Large text on a wide screen: the title needs the sheet's whole width. */
+@media (width > 45rem) {
+  @container page (width < 30rem) {
+    .publication {
+      grid-template-areas: "title" "meta" "links" "number";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      padding-inline: var(--space-3);
+    }
+
+    .publication-thumbnail {
+      display: none;
+    }
+
+    .leafing .folder-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .publication-arxiv {
+      justify-self: end;
+      writing-mode: horizontal-tb;
+      rotate: none;
+    }
+  }
+}
+
 /* Leaf scroll. Every rule needs .leafing, which the script sets. */
 
 .leafing .folder-file {
@@ -551,7 +581,7 @@ input:focus-visible + .folder-tab .folder-tab-label {
   /* A little wider than the text column. */
   .folder:has(.folding) {
     --folder-tab-idle: var(--folder-folded);
-    margin-inline: calc(-1 * var(--space-3));
+    margin-inline: max(-1 * var(--space-3), (100% - 100vw) / 2);
     container-type: inline-size;
   }
 
