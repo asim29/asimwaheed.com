@@ -45,6 +45,9 @@ sheet. Render the paper's own first page, not a proceedings cover sheet.
 - `public/images/AsimPhoto-276.webp` and `-552.webp` are the 1x and 2x portraits on the home page,
   3:4 crops of `AsimPhoto.jpg`, the full-size original, which link previews use. The photo is only
   cropped and resized, never retouched. `assets/` holds files that must not be published.
+- The icons are cut from `assets/AsimSignature.png`, cream on rust. Tabs get the signature's
+  initial with thicker strokes (`favicon.*`); home screens get the whole signature
+  (`apple-touch-icon.png` and the manifest icons).
 
 There are two scripts. `public/js/theme.js` is on every page, admitted because CSS cannot persist a
 theme across page loads. It must stay a plain blocking script in `<head>`, or the default theme shows
